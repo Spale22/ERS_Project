@@ -1,5 +1,4 @@
 ﻿using Domain.Models;
-using System.Data;
 
 namespace Domain.Repositories;
 

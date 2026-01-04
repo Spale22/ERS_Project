@@ -11,7 +11,7 @@ public class RobotRepository : IRobotRepository
 
     public RobotRepository(IDatabase _database)
     {
-        database = _database; 
+        database = _database;
     }
     public bool AddRobot(Robot robot)
     {
@@ -32,9 +32,9 @@ public class RobotRepository : IRobotRepository
         {
             return database.Tables.RobotsTable.Remove(id);
         }
-        catch (Exception ex) 
+        catch (Exception ex)
         {
-            return false;    
+            return false;
         }
     }
 

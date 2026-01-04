@@ -1,5 +1,5 @@
-﻿using Domain.Models;
-using Domain.Database;
+﻿using Domain.Database;
+using Domain.Models;
 using Domain.Repositories;
 
 namespace Database.Repositories;
@@ -28,7 +28,7 @@ public class LogisticCenterRepository : ILogisticCenterRepository
     {
         try
         {
-            return db.Tables.LogisticCentersTable.Remove(id); 
+            return db.Tables.LogisticCentersTable.Remove(id);
         }
         catch (Exception ex)
         {
@@ -40,7 +40,7 @@ public class LogisticCenterRepository : ILogisticCenterRepository
     {
         try
         {
-           return db.Tables.LogisticCentersTable.GetValueOrDefault(id);
+            return db.Tables.LogisticCentersTable.GetValueOrDefault(id);
         }
         catch (Exception ex)
         {
@@ -52,7 +52,7 @@ public class LogisticCenterRepository : ILogisticCenterRepository
     {
         try
         {
-            if(!db.Tables.LogisticCentersTable.ContainsKey(id))
+            if (!db.Tables.LogisticCentersTable.ContainsKey(id))
                 return false;
             db.Tables.LogisticCentersTable[id] = newLogisticCenter;
             return true;

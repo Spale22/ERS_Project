@@ -1,9 +1,10 @@
 ﻿using Domain.Models;
 using Domain.Services;
+using Domain.Views;
 
 namespace Presentation.Views;
 
-public class SalesCatalogView
+public class SalesCatalogView : ISalesCatalogView
 {
     ISalesCatalogViewService service;
 

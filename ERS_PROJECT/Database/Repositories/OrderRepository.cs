@@ -19,7 +19,7 @@ public class OrderRepository : IOrderRepository
             database.Tables.OrdersTable.TryAdd(order.Id, order);
             return true;
         }
-        catch (Exception ex) 
+        catch (Exception ex)
         {
             return false;
         }

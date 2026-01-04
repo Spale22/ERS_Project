@@ -1,7 +1,11 @@
-﻿using Services.PresentationServices;
+﻿using Database.Database;
 using Database.Repositories;
-using Database.Database;
+using Domain.Database;
+using Domain.Repositories;
+using Domain.Services;
+using Domain.Views;
 using Presentation.Views;
+using Services.PresentationServices;
 
 namespace Application;
 
@@ -9,16 +13,16 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        InMemoryDatabase database = new InMemoryDatabase();
+        IDatabase database = new InMemoryDatabase();
 
-        SalesCatalogRepository catalogRepository = new SalesCatalogRepository(database);
-        SalesCatalogViewService catalogViewService = new SalesCatalogViewService(catalogRepository);
-        SalesCatalogView catalogView = new SalesCatalogView(catalogViewService);
+        ISalesCatalogRepository catalogRepository = new SalesCatalogRepository(database);
+        ISalesCatalogViewService catalogViewService = new SalesCatalogViewService(catalogRepository);
+        ISalesCatalogView catalogView = new SalesCatalogView(catalogViewService);
         catalogView.DisplayCatalog(Guid.NewGuid());
 
-        UserRepository userRepository = new UserRepository(database);
-        AdminUserViewService adminUserViewService = new AdminUserViewService(userRepository);
-        AdminUserView adminUserView = new AdminUserView(adminUserViewService);
+        IUserRepository userRepository = new UserRepository(database);
+        IAdminUserViewService adminUserViewService = new AdminUserViewService(userRepository);
+        IAdminUserView adminUserView = new AdminUserView(adminUserViewService);
         adminUserView.DisplayListOfActiveUsers();
     }
 }

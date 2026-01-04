@@ -1,10 +1,10 @@
-﻿
-using Domain.Models;
+﻿using Domain.Models;
 using Domain.Services;
+using Domain.Views;
 
 namespace Presentation.Views;
 
-public class AdminUserView
+public class AdminUserView : IAdminUserView
 {
     IAdminUserViewService service;
 
@@ -21,7 +21,8 @@ public class AdminUserView
         {
             Console.WriteLine("No active users found.");
         }
-        else {
+        else
+        {
             Console.WriteLine("Active Users:");
             Console.WriteLine("\n------------------------------------------------------");
             foreach (User user in users)

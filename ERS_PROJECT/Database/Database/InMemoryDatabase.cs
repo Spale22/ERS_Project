@@ -3,7 +3,7 @@
 namespace Database.Database;
 public class InMemoryDatabase : IDatabase
 {
-    public DatabaseTables Tables { get ; set; }
+    public DatabaseTables Tables { get; set; }
 
     public InMemoryDatabase()
     {

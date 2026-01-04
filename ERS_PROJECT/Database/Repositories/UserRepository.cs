@@ -1,5 +1,5 @@
-﻿using Domain.Models;
-using Domain.Database;
+﻿using Domain.Database;
+using Domain.Models;
 using Domain.Repositories;
 
 namespace Database.Repositories;
