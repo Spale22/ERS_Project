@@ -5,9 +5,9 @@ using Domain.Repositories;
 namespace Database.Repositories;
 public class LogisticCenterRepository : ILogisticCenterRepository
 {
-    IDataBase db;
+    IDatabase db;
 
-    public LogisticCenterRepository(IDataBase database)
+    public LogisticCenterRepository(IDatabase database)
     {
         db = database;
     }

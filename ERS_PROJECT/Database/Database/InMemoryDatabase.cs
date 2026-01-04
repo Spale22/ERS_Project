@@ -1,7 +1,7 @@
 ﻿using Domain.Database;
 
 namespace Database.Database;
-public class InMemoryDatabase : IDataBase
+public class InMemoryDatabase : IDatabase
 {
     public DatabaseTables Tables { get ; set; }
 

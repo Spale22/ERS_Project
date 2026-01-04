@@ -6,8 +6,8 @@ namespace Database.Repositories;
 
 public class SalesCatalogRepository : ISalesCatalogRepository
 {
-    IDataBase db;
-    public SalesCatalogRepository(IDataBase database)
+    IDatabase db;
+    public SalesCatalogRepository(IDatabase database)
     {
         db = database;
     }

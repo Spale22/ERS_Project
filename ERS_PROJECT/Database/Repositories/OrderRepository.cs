@@ -6,8 +6,8 @@ namespace Database.Repositories;
 
 public class OrderRepository : IOrderRepository
 {
-    IDataBase database;
-    public OrderRepository(IDataBase _database)
+    IDatabase database;
+    public OrderRepository(IDatabase _database)
     {
         database = _database;
 

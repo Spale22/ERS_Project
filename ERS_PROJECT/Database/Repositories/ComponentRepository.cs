@@ -6,8 +6,8 @@ namespace Database.Repositories;
 
 public class ComponentRepository : IComponentRepository
 {
-    IDataBase db;
-    public ComponentRepository(IDataBase database)
+    IDatabase db;
+    public ComponentRepository(IDatabase database)
     {
         db = database;
     }

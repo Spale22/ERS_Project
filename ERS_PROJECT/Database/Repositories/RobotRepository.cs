@@ -7,9 +7,9 @@ namespace Database.Repositories;
 
 public class RobotRepository : IRobotRepository
 {
-    IDataBase database;
+    IDatabase database;
 
-    public RobotRepository(IDataBase _database)
+    public RobotRepository(IDatabase _database)
     {
         database = _database; 
     }

@@ -6,8 +6,8 @@ namespace Database.Repositories;
 
 public class ContainerRepository : IContainerRepository
 {
-    IDataBase db;
-    public ContainerRepository(IDataBase database)
+    IDatabase db;
+    public ContainerRepository(IDatabase database)
     {
         db = database;
     }

@@ -6,9 +6,9 @@ namespace Database.Repositories;
 
 public class UserRepository : IUserRepository
 {
-    IDataBase db;
+    IDatabase db;
 
-    public UserRepository(IDataBase database)
+    public UserRepository(IDatabase database)
     {
         db = database;
     }
