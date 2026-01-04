@@ -48,6 +48,18 @@ public class UserRepository : IUserRepository
         }
     }
 
+    public IEnumerable<User> GetAllUsers()
+    {
+        try
+        {
+            return db.Tables.UsersTable.Values.ToList();
+        }
+        catch (Exception ex)
+        {
+            return new List<User>();
+        }
+    }
+
     public bool UpdateUser(Guid id, User newUser)
     {
         try

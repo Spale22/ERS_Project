@@ -8,4 +8,5 @@ public interface IUserRepository
     public bool UpdateUser(Guid id, User newUser);
     public bool DeleteUser(Guid id);
     public User GetUserById(Guid id);
+    public IEnumerable<User> GetAllUsers();
 }

@@ -9,7 +9,7 @@ namespace Domain.Models
         public string Password { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
-        public UsersRole Role { get; set; }
+        public UsersRole Role { get; set; } = UsersRole.Unknown;
 
         public User() { }
 
