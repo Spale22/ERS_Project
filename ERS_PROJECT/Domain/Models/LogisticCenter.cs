@@ -2,20 +2,12 @@
 
 public class LogisticCenter
 {
-    private readonly List<Guid> _containerIds = new();
-    public Guid Id { get; }
-    public string Name { get; }
-    public string StorageZone { get; }
-    public int Capacity { get; }
-    public IReadOnlyCollection<Guid> ContainerIds => _containerIds.AsReadOnly();
-    private LogisticCenter()
-    {
-        Id = Guid.Empty;
-        Name = string.Empty;
-        StorageZone = string.Empty;
-        Capacity = 0;
-    }
-    private LogisticCenter(string name, string storageZone, int capacity)
+    public Guid Id { get; set; } = Guid.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string StorageZone { get; set; } = string.Empty;
+    public int Capacity { get; set; } = 0;
+    public List<Guid> ContainerIds { get; set; } = new();
+    public LogisticCenter(string name, string storageZone, int capacity)
     {
         Id = Guid.NewGuid();
         Name = name;
