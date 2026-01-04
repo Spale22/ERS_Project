@@ -16,7 +16,7 @@ public class Robot
     {
         Id = Guid.Empty;
         Model = string.Empty;
-        Purpose = Unknown;
+        Purpose = RobotPurpose.Unknown;
         PayloadCapacityKg = 0;
         SerialNumber = string.Empty;
         KeyComponentId = Guid.Empty;
