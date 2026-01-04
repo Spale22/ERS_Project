@@ -2,7 +2,7 @@
 
 public enum SaleType
 {
-	Unknown,
-	DirectSale,
-	DistributorSale
+    Unknown,
+    DirectSale,
+    DistributorSale
 }
