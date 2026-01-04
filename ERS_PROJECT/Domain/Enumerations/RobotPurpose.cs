@@ -1,9 +1,9 @@
-﻿namespace Domain.Enumerations
+﻿namespace Domain.Enumerations;
+
+public enum RobotPurpose
 {
-    public enum RobotPurpose
-    {
-        Welding,
-        Assembly,
-        Transport
-    }
+    Unknown,
+    Welding,
+    Assembly,
+    Transport
 }

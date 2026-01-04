@@ -17,7 +17,7 @@ public class Container
         Label = string.Empty;
         DestinationAddress = string.Empty;
         LogisticCenterId = Guid.Empty;
-        ContainerStatus = ContainerStatus.Ready;
+        ContainerStatus = ContainerStatus.Unknown;
     }
 
     public Container(List<Guid> robotIds, Guid id, string label, string destinationAddress,
