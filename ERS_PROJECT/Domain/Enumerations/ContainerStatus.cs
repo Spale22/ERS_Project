@@ -1,14 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Domain.Enumerations;
 
-namespace Domain.Enumerations
+public enum ContainerStatus
 {
-    public enum ContainerStatus
-    {
-        Ready,
-        InTransit
-    }
+    Unknown,
+    Ready,
+    InTransit
 }

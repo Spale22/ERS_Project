@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Domain.Enumerations
+﻿namespace Domain.Enumerations
 {
     public enum UsersRole
     {
