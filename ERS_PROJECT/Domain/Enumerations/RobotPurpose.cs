@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Domain.Enumerations;
 
-namespace Domain.Enumerations
+public enum RobotPurpose
 {
-    public enum RobotPurpose
-    {
-        Welding,
-        Assembly,
-        Transport
-    }
+    Unknown,
+    Welding,
+    Assembly,
+    Transport
 }
