@@ -11,7 +11,7 @@ public class Container
     public List<Guid> RobotIds { get; set; } = new();
     public ContainerStatus ContainerStatus { get; set; }
 
-    private Container()
+    public Container()
     {
         Id = Guid.Empty;
         Label = string.Empty;
