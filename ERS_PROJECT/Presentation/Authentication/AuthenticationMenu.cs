@@ -13,7 +13,7 @@ public class AuthenticationMenu
         userRegistrationUI = _userRegistrationUI;
     }
 
-    public User Start()
+    public User DisplayAuthentication()
     {
         while (true)
         {

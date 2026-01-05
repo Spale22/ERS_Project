@@ -1,10 +1,9 @@
-﻿namespace Domain.Enumerations
+﻿namespace Domain.Enumerations;
+
+public enum UsersRole
 {
-    public enum UsersRole
-    {
-        Unknown,
-        Administrator,
-        ChiefEngineer,
-        OperationalTechnician
-    }
+    Unknown,
+    Administrator,
+    ChiefEngineer,
+    OperationalTechnician
 }

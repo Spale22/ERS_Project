@@ -16,17 +16,18 @@ public class UserLoginUI
     {
         user = new User();
         bool successedLogin = false;
-        string? username = "", password = "";
+        string username;
+        string password;
 
         while(!successedLogin)
         {
             Console.Write("Username: ");
-            username = Console.ReadLine() ?? "";
+            username = Console.ReadLine()?.Trim() ?? "";
 
             Console.Write("Password: ");
-            password = Console.ReadLine() ?? "";
+            password = Console.ReadLine()?.Trim() ?? "";
 
-            (successedLogin, user) = userLoginService.Login(username.Trim(), password.Trim());
+            (successedLogin, user) = userLoginService.Login(username, password);
         }
          
         return successedLogin;

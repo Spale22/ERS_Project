@@ -35,12 +35,12 @@ public class UserRegistrationUI
         if (success)
         {
             Console.WriteLine($"User: {registeredUser.UserName} has been successfully registered");
-            return true; // vrati true ako je registracija uspela
+            return true;
         }
         else
         {
             Console.WriteLine("Error: Registration failed or username already exists.");
-            return false; // vrati false ako nije uspelo
+            return false;
         }
     }
 }

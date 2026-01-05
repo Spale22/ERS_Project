@@ -75,7 +75,7 @@ public class UserRepository : IUserRepository
         }
     }
 
-    User IUserRepository.GetUserByUserName(string username)
+    public User GetUserByUserName(string username)
     {
         try
         {
