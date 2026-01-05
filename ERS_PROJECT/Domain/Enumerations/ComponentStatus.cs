@@ -1,11 +1,10 @@
-﻿namespace Domain.Enumerations
+﻿namespace Domain.Enumerations;
+
+public enum ComponentStatus
 {
-    public enum ComponentStatus
-    {
-        Unknown,
-        Ordered,
-        Produced,
-        Tested,
-        Installed
-    }
+    Unknown,
+    Ordered,
+    Produced,
+    Tested,
+    Installed
 }
