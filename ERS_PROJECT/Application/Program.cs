@@ -5,6 +5,7 @@ using Domain.Repositories;
 using Domain.Services;
 using Domain.Views;
 using Presentation.Views;
+using Presentation.Menu;
 using Services.PresentationServices;
 
 namespace Application;
@@ -24,5 +25,9 @@ public class Program
         IAdminUserViewService adminUserViewService = new AdminUserViewService(userRepository);
         IAdminUserView adminUserView = new AdminUserView(adminUserViewService);
         adminUserView.DisplayListOfActiveUsers();
+
+        IOrderRepository orderRepository = new OrderRepository(database);
+        IOrderService orderService = new OrderService(orderRepository);
+        OrderMenu orderMenu = new OrderMenu(orderService);
     }
 }
