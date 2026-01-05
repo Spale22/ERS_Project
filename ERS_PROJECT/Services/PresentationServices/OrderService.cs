@@ -10,7 +10,7 @@ public class OrderService : IOrderService
     IOrderRepository repo;
 
     public OrderService(IOrderRepository orderRepository)
-    { 
+    {
         repo = orderRepository;
     }
 

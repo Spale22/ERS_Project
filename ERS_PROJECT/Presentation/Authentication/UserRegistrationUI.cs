@@ -25,7 +25,7 @@ public class UserRegistrationUI
         Console.Write("Name: ");
         string name = Console.ReadLine()?.Trim() ?? "";
 
-        Console.Write("LastName: ");
+        Console.Write("Lastname: ");
         string lastname = Console.ReadLine()?.Trim() ?? "";
 
         User newUser = new User(username, password, name, lastname, UsersRole.Unknown);

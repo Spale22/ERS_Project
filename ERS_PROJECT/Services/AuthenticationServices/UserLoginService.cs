@@ -10,7 +10,7 @@ public class UserLoginService : IUserLoginService
 
     public UserLoginService(IUserRepository repository)
     {
-        userRepository = repository; 
+        userRepository = repository;
     }
     public (bool, User) Login(string username, string password)
     {

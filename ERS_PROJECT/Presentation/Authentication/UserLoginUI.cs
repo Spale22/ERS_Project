@@ -19,7 +19,7 @@ public class UserLoginUI
         string username;
         string password;
 
-        while(!successedLogin)
+        while (!successedLogin)
         {
             Console.Write("Username: ");
             username = Console.ReadLine()?.Trim() ?? "";
@@ -29,7 +29,7 @@ public class UserLoginUI
 
             (successedLogin, user) = userLoginService.Login(username, password);
         }
-         
+
         return successedLogin;
     }
 }

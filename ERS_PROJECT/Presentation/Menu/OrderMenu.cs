@@ -8,7 +8,7 @@ public class OrderMenu
     IOrderService service;
 
     public OrderMenu(IOrderService orderService)
-    { 
+    {
         service = orderService;
     }
 
@@ -35,9 +35,9 @@ public class OrderMenu
         {
             bool orderCreated = service.CreateOrder(paymentType, saleType);
         }
-        catch (Exception ex) 
-        { 
-            Console.WriteLine($"Error: {ex.Message}"); 
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
         }
     }
 }
