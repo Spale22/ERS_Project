@@ -16,10 +16,8 @@ public class OrderService : IOrderService
 
     public bool CreateOrder(PaymentType paymentType, SaleType saleType)
     {
-        if (!Enum.IsDefined(typeof(PaymentType), paymentType))
-            throw new ArgumentException("Payment type not defined.");
-        if (!Enum.IsDefined(typeof(SaleType), saleType))
-            throw new ArgumentException("Sale type not defined.");
+        if (!Enum.IsDefined(typeof(PaymentType), paymentType) || !Enum.IsDefined(typeof(SaleType), saleType))
+            return false;
 
         Order order = new Order(saleType, paymentType, 0, 0);
 

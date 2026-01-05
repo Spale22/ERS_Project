@@ -1,6 +1,4 @@
-﻿using Services.PresentationServices;
-using Domain.Models;
-using Domain.Enumerations;
+﻿using Domain.Enumerations;
 using Domain.Services;
 
 namespace Presentation.Menu;
@@ -16,11 +14,13 @@ public class OrderMenu
 
     public void CreateOrder()
     {
+        int input;
+
         Console.WriteLine("Choose a sale type:");
         Console.WriteLine("1 - Direct Sale");
         Console.WriteLine("2 - Distributor Sale");
 
-        int input = int.Parse(Console.ReadLine());
+        Int32.TryParse(Console.ReadLine(), out input);
         SaleType saleType = (SaleType)input;
 
         Console.WriteLine("Choose a payment type:");
@@ -28,7 +28,7 @@ public class OrderMenu
         Console.WriteLine("2 - Leasing");
         Console.WriteLine("3 - Cash");
 
-        input = int.Parse(Console.ReadLine());
+        Int32.TryParse(Console.ReadLine(), out input);
         PaymentType paymentType = (PaymentType)input;
 
         try
@@ -37,7 +37,7 @@ public class OrderMenu
         }
         catch (Exception ex) 
         { 
-            Console.WriteLine($"Error: ex.Message"); 
+            Console.WriteLine($"Error: {ex.Message}"); 
         }
     }
 }

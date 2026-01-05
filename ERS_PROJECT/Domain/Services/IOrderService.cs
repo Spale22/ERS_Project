@@ -1,5 +1,4 @@
 ﻿using Domain.Enumerations;
-using Domain.Models;
 
 namespace Domain.Services;
 
