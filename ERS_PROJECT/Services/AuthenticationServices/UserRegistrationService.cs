@@ -20,6 +20,10 @@ public class UserRegistrationService : IUserRegistrationService
 
     public (bool, User) Registration(User newUser)
     {
+        User existing = userRepository.GetUserByUserName(newUser.UserName);
+        if (newUser.UserName == existing.UserName)
+            return (false, new User());
+
         bool added = userRepository.AddUser(newUser);
 
         if (!added)
