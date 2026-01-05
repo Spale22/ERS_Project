@@ -74,4 +74,21 @@ public class UserRepository : IUserRepository
             return false;
         }
     }
+
+    User IUserRepository.GetUserByUserName(string username)
+    {
+        try
+        {
+            foreach (User user in db.Tables.UsersTable.Values)
+            {
+                if (user.UserName == username)
+                    return user;
+            }
+            return new User();
+        }
+        catch (Exception ex)
+        {
+            return new User();
+        }
+    }
 }
