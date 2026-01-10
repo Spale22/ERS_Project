@@ -58,4 +58,28 @@ public class SalesCatalogRepository : ISalesCatalogRepository
             return false;
         }
     }
+
+    public bool AddRobotToSalesCatalog(Guid id, Robot robot)
+    {
+        SalesCatalog salesCatalog = GetSalesCatalogById(id);
+
+        if (salesCatalog == null)
+            return false;
+
+        salesCatalog.Robots.Add(robot);
+
+        return true;
+    }
+
+    public bool RemoveRobotFromSalesCatalog(Guid id, Robot robot)
+    {
+        SalesCatalog salesCatalog = GetSalesCatalogById(id);
+
+        if (salesCatalog == null)
+            return false;
+
+        salesCatalog.Robots.Remove(robot);
+
+        return true;
+    }
 }

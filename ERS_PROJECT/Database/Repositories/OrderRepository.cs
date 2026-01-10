@@ -64,4 +64,28 @@ public class OrderRepository : IOrderRepository
             return false;
         }
     }
+
+    public bool AddOrderItemToOrder(Guid id, OrderItem orderItem)
+    {
+        Order order = GetOrderById(id);
+
+        if (order == null)
+            return false;
+
+        order.OrderItems.Add(orderItem);
+
+        return true;
+    }
+
+    public bool RemoveOrderItemFromOrder(Guid id, OrderItem orderItem)
+    {
+        Order order = GetOrderById(id);
+
+        if (order == null)
+            return false;
+
+        order.OrderItems.Add(orderItem);
+
+        return true;
+    }
 }

@@ -62,4 +62,28 @@ public class LogisticCenterRepository : ILogisticCenterRepository
             return false;
         }
     }
+
+    public bool AddContainerToLogisticCenter(Guid id, Guid containerId)
+    {
+        LogisticCenter logisticCenter = GetLogisticCenterById(id);
+
+        if (logisticCenter == null)
+            return false;
+
+        logisticCenter.ContainerIds.Add(containerId);
+
+        return true;
+    }
+
+    public bool RemoveContainerFromLogisticCenter(Guid id, Guid containerId)
+    {
+        LogisticCenter logisticCenter = GetLogisticCenterById(id);
+
+        if (logisticCenter == null)
+            return false;
+
+        logisticCenter.ContainerIds.Remove(containerId);
+
+        return true;
+    }
 }

@@ -58,4 +58,28 @@ public class ContainerRepository : IContainerRepository
             return false;
         }
     }
+
+    public bool AddRobotToContainer(Guid id, Guid robotId)
+    {
+        Container container = GetContainerById(id);
+
+        if (container == null)
+            return false;
+
+        container.RobotIds.Add(robotId);
+
+        return true;
+    }
+
+    public bool RemoveRobotFromContainer(Guid id, Guid robotId)
+    {
+        Container container = GetContainerById(id);
+
+        if (container == null)
+            return false;
+
+        container.RobotIds.Remove(robotId);
+
+        return true;
+    }
 }

@@ -19,7 +19,7 @@ public class OrderService : IOrderService
         if (!Enum.IsDefined(typeof(PaymentType), paymentType) || !Enum.IsDefined(typeof(SaleType), saleType))
             return false;
 
-        Order order = new Order(saleType, paymentType, 0, 0);
+        Order order = new Order(saleType, paymentType, 0);
 
         repo.AddOrder(order);
 
