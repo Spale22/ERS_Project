@@ -17,7 +17,7 @@ public class ComponentRepository : IComponentRepository
         {
             return db.Tables.ComponentsTable.TryAdd(component.Id, component);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -28,7 +28,7 @@ public class ComponentRepository : IComponentRepository
         {
             return db.Tables.ComponentsTable.Remove(id);
         }
-        catch (Exception ex)
+        catch 
         {
             return false;
         }
@@ -37,9 +37,9 @@ public class ComponentRepository : IComponentRepository
     {
         try
         {
-            return db.Tables.ComponentsTable.GetValueOrDefault(id);
+            return db.Tables.ComponentsTable.GetValueOrDefault(id) ?? new Component();
         }
-        catch (Exception ex)
+        catch
         {
             return new Component();
         }
@@ -53,7 +53,7 @@ public class ComponentRepository : IComponentRepository
             db.Tables.ComponentsTable[id] = newComponent;
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }

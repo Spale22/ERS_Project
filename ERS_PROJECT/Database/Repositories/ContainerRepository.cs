@@ -17,7 +17,7 @@ public class ContainerRepository : IContainerRepository
         {
             return db.Tables.ContainersTable.TryAdd(container.Id, container);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -28,7 +28,7 @@ public class ContainerRepository : IContainerRepository
         {
             return db.Tables.ContainersTable.Remove(id);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -37,9 +37,9 @@ public class ContainerRepository : IContainerRepository
     {
         try
         {
-            return db.Tables.ContainersTable.GetValueOrDefault(id);
+            return db.Tables.ContainersTable.GetValueOrDefault(id) ?? new Container();
         }
-        catch (Exception ex)
+        catch
         {
             return new Container();
         }
@@ -53,7 +53,7 @@ public class ContainerRepository : IContainerRepository
             db.Tables.ContainersTable[id] = newContainer;
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }

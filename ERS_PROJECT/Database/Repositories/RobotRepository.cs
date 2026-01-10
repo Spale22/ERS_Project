@@ -20,7 +20,7 @@ public class RobotRepository : IRobotRepository
             database.Tables.RobotsTable.TryAdd(robot.Id, robot);
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -32,7 +32,7 @@ public class RobotRepository : IRobotRepository
         {
             return database.Tables.RobotsTable.Remove(id);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -42,9 +42,9 @@ public class RobotRepository : IRobotRepository
     {
         try
         {
-            return database.Tables.RobotsTable.GetValueOrDefault(id);
+            return database.Tables.RobotsTable.GetValueOrDefault(id) ?? new Robot();
         }
-        catch (Exception ex)
+        catch
         {
             return new Robot();
         }
@@ -60,7 +60,7 @@ public class RobotRepository : IRobotRepository
             database.Tables.RobotsTable[id] = robot;
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }

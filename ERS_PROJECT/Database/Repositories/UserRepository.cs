@@ -18,7 +18,7 @@ public class UserRepository : IUserRepository
         {
             return db.Tables.UsersTable.TryAdd(user.Id, user);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -30,7 +30,7 @@ public class UserRepository : IUserRepository
         {
             return db.Tables.UsersTable.Remove(id);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -40,9 +40,9 @@ public class UserRepository : IUserRepository
     {
         try
         {
-            return db.Tables.UsersTable.GetValueOrDefault(id);
+            return db.Tables.UsersTable.GetValueOrDefault(id) ?? new User();
         }
-        catch (Exception ex)
+        catch
         {
             return new User();
         }
@@ -54,7 +54,7 @@ public class UserRepository : IUserRepository
         {
             return db.Tables.UsersTable.Values.ToList();
         }
-        catch (Exception ex)
+        catch
         {
             return new List<User>();
         }
@@ -69,7 +69,7 @@ public class UserRepository : IUserRepository
             db.Tables.UsersTable[id] = newUser;
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -86,7 +86,7 @@ public class UserRepository : IUserRepository
             }
             return new User();
         }
-        catch (Exception ex)
+        catch
         {
             return new User();
         }

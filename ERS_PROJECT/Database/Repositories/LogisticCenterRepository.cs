@@ -18,7 +18,7 @@ public class LogisticCenterRepository : ILogisticCenterRepository
         {
             return db.Tables.LogisticCentersTable.TryAdd(logisticCenter.Id, logisticCenter);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -30,7 +30,7 @@ public class LogisticCenterRepository : ILogisticCenterRepository
         {
             return db.Tables.LogisticCentersTable.Remove(id);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -40,9 +40,9 @@ public class LogisticCenterRepository : ILogisticCenterRepository
     {
         try
         {
-            return db.Tables.LogisticCentersTable.GetValueOrDefault(id);
+            return db.Tables.LogisticCentersTable.GetValueOrDefault(id) ?? new LogisticCenter();
         }
-        catch (Exception ex)
+        catch
         {
             return new LogisticCenter();
         }
@@ -57,7 +57,7 @@ public class LogisticCenterRepository : ILogisticCenterRepository
             db.Tables.LogisticCentersTable[id] = newLogisticCenter;
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }

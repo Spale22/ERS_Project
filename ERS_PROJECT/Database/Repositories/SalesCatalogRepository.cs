@@ -17,7 +17,7 @@ public class SalesCatalogRepository : ISalesCatalogRepository
         {
             return db.Tables.SalesCatalogsTable.TryAdd(salesCatalog.CatalogId, salesCatalog);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -28,7 +28,7 @@ public class SalesCatalogRepository : ISalesCatalogRepository
         {
             return db.Tables.SalesCatalogsTable.Remove(id);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -37,9 +37,9 @@ public class SalesCatalogRepository : ISalesCatalogRepository
     {
         try
         {
-            return db.Tables.SalesCatalogsTable.GetValueOrDefault(id);
+            return db.Tables.SalesCatalogsTable.GetValueOrDefault(id) ?? new SalesCatalog();
         }
-        catch (Exception ex)
+        catch
         {
             return new SalesCatalog();
         }
@@ -53,7 +53,7 @@ public class SalesCatalogRepository : ISalesCatalogRepository
             db.Tables.SalesCatalogsTable[id] = newSalesCatalog;
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }

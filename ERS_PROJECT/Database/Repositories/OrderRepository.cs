@@ -19,7 +19,7 @@ public class OrderRepository : IOrderRepository
             database.Tables.OrdersTable.TryAdd(order.Id, order);
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -31,7 +31,7 @@ public class OrderRepository : IOrderRepository
         {
             return database.Tables.OrdersTable.Remove(id);
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
@@ -41,9 +41,9 @@ public class OrderRepository : IOrderRepository
     {
         try
         {
-            return database.Tables.OrdersTable.GetValueOrDefault(id);
+            return database.Tables.OrdersTable.GetValueOrDefault(id) ?? new Order();
         }
-        catch (Exception ex)
+        catch
         {
             return new Order();
         }
@@ -59,7 +59,7 @@ public class OrderRepository : IOrderRepository
             database.Tables.OrdersTable[id] = order;
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
