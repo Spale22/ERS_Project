@@ -4,7 +4,7 @@ using Domain.Services;
 
 namespace Presentation.Views;
 
-public class RoleServiceView 
+public class RoleServiceView
 {
     private readonly IRoleService roleService;
 

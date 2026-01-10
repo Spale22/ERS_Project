@@ -7,62 +7,55 @@ namespace Database.Repositories;
 
 public class RobotRepository : IRobotRepository
 {
-    IDatabase database;
+    private readonly IDatabase db;
 
-    public RobotRepository(IDatabase _database)
+    public RobotRepository(IDatabase database)
     {
-        database = _database;
+        db = database;
     }
+
     public bool AddRobot(Robot robot)
     {
-        try
-        {
-            database.Tables.RobotsTable.TryAdd(robot.Id, robot);
-            return true;
-        }
-        catch
-        {
+        if (robot == null)
             return false;
-        }
+
+        if (db.Tables.Robots.Any(r => r.Id == robot.Id))
+            return false;
+
+        db.Tables.Robots.Add(robot);
+        return true;
     }
 
-    public bool DeleteRobot(Guid id)
+    public bool DeleteRobot(Guid robotId)
     {
-        try
+        for (int i = 0; i < db.Tables.Robots.Count; i++)
         {
-            return database.Tables.RobotsTable.Remove(id);
+            if (db.Tables.Robots[i].Id == robotId)
+                return db.Tables.Robots.Remove(db.Tables.Robots[i]);
         }
-        catch
-        {
-            return false;
-        }
+
+        return false;
     }
 
-    public Robot GetRobotById(Guid id)
+    public Robot GetRobotById(Guid robotId)
     {
-        try
-        {
-            return database.Tables.RobotsTable.GetValueOrDefault(id) ?? new Robot();
-        }
-        catch
-        {
-            return new Robot();
-        }
+        return db.Tables.Robots.FirstOrDefault(r => r.Id == robotId) ?? new Robot();
     }
 
-    public bool UpdateRobot(Guid id, Robot robot)
+    public bool UpdateRobot(Guid robotId, Robot newRobot)
     {
-        try
-        {
-            if (!database.Tables.RobotsTable.ContainsKey(id))
-                return false;
-
-            database.Tables.RobotsTable[id] = robot;
-            return true;
-        }
-        catch
-        {
+        if (newRobot == null)
             return false;
+
+        for (int i = 0; i < db.Tables.Robots.Count; i++)
+        {
+            if (db.Tables.Robots[i].Id == robotId)
+            {
+                db.Tables.Robots[i] = newRobot;
+                return true;
+            }
         }
+
+        return false;
     }
 }

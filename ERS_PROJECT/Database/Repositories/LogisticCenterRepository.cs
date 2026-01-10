@@ -3,9 +3,10 @@ using Domain.Models;
 using Domain.Repositories;
 
 namespace Database.Repositories;
+
 public class LogisticCenterRepository : ILogisticCenterRepository
 {
-    IDatabase db;
+    private readonly IDatabase db;
 
     public LogisticCenterRepository(IDatabase database)
     {
@@ -14,60 +15,54 @@ public class LogisticCenterRepository : ILogisticCenterRepository
 
     public bool AddLogisticCenter(LogisticCenter logisticCenter)
     {
-        try
-        {
-            return db.Tables.LogisticCentersTable.TryAdd(logisticCenter.Id, logisticCenter);
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    public bool DeleteLogisticCenter(Guid id)
-    {
-        try
-        {
-            return db.Tables.LogisticCentersTable.Remove(id);
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    public LogisticCenter GetLogisticCenterById(Guid id)
-    {
-        try
-        {
-            return db.Tables.LogisticCentersTable.GetValueOrDefault(id) ?? new LogisticCenter();
-        }
-        catch
-        {
-            return new LogisticCenter();
-        }
-    }
-
-    public bool UpdateLogisticCenter(Guid id, LogisticCenter newLogisticCenter)
-    {
-        try
-        {
-            if (!db.Tables.LogisticCentersTable.ContainsKey(id))
-                return false;
-            db.Tables.LogisticCentersTable[id] = newLogisticCenter;
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    public bool AddContainerToLogisticCenter(Guid id, Guid containerId)
-    {
-        LogisticCenter logisticCenter = GetLogisticCenterById(id);
-
         if (logisticCenter == null)
+            return false;
+
+        if (db.Tables.LogisticCenters.Any(lc => lc.Id == logisticCenter.Id))
+            return false;
+
+        db.Tables.LogisticCenters.Add(logisticCenter);
+        return true;
+    }
+
+    public bool DeleteLogisticCenter(Guid centerId)
+    {
+        for (int i = 0; i < db.Tables.LogisticCenters.Count; i++)
+        {
+            if (db.Tables.LogisticCenters[i].Id == centerId)
+                return db.Tables.LogisticCenters.Remove(db.Tables.LogisticCenters[i]);
+        }
+
+        return false;
+    }
+
+    public LogisticCenter GetLogisticCenterById(Guid centerId)
+    {
+        return db.Tables.LogisticCenters.FirstOrDefault(lc => lc.Id == centerId) ?? new LogisticCenter();
+    }
+
+    public bool UpdateLogisticCenter(Guid centerId, LogisticCenter newLogisticCenter)
+    {
+        if (newLogisticCenter == null)
+            return false;
+
+        for (int i = 0; i < db.Tables.LogisticCenters.Count; i++)
+        {
+            if (db.Tables.LogisticCenters[i].Id == centerId)
+            {
+                db.Tables.LogisticCenters[i] = newLogisticCenter;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool AddContainerToLogisticCenter(Guid centerId, Guid containerId)
+    {
+        LogisticCenter logisticCenter = GetLogisticCenterById(centerId);
+
+        if (logisticCenter == null || logisticCenter.Id == Guid.Empty)
             return false;
 
         logisticCenter.ContainerIds.Add(containerId);
@@ -75,15 +70,13 @@ public class LogisticCenterRepository : ILogisticCenterRepository
         return true;
     }
 
-    public bool RemoveContainerFromLogisticCenter(Guid id, Guid containerId)
+    public bool RemoveContainerFromLogisticCenter(Guid centerId, Guid containerId)
     {
-        LogisticCenter logisticCenter = GetLogisticCenterById(id);
+        LogisticCenter logisticCenter = GetLogisticCenterById(centerId);
 
-        if (logisticCenter == null)
+        if (logisticCenter == null || logisticCenter.Id == Guid.Empty)
             return false;
 
-        logisticCenter.ContainerIds.Remove(containerId);
-
-        return true;
+        return logisticCenter.ContainerIds.Remove(containerId);
     }
 }

@@ -3,7 +3,7 @@ using Domain.Services;
 
 namespace Presentation.Views;
 
-public class SalesCatalogView 
+public class SalesCatalogView
 {
     ISalesCatalogViewService service;
 

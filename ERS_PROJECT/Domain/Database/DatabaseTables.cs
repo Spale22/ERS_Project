@@ -4,12 +4,12 @@ namespace Domain.Database;
 
 public class DatabaseTables
 {
-    public Dictionary<Guid, Robot> RobotsTable { get; set; } = new();
-    public Dictionary<Guid, SalesCatalog> SalesCatalogsTable { get; set; } = new();
-    public Dictionary<Guid, User> UsersTable { get; set; } = new();
-    public Dictionary<Guid, LogisticCenter> LogisticCentersTable { get; set; } = new();
-    public Dictionary<Guid, Container> ContainersTable { get; set; } = new();
-    public Dictionary<Guid, Order> OrdersTable { get; set; } = new();
-    public Dictionary<Guid, Component> ComponentsTable { get; set; } = new();
+    public List<Robot> Robots { get; set; } = new();
+    public List<SalesCatalog> SalesCatalogs { get; set; } = new();
+    public List<User> Users { get; set; } = new();
+    public List<LogisticCenter> LogisticCenters { get; set; } = new();
+    public List<Container> Containers { get; set; } = new();
+    public List<Order> Orders { get; set; } = new();
+    public List<Component> Components { get; set; } = new();
     public DatabaseTables() { }
 }

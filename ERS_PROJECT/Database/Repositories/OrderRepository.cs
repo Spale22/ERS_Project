@@ -6,70 +6,63 @@ namespace Database.Repositories;
 
 public class OrderRepository : IOrderRepository
 {
-    IDatabase database;
-    public OrderRepository(IDatabase _database)
-    {
-        database = _database;
+    private readonly IDatabase db;
 
+    public OrderRepository(IDatabase database)
+    {
+        db = database;
     }
+
     public bool AddOrder(Order order)
     {
-        try
-        {
-            database.Tables.OrdersTable.TryAdd(order.Id, order);
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    public bool DeleteOrder(Guid id)
-    {
-        try
-        {
-            return database.Tables.OrdersTable.Remove(id);
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    public Order GetOrderById(Guid id)
-    {
-        try
-        {
-            return database.Tables.OrdersTable.GetValueOrDefault(id) ?? new Order();
-        }
-        catch
-        {
-            return new Order();
-        }
-    }
-
-    public bool UpdateOrder(Guid id, Order order)
-    {
-        try
-        {
-            if (!database.Tables.OrdersTable.ContainsKey(id))
-                return false;
-
-            database.Tables.OrdersTable[id] = order;
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
-    }
-
-    public bool AddOrderItemToOrder(Guid id, OrderItem orderItem)
-    {
-        Order order = GetOrderById(id);
-
         if (order == null)
+            return false;
+
+        if (db.Tables.Orders.Any(o => o.Id == order.Id))
+            return false;
+
+        db.Tables.Orders.Add(order);
+        return true;
+    }
+
+    public bool DeleteOrder(Guid orderId)
+    {
+        for (int i = 0; i < db.Tables.Orders.Count; i++)
+        {
+            if (db.Tables.Orders[i].Id == orderId)
+                return db.Tables.Orders.Remove(db.Tables.Orders[i]);
+        }
+
+        return false;
+    }
+
+    public Order GetOrderById(Guid orderId)
+    {
+        return db.Tables.Orders.FirstOrDefault(o => o.Id == orderId) ?? new Order();
+    }
+
+    public bool UpdateOrder(Guid orderId, Order order)
+    {
+        if (order == null)
+            return false;
+
+        for (int i = 0; i < db.Tables.Orders.Count; i++)
+        {
+            if (db.Tables.Orders[i].Id == orderId)
+            {
+                db.Tables.Orders[i] = order;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool AddOrderItemToOrder(Guid orderId, OrderItem orderItem)
+    {
+        Order order = GetOrderById(orderId);
+
+        if (order == null || order.Id == Guid.Empty)
             return false;
 
         order.OrderItems.Add(orderItem);
@@ -77,15 +70,13 @@ public class OrderRepository : IOrderRepository
         return true;
     }
 
-    public bool RemoveOrderItemFromOrder(Guid id, OrderItem orderItem)
+    public bool RemoveOrderItemFromOrder(Guid orderId, OrderItem orderItem)
     {
-        Order order = GetOrderById(id);
+        Order order = GetOrderById(orderId);
 
-        if (order == null)
+        if (order == null || order.Id == Guid.Empty)
             return false;
 
-        order.OrderItems.Add(orderItem);
-
-        return true;
+        return order.OrderItems.Remove(orderItem);
     }
 }
