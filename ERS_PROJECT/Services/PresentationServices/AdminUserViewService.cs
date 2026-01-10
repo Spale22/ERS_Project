@@ -1,4 +1,5 @@
-﻿using Domain.Models;
+﻿using Domain.Enumerations;
+using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
@@ -7,19 +8,25 @@ namespace Services.PresentationServices;
 public class AdminUserViewService : IAdminUserViewService
 {
     IUserRepository repo;
+    ILoggerService logger;
 
-    public AdminUserViewService(IUserRepository userRepository)
+    public AdminUserViewService(IUserRepository userRepository, ILoggerService log)
     {
         repo = userRepository;
+        logger = log;
     }
     public IEnumerable<User> GetAllActiveUsers()
     {
         try
         {
-            return repo.GetAllUsers();
+            IEnumerable<User> users = repo.GetAllUsers();
+
+            logger.Log(LogType.INFO, "Users retrieved successfully");
+            return users;
         }
         catch (Exception)
         {
+            logger.Log(LogType.ERROR, "No active users");
             return new List<User>();
         }
     }
