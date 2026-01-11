@@ -57,4 +57,15 @@ public class ComponentRepository : IComponentRepository
 
         return false;
     }
+    public IEnumerable<Component> GetComponentsByName(string componentName)
+    {
+        try
+        {
+            return db.Tables.Components.Where(c => c.Name.Equals(componentName));
+        }
+        catch
+        {
+            return [];
+        }
+    }
 }

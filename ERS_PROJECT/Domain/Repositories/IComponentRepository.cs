@@ -8,4 +8,5 @@ public interface IComponentRepository
     public bool UpdateComponent(Guid componentId, Component newComponent);
     public bool DeleteComponent(Guid compoentId);
     public Component GetComponentById(Guid componentId);
+    public IEnumerable<Component> GetComponentsByName(string componentName);
 }
