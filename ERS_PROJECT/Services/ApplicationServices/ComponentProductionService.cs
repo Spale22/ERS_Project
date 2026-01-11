@@ -1,19 +1,14 @@
 ﻿using Domain.Services;
 using Domain.Repositories;
 using Domain.Enumerations;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Domain.Models;
 
 namespace Services.ApplicationServices;
 
 public class ComponentProductionService : IComponentProductionService
 {
     private readonly IComponentRepository componentRepository;
-    ILoggerService logger;
+    private readonly ILoggerService logger;
 
     public ComponentProductionService(IComponentRepository _componentRepository, ILoggerService _logger)
     {
@@ -24,11 +19,29 @@ public class ComponentProductionService : IComponentProductionService
     {
         throw new NotImplementedException();
     }
-    public bool OrderComponent(Component component)
-    {
-        throw new NotImplementedException();
-    }
 
+    public Component ManufactureComponent(string componentName, string componentManufactureMaterial, string componentManufactureCountry)
+    {
+        double plevel = Random.Shared.NextDouble() * (0.1 - 0.001) + 0.001;
+
+        Component newComponent = new Component(
+            componentName,
+            plevel,
+            componentManufactureMaterial,
+            componentManufactureCountry,
+            ComponentStatus.Produced
+        );
+
+        if (!componentRepository.AddComponent(newComponent))
+        {
+            logger.Log(LogType.ERROR, $"Adding component <{componentName}> to repository was unsuccessful");
+            return new Component();
+        }
+
+        logger.Log(LogType.INFO, $"Manufacturing component <{componentName}> was successful");
+
+        return newComponent;
+    }
     public bool MarkComponentAsTested(string componentName, int number)
     {
         var matchingComponents = componentRepository.GetComponentsByName(componentName).Where(c => c.CStatus == ComponentStatus.Produced);
@@ -43,10 +56,10 @@ public class ComponentProductionService : IComponentProductionService
                 break;
         }
 
-        if(markedComponents == number)
+        if (markedComponents == number)
         {
             logger.Log(LogType.INFO, $"Marked {number} components of type <{componentName}> as tested was successful");
-            return true; 
+            return true;
         }
         else
         {

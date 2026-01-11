@@ -24,7 +24,7 @@ public class AdminUserViewService : IAdminUserViewService
             logger.Log(LogType.INFO, "Users retrieved successfully");
             return users;
         }
-        catch (Exception)
+        catch
         {
             logger.Log(LogType.ERROR, "No active users");
             return new List<User>();
