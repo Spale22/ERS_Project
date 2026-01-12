@@ -19,14 +19,12 @@ public class RobotAssemblyService : IRobotAssemblyService
         this.componentProductionService = componentProductionService;
         this.logger = logger;
     }
-
-
     public Robot StartAssembly(Robot robot)
     {
         Component keyComponent = componentRepository.GetComponentById(robot.KeyComponentId);
         Component secondaryComponent = componentRepository.GetComponentById(robot.SecondaryComponentId);
 
-        if(keyComponent == null || keyComponent.Id == Guid.Empty)
+        if (keyComponent == null || keyComponent.Id == Guid.Empty)
         {
             logger.Log(LogType.ERROR, "Key component undefined");
             return new Robot();
@@ -40,13 +38,39 @@ public class RobotAssemblyService : IRobotAssemblyService
         Component newKeyComponent = componentProductionService.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureMaterial);
         Component newSecondaryComponent = componentProductionService.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureMaterial);
 
-        if(newKeyComponent == null ||  newKeyComponent.Id == Guid.Empty || newSecondaryComponent == null || newSecondaryComponent.Id == Guid.Empty)
+        if (newKeyComponent == null || newKeyComponent.Id == Guid.Empty || newSecondaryComponent == null || newSecondaryComponent.Id == Guid.Empty)
         {
             logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");
             return new Robot();
         }
 
+        if (newKeyComponent.CStatus != ComponentStatus.Tested)
+            componentProductionService.CalibratePrecision(newKeyComponent);
+        if (newSecondaryComponent.CStatus != ComponentStatus.Tested)
+            componentProductionService.CalibratePrecision(newSecondaryComponent);
+
         Robot newRobot = new Robot(robot.Model, robot.Price, robot.Purpose, robot.Payload, newKeyComponent.Id, newSecondaryComponent.Id, robot.FinalAssemblyDate);
+
+        newKeyComponent.CStatus = ComponentStatus.Installed;
+        newSecondaryComponent.CStatus = ComponentStatus.Installed;
+
+        if (!componentRepository.UpdateComponent(newKeyComponent.Id, newKeyComponent))
+        {
+            logger.Log(LogType.ERROR, "Updating key component in repository was unsuccessful");
+            return new Robot();
+        }
+
+        if (!componentRepository.UpdateComponent(newSecondaryComponent.Id, newSecondaryComponent))
+        {
+            logger.Log(LogType.ERROR, "Updating secondary component in repository was unsuccessful");
+            return new Robot();
+        }
+
+        if (!robotRepository.AddRobot(newRobot))
+        {
+            logger.Log(LogType.ERROR, "Adding robot to repository was unsuccessful");
+            return new Robot();
+        }
 
         return newRobot;
     }

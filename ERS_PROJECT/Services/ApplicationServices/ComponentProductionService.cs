@@ -15,7 +15,7 @@ public class ComponentProductionService : IComponentProductionService
         componentRepository = _componentRepository;
         logger = _logger;
     }
-    public bool CalibratePrecision(Component component, double percentage)
+    public bool CalibratePrecision(Component component)
     {
         throw new NotImplementedException();
     }
