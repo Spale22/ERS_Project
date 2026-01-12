@@ -1,7 +1,7 @@
-﻿using Domain.Services;
-using Domain.Repositories;
-using Domain.Enumerations;
+﻿using Domain.Enumerations;
 using Domain.Models;
+using Domain.Repositories;
+using Domain.Services;
 
 namespace Services.ApplicationServices;
 

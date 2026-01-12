@@ -3,7 +3,7 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
-namespace Services.PresentationServices;
+namespace Services.ApplicationServices;
 
 public class RoleService : IRoleService
 {

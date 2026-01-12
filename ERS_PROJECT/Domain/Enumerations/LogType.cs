@@ -3,7 +3,7 @@
 public enum LogType
 {
     UNKNOWN,
-    INFO, 
-    WARNING, 
+    INFO,
+    WARNING,
     ERROR
 }
