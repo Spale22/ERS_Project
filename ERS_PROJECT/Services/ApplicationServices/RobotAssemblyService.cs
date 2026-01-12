@@ -19,6 +19,19 @@ public class RobotAssemblyService : IRobotAssemblyService
         this.componentProductionService = componentProductionService;
         this.logger = logger;
     }
+
+    private Component CheckComponentSupplies(Component component)
+    {
+        IEnumerable<Component> components = componentRepository.GetComponentsByName(component.Name);
+        Component newComponent = components.FirstOrDefault(c => c.CStatus == ComponentStatus.Tested && c.Id != component.Id) ?? new Component();
+        if (newComponent.Id != Guid.Empty)
+        {
+            return newComponent;
+        }
+
+        return new Component();
+    }
+
     public Robot StartAssembly(Robot robot)
     {
         Component keyComponent = componentRepository.GetComponentById(robot.KeyComponentId);
@@ -35,19 +48,32 @@ public class RobotAssemblyService : IRobotAssemblyService
             return new Robot();
         }
 
-        Component newKeyComponent = componentProductionService.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureMaterial);
-        Component newSecondaryComponent = componentProductionService.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureMaterial);
+        Component newKeyComponent = CheckComponentSupplies(keyComponent);
+        Component newSecondaryComponent = CheckComponentSupplies(secondaryComponent);
 
-        if (newKeyComponent == null || newKeyComponent.Id == Guid.Empty || newSecondaryComponent == null || newSecondaryComponent.Id == Guid.Empty)
+        if (newKeyComponent.Id == Guid.Empty)
         {
-            logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");
-            return new Robot();
+            newKeyComponent = componentProductionService.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureMaterial);
+            if (newKeyComponent == null || newKeyComponent.Id == Guid.Empty)
+            {
+                logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");
+                return new Robot();
+            }
+            if (newKeyComponent.CStatus != ComponentStatus.Tested)
+                componentProductionService.CalibratePrecision(newKeyComponent);
         }
 
-        if (newKeyComponent.CStatus != ComponentStatus.Tested)
-            componentProductionService.CalibratePrecision(newKeyComponent);
-        if (newSecondaryComponent.CStatus != ComponentStatus.Tested)
-            componentProductionService.CalibratePrecision(newSecondaryComponent);
+        if (newSecondaryComponent.Id == Guid.Empty)
+        {
+            newSecondaryComponent = componentProductionService.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureMaterial);
+            if (newSecondaryComponent == null || newSecondaryComponent.Id == Guid.Empty)
+            {
+                logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");
+                return new Robot();
+            }
+            if (newSecondaryComponent.CStatus != ComponentStatus.Tested)
+                componentProductionService.CalibratePrecision(newSecondaryComponent);
+        }
 
         Robot newRobot = new Robot(robot.Model, robot.Price, robot.Purpose, robot.Payload, newKeyComponent.Id, newSecondaryComponent.Id, robot.FinalAssemblyDate);
 
