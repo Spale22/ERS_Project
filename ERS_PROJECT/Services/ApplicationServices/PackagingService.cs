@@ -40,6 +40,14 @@ public class PackagingService : IPackagingService
         }
 
         Container container = GetReadyContainer(order, logisticCenterId);
+
+        List<Robot> orderedRobots = new List<Robot>();
+        foreach (OrderItem item in order.OrderItems)
+        {
+            List<Robot> robotsFromOrderItem = robotAssemblyService.GetAssembledRobots(item.Robot, item.Amount).ToList();
+            foreach (Robot robot in robotsFromOrderItem)
+                orderedRobots.Add(robot);
+        }
         return true;
     }
 
