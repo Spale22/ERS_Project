@@ -7,9 +7,10 @@ public class Robot
     public Guid Id { get; set; }
     public string Model { get; set; }
     public RobotPurpose Purpose { get; set; }
-    public int PayloadCapacityKg { get; set; }
+    public RobotSize Payload { get; set; }
     public string SerialNumber { get; set; }
     public Guid KeyComponentId { get; set; }
+    public Guid SecondaryComponentId { get; set; }
     public DateTime FinalAssemblyDate { get; set; }
     public int Price { get; set; }
 
@@ -18,20 +19,22 @@ public class Robot
         Id = Guid.Empty;
         Model = string.Empty;
         Purpose = RobotPurpose.Unknown;
-        PayloadCapacityKg = 0;
+        Payload = RobotSize.Unknown;
         SerialNumber = string.Empty;
         KeyComponentId = Guid.Empty;
+        SecondaryComponentId = Guid.Empty;
         FinalAssemblyDate = DateTime.MinValue;
         Price = 0;
     }
 
-    public Robot(Guid id, string model, int price, RobotPurpose purpose, int payloadCapacityKg, Guid keyComponentId, DateTime finalAssemblyDate)
+    public Robot(string model, int price, RobotPurpose purpose, RobotSize payload, Guid keyComponentId, Guid secondaryComponentId, DateTime finalAssemblyDate)
     {
-        Id = id;
+        Id = Guid.NewGuid();
         Model = model;
         Purpose = purpose;
-        PayloadCapacityKg = payloadCapacityKg;
+        Payload = payload;
         KeyComponentId = keyComponentId;
+        SecondaryComponentId = secondaryComponentId;
         FinalAssemblyDate = finalAssemblyDate;
         Price = price;
         SerialNumber = $"RB-2025-{Id}";
