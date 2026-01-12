@@ -18,7 +18,7 @@ public class ComponentProductionService : IComponentProductionService
     }
     public bool CalibratePrecision(Component component)
     {
-        if(component.PrecisionLevel > OptimalComponentTolerance.Tolerance)
+        if (component.PrecisionLevel > OptimalComponentTolerance.Tolerance)
         {
             component.PrecisionLevel -= component.PrecisionLevel - OptimalComponentTolerance.Tolerance;
         }

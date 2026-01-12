@@ -16,7 +16,7 @@ public class OrderService : IOrderService
         logger = log;
     }
 
-    public bool CreateOrder(PaymentType paymentType, SaleType saleType)
+    public bool CreateOrder(string destinationAddress, PaymentType paymentType, SaleType saleType)
     {
         if (!Enum.IsDefined(typeof(PaymentType), paymentType) || !Enum.IsDefined(typeof(SaleType), saleType))
         {
@@ -24,7 +24,7 @@ public class OrderService : IOrderService
             return false;
         }
 
-        Order order = new Order(saleType, paymentType);
+        Order order = new Order(destinationAddress, saleType, paymentType);
 
         repo.AddOrder(order);
 
