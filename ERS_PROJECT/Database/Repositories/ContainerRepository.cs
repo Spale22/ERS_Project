@@ -79,4 +79,8 @@ public class ContainerRepository : IContainerRepository
 
         return container.RobotIds.Remove(robotId);
     }
+
+    public IEnumerable<Container> GetAllContainers()
+            => db.Tables.Containers;
+
 }
