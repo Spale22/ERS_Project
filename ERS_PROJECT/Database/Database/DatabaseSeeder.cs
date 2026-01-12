@@ -1,0 +1,155 @@
+﻿using Domain.Enumerations;
+using Domain.Models;
+using Domain.Repositories;
+
+namespace Database.Database;
+
+public static class DatabaseSeeder
+{
+    public static void Seed(
+        IRobotRepository robotRepository,
+        IComponentRepository componentRepository,
+        ILogisticCenterRepository logisticCenterRepository)
+    {
+        Component weldingModule = new Component(
+            "WeldingModule",
+            0.010,
+            "Steel",
+            "Germany",
+            ComponentStatus.Tested
+        );
+
+        Component controlUnit = new Component(
+            "ControlUnit",
+            0.008,
+            "Aluminium",
+            "Japan",
+            ComponentStatus.Tested
+        );
+
+        Component transportModule = new Component(
+            "TransportModule",
+            0.012,
+            "Composite",
+            "USA",
+            ComponentStatus.Tested
+        );
+
+        Component powerSupply = new Component(
+            "PowerSupply",
+            0.014,
+            "Copper",
+            "Sweden",
+            ComponentStatus.Tested
+        );
+
+        Component hydraulicActuator = new Component(
+            "HydraulicActuator",
+            0.028,
+            "Steel",
+            "Italy",
+            ComponentStatus.Produced
+        );
+
+        Component coolingSystem = new Component(
+            "CoolingSystem",
+            0.007,
+            "Aluminium",
+            "Canada",
+            ComponentStatus.Tested
+        );
+
+        componentRepository.AddComponent(weldingModule);
+        componentRepository.AddComponent(controlUnit);
+        componentRepository.AddComponent(transportModule);
+
+        Robot r1 = new Robot
+        {
+            Id = Guid.NewGuid(),
+            Model = "RB-WELD-100",
+            Purpose = RobotPurpose.Welding,
+            Payload = RobotSize.Small,
+            KeyComponentId = weldingModule.Id,
+            SecondaryComponentId = powerSupply.Id,
+            FinalAssemblyDate = DateTime.Now,
+            Price = 25000
+        };
+
+        Robot r2 = new Robot
+        {
+            Id = Guid.NewGuid(),
+            Model = "RB-WELD-250",
+            Purpose = RobotPurpose.Welding,
+            Payload = RobotSize.Large,
+            KeyComponentId = weldingModule.Id,
+            SecondaryComponentId = hydraulicActuator.Id,
+            FinalAssemblyDate = DateTime.Now,
+            Price = 34000
+        };
+
+        Robot r3 = new Robot
+        {
+            Id = Guid.NewGuid(),
+            Model = "RB-ASSEMBLY-100",
+            Purpose = RobotPurpose.Assembly,
+            Payload = RobotSize.Small,
+            KeyComponentId = controlUnit.Id,
+            SecondaryComponentId = coolingSystem.Id,
+            FinalAssemblyDate = DateTime.Now,
+            Price = 22000
+        };
+
+        Robot r4 = new Robot
+        {
+            Id = Guid.NewGuid(),
+            Model = "RB-TRANSPORT-100",
+            Purpose = RobotPurpose.Transport,
+            Payload = RobotSize.Small,
+            KeyComponentId = transportModule.Id,
+            SecondaryComponentId = hydraulicActuator.Id,
+            FinalAssemblyDate = DateTime.Now,
+            Price = 20000
+        };
+
+        Robot r5 = new Robot
+        {
+            Id = Guid.NewGuid(),
+            Model = "RB-TRANSPORT-250",
+            Purpose = RobotPurpose.Transport,
+            Payload = RobotSize.Large,
+            KeyComponentId = transportModule.Id,
+            SecondaryComponentId = coolingSystem.Id,
+            FinalAssemblyDate = DateTime.Now,
+            Price = 29000
+        };
+
+        robotRepository.AddRobot(r1);
+        robotRepository.AddRobot(r2);
+        robotRepository.AddRobot(r3);
+        robotRepository.AddRobot(r4);
+        robotRepository.AddRobot(r5);
+
+        LogisticCenter lc1 = new LogisticCenter(
+            "Stuttgart Central",
+            "Zone A",
+            20
+        );
+
+        LogisticCenter lc2 = new LogisticCenter(
+            "Munich Hub",
+            "Zone B",
+            15
+        );
+
+        LogisticCenter lc3 = new LogisticCenter(
+            "Berlin Storage",
+            "Zone C",
+            10
+        );
+
+        logisticCenterRepository.AddLogisticCenter(lc1);
+        logisticCenterRepository.AddLogisticCenter(lc2);
+        logisticCenterRepository.AddLogisticCenter(lc3);
+
+    }
+}

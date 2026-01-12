@@ -33,7 +33,7 @@ public class SalesCatalogView
                 Console.WriteLine($"\n- Model: {robot.Model}");
                 Console.WriteLine($"\n- Price: {robot.Price} $");
                 Console.WriteLine($"\n- Purpose: {robot.Purpose}");
-                Console.WriteLine($"\n- Payload Capacity (kg): {robot.PayloadCapacityKg}");
+                Console.WriteLine($"\n- Payload Capacity (kg): {robot.Payload}");
                 Console.WriteLine($"\n- Final Assembly Date: {robot.FinalAssemblyDate.ToShortDateString()}");
                 Console.WriteLine("\n------------------------------------------------------");
             }
