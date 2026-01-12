@@ -6,56 +6,66 @@ namespace Database.Repositories;
 
 public class ComponentRepository : IComponentRepository
 {
-    IDatabase db;
+    private readonly IDatabase db;
+
     public ComponentRepository(IDatabase database)
     {
         db = database;
     }
+
     public bool AddComponent(Component component)
     {
-        try
-        {
-            return db.Tables.ComponentsTable.TryAdd(component.Id, component);
-        }
-        catch (Exception ex)
-        {
+        if (component == null)
             return false;
-        }
+
+        if (db.Tables.Components.Any(c => c.Id == component.Id))
+            return false;
+
+        db.Tables.Components.Add(component);
+        return true;
     }
+
     public bool DeleteComponent(Guid id)
     {
-        try
+        for (int i = 0; i < db.Tables.Components.Count; i++)
         {
-            return db.Tables.ComponentsTable.Remove(id);
+            if (db.Tables.Components[i].Id == id)
+                return db.Tables.Components.Remove(db.Tables.Components[i]);
         }
-        catch (Exception ex)
-        {
-            return false;
-        }
+
+        return false;
     }
+
     public Component GetComponentById(Guid id)
     {
-        try
-        {
-            return db.Tables.ComponentsTable.GetValueOrDefault(id);
-        }
-        catch (Exception ex)
-        {
-            return new Component();
-        }
+        return db.Tables.Components.FirstOrDefault(c => c.Id == id) ?? new Component();
     }
+
     public bool UpdateComponent(Guid id, Component newComponent)
+    {
+        if (newComponent == null)
+            return false;
+
+        for (int i = 0; i < db.Tables.Components.Count; i++)
+        {
+            if (db.Tables.Components[i].Id == id)
+            {
+                db.Tables.Components[i] = newComponent;
+                return true;
+            }
+        }
+
+        return false;
+    }
+    public IEnumerable<Component> GetComponentsByName(string componentName)
     {
         try
         {
-            if (!db.Tables.ComponentsTable.ContainsKey(id))
-                return false;
-            db.Tables.ComponentsTable[id] = newComponent;
-            return true;
+            return db.Tables.Components.Where(c => c.Name.Equals(componentName));
         }
-        catch (Exception ex)
+        catch
         {
-            return false;
+            return [];
         }
     }
 }

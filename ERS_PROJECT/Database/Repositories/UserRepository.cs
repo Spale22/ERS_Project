@@ -6,89 +6,65 @@ namespace Database.Repositories;
 
 public class UserRepository : IUserRepository
 {
-    IDatabase db;
+    private readonly IDatabase db;
 
     public UserRepository(IDatabase database)
     {
         db = database;
     }
+
     public bool AddUser(User user)
     {
-        try
-        {
-            return db.Tables.UsersTable.TryAdd(user.Id, user);
-        }
-        catch (Exception ex)
-        {
+        if (user == null)
             return false;
-        }
+
+        if (db.Tables.Users.Any(u => u.Id == user.Id))
+            return false;
+
+        db.Tables.Users.Add(user);
+        return true;
     }
 
-    public bool DeleteUser(Guid id)
+    public bool DeleteUser(Guid userId)
     {
-        try
+        for (int i = 0; i < db.Tables.Users.Count; i++)
         {
-            return db.Tables.UsersTable.Remove(id);
+            if (db.Tables.Users[i].Id == userId)
+                return db.Tables.Users.Remove(db.Tables.Users[i]);
         }
-        catch (Exception ex)
-        {
-            return false;
-        }
+
+        return false;
     }
 
-    public User GetUserById(Guid id)
+    public User GetUserById(Guid userId)
     {
-        try
-        {
-            return db.Tables.UsersTable.GetValueOrDefault(id);
-        }
-        catch (Exception ex)
-        {
-            return new User();
-        }
+        return db.Tables.Users.FirstOrDefault(u => u.Id == userId) ?? new User();
     }
 
     public IEnumerable<User> GetAllUsers()
     {
-        try
-        {
-            return db.Tables.UsersTable.Values.ToList();
-        }
-        catch (Exception ex)
-        {
-            return new List<User>();
-        }
+        return db.Tables.Users;
     }
 
-    public bool UpdateUser(Guid id, User newUser)
+    public bool UpdateUser(Guid userId, User newUser)
     {
-        try
-        {
-            if (!db.Tables.UsersTable.ContainsKey(id))
-                return false;
-            db.Tables.UsersTable[id] = newUser;
-            return true;
-        }
-        catch (Exception ex)
-        {
+        if (newUser == null)
             return false;
+
+        for (int i = 0; i < db.Tables.Users.Count; i++)
+        {
+            if (db.Tables.Users[i].Id == userId)
+            {
+                db.Tables.Users[i] = newUser;
+                return true;
+            }
         }
+
+        return false;
     }
 
     public User GetUserByUserName(string username)
     {
-        try
-        {
-            foreach (User user in db.Tables.UsersTable.Values)
-            {
-                if (user.UserName == username)
-                    return user;
-            }
-            return new User();
-        }
-        catch (Exception ex)
-        {
-            return new User();
-        }
+        return db.Tables.Users.FirstOrDefault(u => u.UserName == username) ?? new User();
     }
 }

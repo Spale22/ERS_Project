@@ -5,7 +5,9 @@ namespace Domain.Repositories;
 public interface IOrderRepository
 {
     public bool AddOrder(Order order);
-    public bool UpdateOrder(Guid id, Order order);
-    public bool DeleteOrder(Guid id);
-    public Order GetOrderById(Guid id);
+    public bool UpdateOrder(Guid orderId, Order order);
+    public bool DeleteOrder(Guid orderId);
+    public Order GetOrderById(Guid orderId);
+    public bool AddOrderItemToOrder(Guid orderId, OrderItem orderItem);
+    public bool RemoveOrderItemFromOrder(Guid orderId, OrderItem orderItem);
 }

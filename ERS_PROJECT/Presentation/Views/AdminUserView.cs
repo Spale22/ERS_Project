@@ -1,10 +1,9 @@
 ﻿using Domain.Models;
 using Domain.Services;
-using Domain.Views;
 
 namespace Presentation.Views;
 
-public class AdminUserView : IAdminUserView
+public class AdminUserView
 {
     IAdminUserViewService service;
 

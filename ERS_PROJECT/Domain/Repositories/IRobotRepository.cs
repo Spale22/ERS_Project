@@ -5,7 +5,7 @@ namespace Domain.Repositories;
 public interface IRobotRepository
 {
     public bool AddRobot(Robot robot);
-    public bool UpdateRobot(Guid id, Robot robot);
-    public bool DeleteRobot(Guid id);
-    public Robot GetRobotById(Guid id);
+    public bool UpdateRobot(Guid robotId, Robot robot);
+    public bool DeleteRobot(Guid robotId);
+    public Robot GetRobotById(Guid robotId);
 }

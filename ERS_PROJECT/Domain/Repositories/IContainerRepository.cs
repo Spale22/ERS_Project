@@ -5,8 +5,11 @@ namespace Domain.Repositories;
 public interface IContainerRepository
 {
     public bool AddContainer(Container container);
-    public bool DeleteContainer(Guid id);
-    public bool UpdateContainer(Guid id, Container newContainer);
-    public Container GetContainerById(Guid id);
+    public bool DeleteContainer(Guid containerId);
+    public bool UpdateContainer(Guid containerId, Container newContainer);
+    public Container GetContainerById(Guid containerId);
+    public IEnumerable<Container> GetAllContainers();
+    public bool AddRobotToContainer(Guid containerId, Guid robotId);
+    public bool RemoveRobotFromContainer(Guid containerId, Guid robotId);
 
 }

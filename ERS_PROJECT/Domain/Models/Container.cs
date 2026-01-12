@@ -20,10 +20,10 @@ public class Container
         ContainerStatus = ContainerStatus.Unknown;
     }
 
-    public Container(List<Guid> robotIds, Guid id, string label, string destinationAddress,
+    public Container(string label, string destinationAddress,
                      Guid logisticCenterId, ContainerStatus containerStatus)
     {
-        Id = id;
+        Id = Guid.NewGuid();
         Label = label;
         DestinationAddress = destinationAddress;
         LogisticCenterId = logisticCenterId;

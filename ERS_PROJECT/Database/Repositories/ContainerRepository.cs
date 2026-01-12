@@ -6,56 +6,81 @@ namespace Database.Repositories;
 
 public class ContainerRepository : IContainerRepository
 {
-    IDatabase db;
+    private readonly IDatabase db;
+
     public ContainerRepository(IDatabase database)
     {
         db = database;
     }
+
     public bool AddContainer(Container container)
     {
-        try
-        {
-            return db.Tables.ContainersTable.TryAdd(container.Id, container);
-        }
-        catch (Exception ex)
-        {
+        if (container == null)
             return false;
-        }
-    }
-    public bool DeleteContainer(Guid id)
-    {
-        try
-        {
-            return db.Tables.ContainersTable.Remove(id);
-        }
-        catch (Exception ex)
-        {
+
+        if (db.Tables.Containers.Any(c => c.Id == container.Id))
             return false;
-        }
+
+        db.Tables.Containers.Add(container);
+        return true;
     }
-    public Container GetContainerById(Guid id)
+
+    public bool DeleteContainer(Guid containerId)
     {
-        try
+        for (int i = 0; i < db.Tables.Containers.Count; i++)
         {
-            return db.Tables.ContainersTable.GetValueOrDefault(id);
+            if (db.Tables.Containers[i].Id == containerId)
+                return db.Tables.Containers.Remove(db.Tables.Containers[i]);
         }
-        catch (Exception ex)
-        {
-            return new Container();
-        }
+
+        return false;
     }
-    public bool UpdateContainer(Guid id, Container newContainer)
+
+    public Container GetContainerById(Guid containerId)
     {
-        try
-        {
-            if (!db.Tables.ContainersTable.ContainsKey(id))
-                return false;
-            db.Tables.ContainersTable[id] = newContainer;
-            return true;
-        }
-        catch (Exception ex)
-        {
+        return db.Tables.Containers.FirstOrDefault(c => c.Id == containerId) ?? new Container();
+    }
+
+    public bool UpdateContainer(Guid containerId, Container newContainer)
+    {
+        if (newContainer == null)
             return false;
+
+        for (int i = 0; i < db.Tables.Containers.Count; i++)
+        {
+            if (db.Tables.Containers[i].Id == containerId)
+            {
+                db.Tables.Containers[i] = newContainer;
+                return true;
+            }
         }
+
+        return false;
     }
+
+    public bool AddRobotToContainer(Guid containerId, Guid robotId)
+    {
+        Container container = GetContainerById(containerId);
+
+        if (container == null || container.Id == Guid.Empty)
+            return false;
+
+        container.RobotIds.Add(robotId);
+
+        return true;
+    }
+
+    public bool RemoveRobotFromContainer(Guid containerId, Guid robotId)
+    {
+        Container container = GetContainerById(containerId);
+
+        if (container == null || container.Id == Guid.Empty)
+            return false;
+
+        return container.RobotIds.Remove(robotId);
+    }
+
+    public IEnumerable<Container> GetAllContainers()
+            => db.Tables.Containers;
+
 }

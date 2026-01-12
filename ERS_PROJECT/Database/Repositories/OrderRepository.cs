@@ -6,62 +6,77 @@ namespace Database.Repositories;
 
 public class OrderRepository : IOrderRepository
 {
-    IDatabase database;
-    public OrderRepository(IDatabase _database)
-    {
-        database = _database;
+    private readonly IDatabase db;
 
+    public OrderRepository(IDatabase database)
+    {
+        db = database;
     }
+
     public bool AddOrder(Order order)
     {
-        try
-        {
-            database.Tables.OrdersTable.TryAdd(order.Id, order);
-            return true;
-        }
-        catch (Exception ex)
-        {
+        if (order == null)
             return false;
-        }
+
+        if (db.Tables.Orders.Any(o => o.Id == order.Id))
+            return false;
+
+        db.Tables.Orders.Add(order);
+        return true;
     }
 
-    public bool DeleteOrder(Guid id)
+    public bool DeleteOrder(Guid orderId)
     {
-        try
+        for (int i = 0; i < db.Tables.Orders.Count; i++)
         {
-            return database.Tables.OrdersTable.Remove(id);
+            if (db.Tables.Orders[i].Id == orderId)
+                return db.Tables.Orders.Remove(db.Tables.Orders[i]);
         }
-        catch (Exception ex)
-        {
-            return false;
-        }
+
+        return false;
     }
 
-    public Order GetOrderById(Guid id)
+    public Order GetOrderById(Guid orderId)
     {
-        try
-        {
-            return database.Tables.OrdersTable.GetValueOrDefault(id);
-        }
-        catch (Exception ex)
-        {
-            return new Order();
-        }
+        return db.Tables.Orders.FirstOrDefault(o => o.Id == orderId) ?? new Order();
     }
 
-    public bool UpdateOrder(Guid id, Order order)
+    public bool UpdateOrder(Guid orderId, Order order)
     {
-        try
-        {
-            if (!database.Tables.OrdersTable.ContainsKey(id))
-                return false;
-
-            database.Tables.OrdersTable[id] = order;
-            return true;
-        }
-        catch (Exception ex)
-        {
+        if (order == null)
             return false;
+
+        for (int i = 0; i < db.Tables.Orders.Count; i++)
+        {
+            if (db.Tables.Orders[i].Id == orderId)
+            {
+                db.Tables.Orders[i] = order;
+                return true;
+            }
         }
+
+        return false;
+    }
+
+    public bool AddOrderItemToOrder(Guid orderId, OrderItem orderItem)
+    {
+        Order order = GetOrderById(orderId);
+
+        if (order == null || order.Id == Guid.Empty)
+            return false;
+
+        order.OrderItems.Add(orderItem);
+
+        return true;
+    }
+
+    public bool RemoveOrderItemFromOrder(Guid orderId, OrderItem orderItem)
+    {
+        Order order = GetOrderById(orderId);
+
+        if (order == null || order.Id == Guid.Empty)
+            return false;
+
+        return order.OrderItems.Remove(orderItem);
     }
 }

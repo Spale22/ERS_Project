@@ -6,56 +6,89 @@ namespace Database.Repositories;
 
 public class SalesCatalogRepository : ISalesCatalogRepository
 {
-    IDatabase db;
+    private readonly IDatabase db;
+
     public SalesCatalogRepository(IDatabase database)
     {
         db = database;
     }
+
     public bool AddSalesCatalog(SalesCatalog salesCatalog)
     {
-        try
-        {
-            return db.Tables.SalesCatalogsTable.TryAdd(salesCatalog.CatalogId, salesCatalog);
-        }
-        catch (Exception ex)
-        {
+        if (salesCatalog == null)
             return false;
-        }
-    }
-    public bool DeleteSalesCatalog(Guid id)
-    {
-        try
-        {
-            return db.Tables.SalesCatalogsTable.Remove(id);
-        }
-        catch (Exception ex)
-        {
+
+        if (db.Tables.SalesCatalogs.Any(sc => sc.CatalogId == salesCatalog.CatalogId))
             return false;
-        }
+
+        db.Tables.SalesCatalogs.Add(salesCatalog);
+        return true;
     }
-    public SalesCatalog GetSalesCatalogById(Guid id)
+
+    public bool DeleteSalesCatalog(Guid catalogId)
     {
-        try
+        for (int i = 0; i < db.Tables.SalesCatalogs.Count; i++)
         {
-            return db.Tables.SalesCatalogsTable.GetValueOrDefault(id);
+            if (db.Tables.SalesCatalogs[i].CatalogId == catalogId)
+                return db.Tables.SalesCatalogs.Remove(db.Tables.SalesCatalogs[i]);
         }
-        catch (Exception ex)
-        {
-            return new SalesCatalog();
-        }
+
+        return false;
     }
-    public bool UpdateSalesCatalog(Guid id, SalesCatalog newSalesCatalog)
+
+    public SalesCatalog GetSalesCatalogById(Guid catalogId)
     {
-        try
-        {
-            if (!db.Tables.SalesCatalogsTable.ContainsKey(id))
-                return false;
-            db.Tables.SalesCatalogsTable[id] = newSalesCatalog;
-            return true;
-        }
-        catch (Exception ex)
-        {
+        return db.Tables.SalesCatalogs.FirstOrDefault(sc => sc.CatalogId == catalogId) ?? new SalesCatalog();
+    }
+
+    public bool UpdateSalesCatalog(Guid catalogId, SalesCatalog newSalesCatalog)
+    {
+        if (newSalesCatalog == null)
             return false;
+
+        for (int i = 0; i < db.Tables.SalesCatalogs.Count; i++)
+        {
+            if (db.Tables.SalesCatalogs[i].CatalogId == catalogId)
+            {
+                db.Tables.SalesCatalogs[i] = newSalesCatalog;
+                return true;
+            }
         }
+
+        return false;
+    }
+
+    public bool AddRobotToSalesCatalog(Guid catalogId, Robot robot)
+    {
+        SalesCatalog salesCatalog = GetSalesCatalogById(catalogId);
+
+        if (salesCatalog == null || salesCatalog.CatalogId == Guid.Empty)
+            return false;
+
+        if (salesCatalog.Robots.Any(r => r.Id == robot.Id))
+            return false;
+
+        salesCatalog.Robots.Add(robot);
+
+        return true;
+    }
+
+    public bool RemoveRobotFromSalesCatalog(Guid catalogId, Guid robotId)
+    {
+        SalesCatalog salesCatalog = GetSalesCatalogById(catalogId);
+
+        if (salesCatalog == null || salesCatalog.CatalogId == Guid.Empty)
+            return false;
+
+        for (int i = 0; i < salesCatalog.Robots.Count; i++)
+        {
+            if (salesCatalog.Robots[i].Id == robotId)
+            {
+                salesCatalog.Robots.RemoveAt(i);
+                return true;
+            }
+        }
+
+        return false;
     }
 }

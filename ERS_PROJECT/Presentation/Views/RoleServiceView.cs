@@ -1,11 +1,10 @@
 ﻿using Domain.Enumerations;
 using Domain.Models;
 using Domain.Services;
-using Domain.Views;
 
 namespace Presentation.Views;
 
-public class RoleServiceView : IRoleServiceView
+public class RoleServiceView
 {
     private readonly IRoleService roleService;
 

@@ -15,6 +15,7 @@ public class User
 
     public User(string username, string password, string name, string lastname, UsersRole role)
     {
+        Id = Guid.NewGuid();
         UserName = username;
         Password = password;
         Name = name;

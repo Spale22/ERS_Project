@@ -31,9 +31,33 @@ public class OrderMenu
         Int32.TryParse(Console.ReadLine(), out input);
         PaymentType paymentType = (PaymentType)input;
 
+        Console.WriteLine("Choose destination address:");
+        Console.WriteLine("1 - Stuttgart Central");
+        Console.WriteLine("2 - Berlin Warehouse");
+        Console.WriteLine("3 - Munich Hub");
+        Int32.TryParse(Console.ReadLine(), out input);
+        string destinationAddress;
+        switch (input)
+        {
+            case 1:
+                destinationAddress = "Stuttgart Central";
+                break;
+            case 2:
+                destinationAddress = "Berlin Warehouse";
+                break;
+            case 3:
+                destinationAddress = "Munich Hub";
+                break;
+            default:
+                destinationAddress = "Stuttgart Central";
+                break;
+        }
         try
         {
-            bool orderCreated = service.CreateOrder(paymentType, saleType);
+            if (service.CreateOrder(destinationAddress, paymentType, saleType))
+                Console.WriteLine("Order created successfully.");
+            else
+                Console.WriteLine("Order creation failed.");
         }
         catch (Exception ex)
         {
