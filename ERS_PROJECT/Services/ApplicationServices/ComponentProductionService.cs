@@ -1,4 +1,5 @@
-﻿using Domain.Enumerations;
+﻿using Domain.Constants;
+using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
@@ -17,7 +18,11 @@ public class ComponentProductionService : IComponentProductionService
     }
     public bool CalibratePrecision(Component component)
     {
-        throw new NotImplementedException();
+        if(component.PrecisionLevel > OptimalComponentTolerance.Tolerance)
+        {
+            component.PrecisionLevel -= component.PrecisionLevel - OptimalComponentTolerance.Tolerance;
+        }
+        return MarkComponentAsTested(component.Name, 1);
     }
 
     public Component ManufactureComponent(string componentName, string componentManufactureMaterial, string componentManufactureCountry)
