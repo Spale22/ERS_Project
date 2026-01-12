@@ -1,6 +1,6 @@
-﻿using Domain.Services;
+﻿using Domain.Enumerations;
+using Domain.Services;
 using System.Globalization;
-using Domain.Enumerations;
 
 namespace Services.LoggerServices;
 
