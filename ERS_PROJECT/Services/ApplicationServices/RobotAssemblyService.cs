@@ -23,7 +23,32 @@ public class RobotAssemblyService : IRobotAssemblyService
 
     public Robot StartAssembly(Robot robot)
     {
-        throw new NotImplementedException();
+        Component keyComponent = componentRepository.GetComponentById(robot.KeyComponentId);
+        Component secondaryComponent = componentRepository.GetComponentById(robot.SecondaryComponentId);
+
+        if(keyComponent == null || keyComponent.Id == Guid.Empty)
+        {
+            logger.Log(LogType.ERROR, "Key component undefined");
+            return new Robot();
+        }
+        if (secondaryComponent == null || secondaryComponent.Id == Guid.Empty)
+        {
+            logger.Log(LogType.ERROR, "Secondary component undefined");
+            return new Robot();
+        }
+
+        Component newKeyComponent = componentProductionService.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureMaterial);
+        Component newSecondaryComponent = componentProductionService.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureMaterial);
+
+        if(newKeyComponent == null ||  newKeyComponent.Id == Guid.Empty || newSecondaryComponent == null || newSecondaryComponent.Id == Guid.Empty)
+        {
+            logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");
+            return new Robot();
+        }
+
+        Robot newRobot = new Robot(robot.Model, robot.Price, robot.Purpose, robot.Payload, newKeyComponent.Id, newSecondaryComponent.Id, robot.FinalAssemblyDate);
+
+        return newRobot;
     }
     public IEnumerable<Robot> GetAssembledRobots(Robot robot, int numberOfUnits)
     {
