@@ -1,7 +1,9 @@
-﻿namespace Domain.Services;
+﻿using Domain.Models;
+
+namespace Domain.Services;
 
 public interface IPackagingService
 {
     public bool PackageOrder(Guid orderId, Guid logisticCenterId);
-    public bool ShipCointainer(Guid cointainerId);
+    public bool ShipCointainer(Container container);
 }

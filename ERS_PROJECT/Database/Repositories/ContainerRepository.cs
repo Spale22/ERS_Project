@@ -58,28 +58,6 @@ public class ContainerRepository : IContainerRepository
         return false;
     }
 
-    public bool AddRobotToContainer(Guid containerId, Guid robotId)
-    {
-        Container container = GetContainerById(containerId);
-
-        if (container == null || container.Id == Guid.Empty)
-            return false;
-
-        container.RobotIds.Add(robotId);
-
-        return true;
-    }
-
-    public bool RemoveRobotFromContainer(Guid containerId, Guid robotId)
-    {
-        Container container = GetContainerById(containerId);
-
-        if (container == null || container.Id == Guid.Empty)
-            return false;
-
-        return container.RobotIds.Remove(robotId);
-    }
-
     public IEnumerable<Container> GetAllContainers()
             => db.Tables.Containers;
 

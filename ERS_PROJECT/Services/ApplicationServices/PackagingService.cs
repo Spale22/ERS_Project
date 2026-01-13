@@ -24,10 +24,44 @@ public class PackagingService : IPackagingService
     {
         List<Container> containers = containerRepository.GetAllContainers().ToList();
 
-        Container availableContainer = containers.FirstOrDefault(c => c.ContainerStatus == ContainerStatus.Ready && c.LogisticCenterId == logisticCenterId) ??
-            new Container($"Container{++containerCounter}", order.DestinationAddress, logisticCenterId, ContainerStatus.Ready);
+        Container availableContainer = containers.FirstOrDefault(c => c.ContainerStatus == ContainerStatus.Ready && c.LogisticCenterId == logisticCenterId) ?? new Container();
+
+        if (availableContainer != null && availableContainer.Id != Guid.Empty)
+            return availableContainer;
+
+        availableContainer = new Container($"Container{++containerCounter}", order.DestinationAddress, logisticCenterId, ContainerStatus.Ready);
+
+        if (!containerRepository.AddContainer(availableContainer))
+        {
+            logger.Log(LogType.ERROR, "Failed to add new Container to repository.");
+            return new Container();
+        }
 
         return availableContainer;
+    }
+
+    private List<Robot> GetOrderedRobots(Order order)
+    {
+        List<Robot> orderedRobots = new List<Robot>();
+        foreach (OrderItem item in order.OrderItems)
+        {
+            List<Robot> robotsFromOrderItem = robotAssemblyService.GetAssembledRobots(item.Robot, item.Amount).ToList();
+            foreach (Robot robot in robotsFromOrderItem)
+                orderedRobots.Add(robot);
+        }
+        return orderedRobots;
+    }
+
+    private bool LoadRobotsInContainers(List<Robot> preapredRobots, Container container)
+    {
+        foreach (Robot robot in preapredRobots)
+            container.RobotIds.Add(robot.Id);
+        if (!containerRepository.UpdateContainer(container.Id, container))
+        {
+            logger.Log(LogType.ERROR, "Failed to update Container in repository after loading robots.");
+            return false;
+        }
+        return true;
     }
     public bool PackageOrder(Guid orderId, Guid logisticCenterId)
     {
@@ -41,18 +75,31 @@ public class PackagingService : IPackagingService
 
         Container container = GetReadyContainer(order, logisticCenterId);
 
-        List<Robot> orderedRobots = new List<Robot>();
-        foreach (OrderItem item in order.OrderItems)
+        if (container == null || container.Id == Guid.Empty)
+            return false;
+
+        List<Robot> orderedRobots = GetOrderedRobots(order);
+
+        if (orderedRobots.Count == 0)
         {
-            List<Robot> robotsFromOrderItem = robotAssemblyService.GetAssembledRobots(item.Robot, item.Amount).ToList();
-            foreach (Robot robot in robotsFromOrderItem)
-                orderedRobots.Add(robot);
+            logger.Log(LogType.ERROR, $"Thera are no robots ordered in Order with ID {orderId}.");
+            return false;
         }
-        return true;
+
+        if (!LoadRobotsInContainers(orderedRobots, container))
+            return false;
+
+        return ShipCointainer(container);
     }
 
-    public bool ShipCointainer(Guid cointainerId)
+    public bool ShipCointainer(Container container)
     {
-        throw new NotImplementedException();
+        container.ContainerStatus = ContainerStatus.InTransit;
+        if (!containerRepository.UpdateContainer(container.Id, container))
+        {
+            logger.Log(LogType.ERROR, $"Failed to update Container ID: {container.Id} in repository to InTransit status.");
+            return false;
+        }
+        return true;
     }
 }
