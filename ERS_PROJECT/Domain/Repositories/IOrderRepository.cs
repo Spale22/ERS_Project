@@ -10,4 +10,5 @@ public interface IOrderRepository
     public Order GetOrderById(Guid orderId);
     public bool AddOrderItemToOrder(Guid orderId, OrderItem orderItem);
     public bool RemoveOrderItemFromOrder(Guid orderId, OrderItem orderItem);
+    public IEnumerable<Order> GetAllOrders();
 }

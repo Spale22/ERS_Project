@@ -1,4 +1,5 @@
 ﻿using Domain.Database;
+using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
 
@@ -61,4 +62,16 @@ public class ContainerRepository : IContainerRepository
     public IEnumerable<Container> GetAllContainers()
             => db.Tables.Containers;
 
+    public IEnumerable<Container> GetRequestedContainers(int numberOfContainers)
+    {
+        if (db.Tables.Containers.Where(c => c.ContainerStatus == ContainerStatus.InTransit).Count() < numberOfContainers)
+        {
+            return [];
+        }
+
+        return db.Tables.Containers
+                 .Where(c => c.ContainerStatus == ContainerStatus.InTransit)
+                 .Take(numberOfContainers)
+                 .ToList();
+    }
 }
