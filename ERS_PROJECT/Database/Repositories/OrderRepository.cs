@@ -79,4 +79,9 @@ public class OrderRepository : IOrderRepository
 
         return order.OrderItems.Remove(orderItem);
     }
+
+    public IEnumerable<Order> GetAllOrders()
+    { 
+        return db.Tables.Orders;
+    }
 }

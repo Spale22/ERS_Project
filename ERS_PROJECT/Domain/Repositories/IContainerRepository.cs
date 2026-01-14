@@ -11,5 +11,5 @@ public interface IContainerRepository
     public IEnumerable<Container> GetAllContainers();
     public bool AddRobotToContainer(Guid containerId, Guid robotId);
     public bool RemoveRobotFromContainer(Guid containerId, Guid robotId);
-
+    public IEnumerable<Container> GetRequestedContainers(int numberOfContainers);
 }
