@@ -79,4 +79,9 @@ public class LogisticCenterRepository : ILogisticCenterRepository
 
         return logisticCenter.ContainerIds.Remove(containerId);
     }
+
+    public IEnumerable<LogisticCenter> GetAllLogisticCenters()
+    {
+        return db.Tables.LogisticCenters;
+    }
 }
