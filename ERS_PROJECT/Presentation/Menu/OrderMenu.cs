@@ -1,4 +1,5 @@
 ﻿using Domain.Enumerations;
+using Domain.Models;
 using Domain.Services;
 
 namespace Presentation.Menu;
@@ -62,6 +63,32 @@ public class OrderMenu
         catch (Exception ex)
         {
             Console.WriteLine($"Error: {ex.Message}");
+        }
+    }
+    public void DisplayOrder(ref User currentUser)
+    {
+        while (true)
+        {
+            Console.WriteLine("\n================ Order Menu ================\n");
+            Console.WriteLine("1 - Create Order");
+            Console.WriteLine("2 - Back to Main Menu");
+            Console.WriteLine("3 - Logout");
+            Console.Write("Choice: ");
+            string choice = Console.ReadLine() ?? "";
+            switch (choice)
+            {
+                case "1":
+                    CreateOrder();
+                    break;
+                case "2":
+                    return;
+                case "3":
+                    currentUser = new User();
+                    return;
+                default:
+                    Console.WriteLine("Invalid option.");
+                    break;
+            }
         }
     }
 }
