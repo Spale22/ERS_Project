@@ -5,9 +5,9 @@ namespace Presentation.Views;
 
 public class SalesCatalogView
 {
-    ISalesCatalogViewService service;
+    ISalesService service;
 
-    public SalesCatalogView(ISalesCatalogViewService salesCatalogViewService)
+    public SalesCatalogView(ISalesService salesCatalogViewService)
     {
         service = salesCatalogViewService;
     }
