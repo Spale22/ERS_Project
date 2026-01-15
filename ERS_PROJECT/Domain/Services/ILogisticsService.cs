@@ -1,8 +1,10 @@
-﻿using Domain.Models;
-
-namespace Domain.Services;
+﻿namespace Domain.Services;
 
 public interface ILogisticsService
 {
-    public IEnumerable<Container> DeliverContainers(int numberOfRequestedContainers);
+    public bool DeliverContainers(int numberOfRequestedContainers);
+
+    public int MaxContainersPerShipment { get; }
+
+    public double PreparationTimePerContainer { get; }
 }
