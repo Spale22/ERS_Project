@@ -59,28 +59,25 @@ public class RoleServiceView
     }
     public void DisplayRoleAssignmentMenu(ref User currentUser)
     {
-        while (true)
+        Console.WriteLine("\n================ Role Assignment Menu ================\n");
+        Console.WriteLine("1 - Assign Role to User");
+        Console.WriteLine("2 - Back to Main Menu");
+        Console.WriteLine("3 - Logout");
+        Console.Write("Choice: ");
+        string choice = Console.ReadLine() ?? "";
+        switch (choice)
         {
-            Console.WriteLine("\n================ Role Assignment Menu ================\n");
-            Console.WriteLine("1 - Assign Role to User");
-            Console.WriteLine("2 - Back to Main Menu");
-            Console.WriteLine("3 - Logout");
-            Console.Write("Choice: ");
-            string choice = Console.ReadLine() ?? "";
-            switch (choice)
-            {
-                case "1":
-                    AssignRoleInteractive(currentUser);
-                    break;
-                case "2":
-                    return;
-                case "3":
-                    currentUser = new User();
-                    return;
-                default:
-                    Console.WriteLine("Invalid option.");
-                    break;
-            }
+            case "1":
+                AssignRoleInteractive(currentUser);
+                break;
+            case "2":
+                return;
+            case "3":
+                currentUser = new User();
+                return;
+            default:
+                Console.WriteLine("Invalid option.");
+                break;
         }
     }
 }
