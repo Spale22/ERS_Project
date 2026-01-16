@@ -93,7 +93,6 @@ public class PackagingServiceTests
     [Test]
     public void PackageOrder_NoAvailableContainer_CreatesNewContainer()
     {
-        var orderId = Guid.NewGuid();
         var logisticCenterId = Guid.NewGuid();
 
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
@@ -104,7 +103,7 @@ public class PackagingServiceTests
         var assembledRobots = new List<Robot> { robot };
 
         _orderRepository
-            .Setup(x => x.GetOrderById(orderId))
+            .Setup(x => x.GetOrderById(order.Id))
             .Returns(order);
 
         _containerRepository
@@ -123,7 +122,7 @@ public class PackagingServiceTests
             .Setup(x => x.UpdateContainer(It.IsAny<Guid>(), It.IsAny<Container>()))
             .Returns(true);
 
-        var result = _packagingService.PackageOrder(orderId, logisticCenterId);
+        var result = _packagingService.PackageOrder(order.Id, logisticCenterId);
 
         Assert.That(result, Is.True);
 
@@ -132,7 +131,7 @@ public class PackagingServiceTests
                 c.Label.StartsWith("Container") &&
                 c.DestinationAddress == order.DestinationAddress &&
                 c.LogisticCenterId == logisticCenterId &&
-                c.ContainerStatus == ContainerStatus.Ready
+                c.ContainerStatus == ContainerStatus.InTransit
             )),
             Times.Once
         );

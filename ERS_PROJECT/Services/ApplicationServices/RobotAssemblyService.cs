@@ -53,7 +53,7 @@ public class RobotAssemblyService : IRobotAssemblyService
 
         if (newKeyComponent.Id == Guid.Empty)
         {
-            newKeyComponent = componentProductionService.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureMaterial);
+            newKeyComponent = componentProductionService.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureCountry);
             if (newKeyComponent == null || newKeyComponent.Id == Guid.Empty)
             {
                 logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");
@@ -65,7 +65,7 @@ public class RobotAssemblyService : IRobotAssemblyService
 
         if (newSecondaryComponent.Id == Guid.Empty)
         {
-            newSecondaryComponent = componentProductionService.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureMaterial);
+            newSecondaryComponent = componentProductionService.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureCountry);
             if (newSecondaryComponent == null || newSecondaryComponent.Id == Guid.Empty)
             {
                 logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");

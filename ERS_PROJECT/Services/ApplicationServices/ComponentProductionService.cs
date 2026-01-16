@@ -63,7 +63,7 @@ public class ComponentProductionService : IComponentProductionService
 
         if (markedComponents == number)
         {
-            logger.Log(LogType.INFO, $"Marked {number} components of type <{componentName}> as tested was successful");
+            logger.Log(LogType.INFO, $"Marking {number} components of type <{componentName}> as tested was successful");
             return true;
         }
         else

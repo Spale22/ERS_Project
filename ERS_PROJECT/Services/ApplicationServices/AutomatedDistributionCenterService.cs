@@ -47,6 +47,8 @@ public class AutomatedDistributionCenterService : ILogisticsService
     public bool DeliverContainers(int numberOfRequestedContainers)
     {
         List<Container> readyContainers = GetContainersReadyForDelivery();
+        if (numberOfRequestedContainers > readyContainers.Count)
+            logger.Log(LogType.WARNING, "Requested number of containers exceeds available ready containers.");
         for (int i = 0; i < numberOfRequestedContainers; i++)
         {
             if (readyContainers.Count == 0)
@@ -54,9 +56,7 @@ public class AutomatedDistributionCenterService : ILogisticsService
                 logger.Log(LogType.INFO, "No containers are ready for delivery.");
                 return false;
             }
-            if (numberOfRequestedContainers > readyContainers.Count)
-                logger.Log(LogType.WARNING, "Requested number of containers exceeds available ready containers.");
-            if (i >= readyContainers.Count || i > MaxContainersPerShipment)
+            if (i >= readyContainers.Count || i >= MaxContainersPerShipment)
                 break;
             Container containerToDeliver = readyContainers[i];
             Thread.Sleep((int)(PreparationTimePerContainer * 1000));

@@ -16,7 +16,7 @@ public class SalesCatalogTests
             new Robot("Robot2", 1500, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now)
         };
 
-        SalesCatalog catalog = new(robots);
+        SalesCatalog catalog = new(Guid.NewGuid(), robots);
 
         Assert.That(catalog, Is.Not.Null);
         Assert.That(catalog.CatalogId, Is.Not.EqualTo(Guid.Empty));
@@ -40,7 +40,7 @@ public class SalesCatalogTests
     {
         List<Robot> robots = new();
 
-        SalesCatalog catalog = new(robots);
+        SalesCatalog catalog = new(Guid.NewGuid(), robots);
 
         Assert.That(catalog, Is.Not.Null);
         Assert.That(catalog.CatalogId, Is.Not.EqualTo(Guid.Empty));
@@ -54,8 +54,8 @@ public class SalesCatalogTests
         List<Robot> robots1 = new();
         List<Robot> robots2 = new();
 
-        SalesCatalog catalog1 = new(robots1);
-        SalesCatalog catalog2 = new(robots2);
+        SalesCatalog catalog1 = new(Guid.NewGuid(), robots1);
+        SalesCatalog catalog2 = new(Guid.NewGuid(), robots2);
 
         Assert.That(catalog1.CatalogId, Is.Not.EqualTo(catalog2.CatalogId));
     }

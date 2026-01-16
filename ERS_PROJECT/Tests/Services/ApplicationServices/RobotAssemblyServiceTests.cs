@@ -124,17 +124,40 @@ public class RobotAssemblyServiceTests
     [Test]
     public void GetAssembledRobots_ValidRequest_ReturnsRequestedNumberOfRobots()
     {
-        var robot = new Robot("TestRobot", 10000, RobotPurpose.Welding, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-        int numberOfUnits = 3;
-
+        var componentsStore = new List<Component>();
         var keyComponent = new Component("Key Component", 0.01, "Steel", "Germany", ComponentStatus.Tested);
         var secondaryComponent = new Component("Secondary Component", 0.012, "Aluminum", "Japan", ComponentStatus.Tested);
+        componentsStore.Add(keyComponent);
+        componentsStore.Add(secondaryComponent);
 
+        var robot = new Robot("TestRobot", 10000, RobotPurpose.Welding, RobotSize.Large, keyComponent.Id, secondaryComponent.Id, DateTime.Now);
+        int numberOfUnits = 3;
+
+        _robotRepository.Setup(x => x.AddRobot(It.IsAny<Robot>())).Returns(true);
         _componentRepository.Setup(x => x.GetComponentById(robot.KeyComponentId)).Returns(keyComponent);
         _componentRepository.Setup(x => x.GetComponentById(robot.SecondaryComponentId)).Returns(secondaryComponent);
-        _componentRepository.Setup(x => x.GetComponentsByName(It.IsAny<string>())).Returns(new[] { keyComponent, secondaryComponent });
-        _componentRepository.Setup(x => x.UpdateComponent(It.IsAny<Guid>(), It.IsAny<Component>())).Returns(true);
-        _robotRepository.Setup(x => x.AddRobot(It.IsAny<Robot>())).Returns(true);
+        _componentRepository.Setup(x => x.GetComponentsByName(It.IsAny<string>()))
+            .Returns((string name) => componentsStore.Where(c => c.Name == name).ToList());
+        _componentRepository.Setup(x => x.AddComponent(It.IsAny<Component>()))
+            .Returns((Component c) =>
+            {
+                componentsStore.Add(c);
+                return true;
+            });
+        _componentRepository.Setup(x => x.UpdateComponent(It.IsAny<Guid>(), It.IsAny<Component>()))
+            .Returns((Guid id, Component updated) =>
+            {
+                var idx = componentsStore.FindIndex(c => c.Id == id);
+                if (idx >= 0)
+                {
+                    componentsStore[idx] = updated;
+                    return true;
+                }
+                return false;
+            });
+
+        var realComponentProductionService = new ComponentProductionService(_componentRepository.Object, _loggerService.Object);
+        _robotAssemblyService = new RobotAssemblyService(_componentRepository.Object, _robotRepository.Object, realComponentProductionService, _loggerService.Object);
 
         var result = _robotAssemblyService.GetAssembledRobots(robot, numberOfUnits);
 

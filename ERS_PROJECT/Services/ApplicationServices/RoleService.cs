@@ -18,7 +18,12 @@ public class RoleService : IRoleService
 
     public bool AssignRole(User admin, Guid userId, UsersRole newRole)
     {
-        if (admin.Role != UsersRole.Administrator && newRole == UsersRole.Unknown)
+        if (admin.Role != UsersRole.Administrator)
+        {
+            logger.Log(LogType.ERROR, "Only administrators can assign roles");
+            return false;
+        }
+        if (newRole == UsersRole.Unknown)
         {
             logger.Log(LogType.WARNING, "Selected user role not defined");
             return false;

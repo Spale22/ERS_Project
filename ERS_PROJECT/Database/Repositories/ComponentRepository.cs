@@ -59,13 +59,10 @@ public class ComponentRepository : IComponentRepository
     }
     public IEnumerable<Component> GetComponentsByName(string componentName)
     {
-        try
-        {
-            return db.Tables.Components.Where(c => c.Name.Equals(componentName));
-        }
-        catch
-        {
-            return [];
-        }
+        if (string.IsNullOrWhiteSpace(componentName))
+            return Enumerable.Empty<Component>();
+
+        return db.Tables.Components.Where(c => string.Equals(c.Name, componentName));
     }
 }
+

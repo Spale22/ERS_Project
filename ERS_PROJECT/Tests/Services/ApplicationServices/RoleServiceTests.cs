@@ -52,14 +52,14 @@ public class RoleServiceTests
     public void AssignRole_NonAdminUser_ReturnsFalse()
     {
         var nonAdmin = new User("user", "password", "Regular", "User", UsersRole.ChiefEngineer);
-        var targetUserId = Guid.NewGuid();
-        var result = _roleService.AssignRole(nonAdmin, targetUserId, UsersRole.Administrator);
+        var targetUser = new User("targetUser","targetUserPassword","Target","Target",UsersRole.Unknown);
+        var result = _roleService.AssignRole(nonAdmin, targetUser.Id, UsersRole.ChiefEngineer);
 
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.WARNING, "Selected user role not defined"),
-            Times.Once
+            x => x.Log(LogType.ERROR, "Only administrators can assign roles"),
+        Times.Once
         );
 
         _userRepository.Verify(
@@ -72,8 +72,8 @@ public class RoleServiceTests
     public void AssignRole_UnknownRole_ReturnsFalse()
     {
         var admin = new User("admin", "password", "Admin", "User", UsersRole.Administrator);
-        var targetUserId = Guid.NewGuid();
-        var result = _roleService.AssignRole(admin, targetUserId, UsersRole.Unknown);
+        var targetUser = new User("targetUser", "targetUserPassword", "Target", "Target", UsersRole.Unknown);
+        var result = _roleService.AssignRole(admin, targetUser.Id, UsersRole.Unknown);
 
         Assert.That(result, Is.False);
 

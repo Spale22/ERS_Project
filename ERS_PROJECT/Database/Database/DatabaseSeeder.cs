@@ -6,7 +6,7 @@ namespace Database.Database;
 
 public static class DatabaseSeeder
 {
-    public static Guid GetDefaultCatalogId() => Guid.Parse("Default sales catalog");
+    public static Guid GetDefaultCatalogId() => Guid.Parse("00000000-0000-0000-0000-000000000000");
     public static void Seed(
         IRobotRepository robotRepository,
         IComponentRepository componentRepository,

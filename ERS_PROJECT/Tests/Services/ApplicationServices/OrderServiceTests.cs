@@ -95,27 +95,24 @@ public class OrderServiceTests
     [Test]
     public void AddOrderItem_ValidOrderAndNewRobot_ReturnsTrue()
     {
-        var orderId = Guid.NewGuid();
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
         var order = new Order("Test Address", SaleType.DirectSale, PaymentType.Cash);
         int amount = 5;
 
         _orderRepository
-            .Setup(x => x.GetOrderById(orderId))
+            .Setup(x => x.GetOrderById(order.Id))
             .Returns(order);
 
         _orderRepository
-            .Setup(x => x.AddOrderItemToOrder(orderId, It.IsAny<OrderItem>()))
+            .Setup(x => x.AddOrderItemToOrder(order.Id, It.IsAny<OrderItem>()))
             .Returns(true);
 
-        // Act
-        var result = _orderService.AddOrderItem(orderId, robot, amount);
+        var result = _orderService.AddOrderItem(order.Id, robot, amount);
 
-        // Assert
         Assert.That(result, Is.True);
 
         _orderRepository.Verify(
-            x => x.AddOrderItemToOrder(orderId, It.Is<OrderItem>(item =>
+            x => x.AddOrderItemToOrder(order.Id, It.Is<OrderItem>(item =>
                 item.Robot.Id == robot.Id &&
                 item.Amount == amount
             )),
