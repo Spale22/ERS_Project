@@ -65,7 +65,7 @@ public class OrderMenu
             Console.WriteLine($"Error: {ex.Message}");
         }
     }
-    public void DisplayOrder(ref User currentUser)
+    public void DisplayOrderMenu(ref User currentUser)
     {
         while (true)
         {

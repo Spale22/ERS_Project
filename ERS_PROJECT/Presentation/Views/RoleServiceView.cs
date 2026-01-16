@@ -18,7 +18,7 @@ public class RoleServiceView
         return roleService.AssignRole(loggedUser, userId, usersRole);
     }
 
-    public void DisplayListOfActiveUsers(User loggedUser)
+    public void AssignRoleInteractive(User loggedUser)
     {
         Console.WriteLine("Assigning the roles");
         Console.WriteLine("\n------------------------------\n");
@@ -57,7 +57,7 @@ public class RoleServiceView
             Console.WriteLine("The user does not exist or you don't have the rights for the action.");
 
     }
-    public void DisplayAdminMenu(ref User currentUser)
+    public void DisplayRoleAssignmentMenu(ref User currentUser)
     {
         while (true)
         {
@@ -70,7 +70,7 @@ public class RoleServiceView
             switch (choice)
             {
                 case "1":
-                    DisplayListOfActiveUsers(currentUser);
+                    AssignRoleInteractive(currentUser);
                     break;
                 case "2":
                     return;
