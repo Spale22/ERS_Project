@@ -5,16 +5,18 @@ namespace Presentation.Views;
 
 public class AdminUserView
 {
-    IAdminUserViewService service;
+    private readonly IAdminUserViewService adminUserViewService;
+    private readonly RoleServiceView roleService;
 
-    public AdminUserView(IAdminUserViewService adminUserViewService)
+    public AdminUserView(IAdminUserViewService adminUserViewService, RoleServiceView roleService)
     {
-        service = adminUserViewService;
+        this.adminUserViewService = adminUserViewService;
+        this.roleService = roleService;
     }
 
     public void DisplayListOfActiveUsers()
     {
-        List<User> users = service.GetAllActiveUsers().ToList();
+        List<User> users = adminUserViewService.GetAllActiveUsers().ToList();
 
         if (users == null || users.Count == 0)
         {
@@ -38,8 +40,9 @@ public class AdminUserView
     {
         Console.WriteLine("\n================ Admin User Menu ================\n");
         Console.WriteLine("1 - List of Active Users");
-        Console.WriteLine("2 - Back to Main Manu");
-        Console.WriteLine("3 - Logout");
+        Console.WriteLine("2 - Assign Role to User");
+        Console.WriteLine("3 - Back to Main Menu");
+        Console.WriteLine("4 - Logout");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
         switch (choice)
@@ -48,10 +51,13 @@ public class AdminUserView
                 DisplayListOfActiveUsers();
                 break;
             case "2":
-                return;
+                roleService.AssignRoleInteractive(currentUser);
+                break;
             case "3":
+                break;
+            case "4":
                 currentUser = new User();
-                return;
+                break;
             default:
                 Console.WriteLine("Invalid option.");
                 break;

@@ -45,12 +45,15 @@ public class Program
         AuthenticationMenu authMenu = new AuthenticationMenu(userLoginUI, userRegistrationUI);
 
         OrderMenu orderMenu = new OrderMenu(orderService);
-        SalesCatalogView catalogMenu = new SalesCatalogView(salesService);
+        SalesCatalogView salesCatalogView = new SalesCatalogView(salesService);
         RoleServiceView roleServiceView = new RoleServiceView(roleService);
-        AdminUserView adminUserView = new AdminUserView(adminUserViewService);
+        OrdersView ordersView = new OrdersView(salesService);
         Guid catalogId = DatabaseSeeder.GetDefaultCatalogId();
 
-        MainMenu mainMenu = new MainMenu(authMenu, orderMenu, catalogMenu, roleServiceView, adminUserView, catalogId);
+        AdminUserView adminUserView = new AdminUserView(adminUserViewService, roleServiceView);
+        OperationalTechnicianView operationalTechnicianView = new OperationalTechnicianView(orderMenu, salesCatalogView, catalogId);
+        ChiefEngineerView chiefEngineerView = new ChiefEngineerView(orderMenu, ordersView, salesCatalogView, catalogId);
+        MainMenu mainMenu = new MainMenu(authMenu, adminUserView, operationalTechnicianView, chiefEngineerView);
 
         mainMenu.Run();
     }

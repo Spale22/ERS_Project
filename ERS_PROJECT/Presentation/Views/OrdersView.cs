@@ -12,7 +12,7 @@ public class OrdersView
         service = salesCatalogViewService;
     }
 
-    public void DisplayOrdersOverview(Guid catalogId)
+    public void DisplayOrdersOverview(Guid catalogId, ref User currentUser)
     {
         IEnumerable<Order> orders = service.GetAllOrders();
         if (orders == null)
@@ -37,6 +37,25 @@ public class OrdersView
                     Console.WriteLine("\n------------------------------------------------------");
                 }
             }
+        }
+
+        Console.WriteLine("1 - Back to Main Menu");
+        Console.WriteLine("2 - Logout");
+        Console.Write("Choice: ");
+        string choice = Console.ReadLine() ?? "";
+
+        switch (choice)
+        {
+            case "1":
+                break;
+
+            case "2":
+                currentUser = new User();
+                break;
+
+            default:
+                Console.WriteLine("Invalid option.");
+                break;
         }
     }
 }

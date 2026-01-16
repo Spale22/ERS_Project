@@ -79,10 +79,10 @@ public class OrderMenu
                 CreateOrder();
                 break;
             case "2":
-                return;
+                break;
             case "3":
                 currentUser = new User();
-                return;
+                break;
             default:
                 Console.WriteLine("Invalid option.");
                 break;

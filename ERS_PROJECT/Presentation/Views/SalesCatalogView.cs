@@ -7,9 +7,9 @@ public class SalesCatalogView
 {
     ISalesService service;
 
-    public SalesCatalogView(ISalesService salesCatalogViewService)
+    public SalesCatalogView(ISalesService salesService)
     {
-        service = salesCatalogViewService;
+        service = salesService;
     }
 
     public void DisplayCatalog(ref User currentUser, Guid catalogId)
@@ -49,11 +49,11 @@ public class SalesCatalogView
         switch (choice)
         {
             case "1":
-                return;
+                break;
 
             case "2":
                 currentUser = new User();
-                return;
+                break;
 
             default:
                 Console.WriteLine("Invalid option.");
