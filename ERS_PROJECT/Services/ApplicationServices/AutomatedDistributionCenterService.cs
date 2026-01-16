@@ -5,13 +5,13 @@ using Domain.Services;
 
 namespace Services.ApplicationServices;
 
-public class AutomatedDistributionCenter : ILogisticsService
+public class AutomatedDistributionCenterService : ILogisticsService
 {
     private readonly ILoggerService logger;
     private readonly ILogisticCenterRepository logisticCenterRepository;
     private readonly IContainerRepository containerRepository;
 
-    public AutomatedDistributionCenter(ILoggerService _logger, ILogisticCenterRepository _logisticCenterRepository, IContainerRepository _containerRepository)
+    public AutomatedDistributionCenterService(ILoggerService _logger, ILogisticCenterRepository _logisticCenterRepository, IContainerRepository _containerRepository)
     {
         logger = _logger;
         logisticCenterRepository = _logisticCenterRepository;

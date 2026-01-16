@@ -14,7 +14,7 @@ public class AutomatedDistributionCenterTests
     private Mock<ILoggerService> _loggerService;
     private Mock<ILogisticCenterRepository> _logisticCenterRepository;
     private Mock<IContainerRepository> _containerRepository;
-    private AutomatedDistributionCenter _automatedDistributionCenter;
+    private AutomatedDistributionCenterService _automatedDistributionCenter;
 
     [SetUp]
     public void Setup()
@@ -22,7 +22,7 @@ public class AutomatedDistributionCenterTests
         _loggerService = new Mock<ILoggerService>();
         _logisticCenterRepository = new Mock<ILogisticCenterRepository>();
         _containerRepository = new Mock<IContainerRepository>();
-        _automatedDistributionCenter = new AutomatedDistributionCenter(_loggerService.Object, _logisticCenterRepository.Object, _containerRepository.Object);
+        _automatedDistributionCenter = new AutomatedDistributionCenterService(_loggerService.Object, _logisticCenterRepository.Object, _containerRepository.Object);
     }
 
     [Test]
