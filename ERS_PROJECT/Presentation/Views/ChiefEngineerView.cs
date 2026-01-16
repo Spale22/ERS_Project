@@ -30,6 +30,7 @@ public class ChiefEngineerView
         Console.WriteLine("2 - View Catalog");
         Console.WriteLine("3 - Order Menu");
         Console.WriteLine("4 - Logout");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine()?.Trim() ?? "";
 
@@ -51,5 +52,6 @@ public class ChiefEngineerView
                 Console.WriteLine("Invalid option.");
                 break;
         }
+        Console.WriteLine("\n----------------------------------------------");
     }
 }

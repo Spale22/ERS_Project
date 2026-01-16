@@ -34,8 +34,8 @@ public class Program
         IUserRegistrationService userRegistrationService = new UserRegistrationService(userRepository, loggerService);
         IComponentProductionService componentProductionService = new ComponentProductionService(componentRepository, loggerService);
         IRobotAssemblyService robotAssemblyService = new RobotAssemblyService(componentRepository, robotRepository, componentProductionService, loggerService);
-        IOrderService orderService = new OrderService(orderRepository, loggerService);
-        IPackagingService packagingService = new PackagingService(loggerService, robotAssemblyService, containerRepository, orderRepository);
+        IOrderService orderService = new OrderService(orderRepository, loggerService, robotRepository);
+        IPackagingService packagingService = new PackagingService(loggerService, robotAssemblyService, containerRepository, orderRepository, robotRepository);
         IRoleService roleService = new RoleService(userRepository, loggerService);
         ISalesService salesService = new SalesService(orderRepository, salesCatalogRepository, loggerService);
         IAdminUserViewService adminUserViewService = new AdminUserViewService(userRepository, loggerService);

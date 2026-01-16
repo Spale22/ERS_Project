@@ -11,13 +11,15 @@ public class PackagingService : IPackagingService
     private readonly IOrderRepository orderRepository;
     private readonly ILoggerService logger;
     private readonly IRobotAssemblyService robotAssemblyService;
+    private readonly IRobotRepository robotRepository;
     private static int containerCounter = 0;
-    public PackagingService(ILoggerService _logger, IRobotAssemblyService _robotAssemblyService, IContainerRepository _containerRepository, IOrderRepository _orderRepository)
+    public PackagingService(ILoggerService _logger, IRobotAssemblyService _robotAssemblyService, IContainerRepository _containerRepository, IOrderRepository _orderRepository, IRobotRepository _robotRepository)
     {
         logger = _logger;
         robotAssemblyService = _robotAssemblyService;
         containerRepository = _containerRepository;
         orderRepository = _orderRepository;
+        robotRepository = _robotRepository;
     }
 
     private Container GetReadyContainer(Order order, Guid logisticCenterId)
@@ -45,16 +47,22 @@ public class PackagingService : IPackagingService
         List<Robot> orderedRobots = new List<Robot>();
         foreach (OrderItem item in order.OrderItems)
         {
-            List<Robot> robotsFromOrderItem = robotAssemblyService.GetAssembledRobots(item.Robot, item.Amount).ToList();
+            Robot orderedRobot = robotRepository.GetRobotById(item.RobotId);
+            if (orderedRobot == null || orderedRobot.Id == Guid.Empty)
+            {
+                logger.Log(LogType.ERROR, "Ordered robot model not defined");
+                return new List<Robot>();
+            }
+            List<Robot> robotsFromOrderItem = robotAssemblyService.GetAssembledRobots(orderedRobot, item.Amount).ToList();
             foreach (Robot robot in robotsFromOrderItem)
                 orderedRobots.Add(robot);
         }
         return orderedRobots;
     }
 
-    private bool LoadRobotsInContainers(List<Robot> preapredRobots, Container container)
+    private bool LoadRobotsInContainers(List<Robot> preparedRobots, Container container)
     {
-        foreach (Robot robot in preapredRobots)
+        foreach (Robot robot in preparedRobots)
             container.RobotIds.Add(robot.Id);
         if (!containerRepository.UpdateContainer(container.Id, container))
         {
@@ -82,17 +90,17 @@ public class PackagingService : IPackagingService
 
         if (orderedRobots.Count == 0)
         {
-            logger.Log(LogType.ERROR, $"Thera are no robots ordered in Order with ID {orderId}.");
+            logger.Log(LogType.ERROR, $"There are no robots ordered in Order with ID {orderId}.");
             return false;
         }
 
         if (!LoadRobotsInContainers(orderedRobots, container))
             return false;
 
-        return ShipCointainer(container);
+        return ShipContainer(container);
     }
 
-    public bool ShipCointainer(Container container)
+    public bool ShipContainer(Container container)
     {
         container.ContainerStatus = ContainerStatus.InTransit;
         if (!containerRepository.UpdateContainer(container.Id, container))

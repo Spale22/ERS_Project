@@ -172,7 +172,7 @@ public class PackagingServiceTests
             .Setup(x => x.UpdateContainer(container.Id, It.IsAny<Container>()))
             .Returns(true);
 
-        var result = _packagingService.ShipCointainer(container);
+        var result = _packagingService.ShipContainer(container);
 
         Assert.That(result, Is.True);
         Assert.That(container.ContainerStatus, Is.EqualTo(ContainerStatus.InTransit));
@@ -194,7 +194,7 @@ public class PackagingServiceTests
             .Setup(x => x.UpdateContainer(container.Id, It.IsAny<Container>()))
             .Returns(false);
 
-        var result = _packagingService.ShipCointainer(container);
+        var result = _packagingService.ShipContainer(container);
 
         Assert.That(result, Is.False);
 

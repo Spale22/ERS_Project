@@ -15,32 +15,30 @@ public class AuthenticationMenu
 
     public User DisplayAuthentication()
     {
-        while (true)
+        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("\t1 - Login");
+        Console.WriteLine("\t2 - Register");
+        Console.WriteLine("\t0 - Exit");
+
+        Console.Write("Choice: ");
+        string choice = Console.ReadLine() ?? "";
+
+        switch (choice)
         {
-            Console.WriteLine("1 - Login");
-            Console.WriteLine("2 - Register");
-            Console.WriteLine("0 - Exit");
+            case "1":
+                if (userLoginUI.TryLogin(out User user))
+                    return user;
+                return new User();
 
-            Console.Write("Choice: ");
-            string choice = Console.ReadLine() ?? "";
+            case "2":
+                userRegistrationUI.TryRegister();
+                return new User();
 
-            switch (choice)
-            {
-                case "1":
-                    if (userLoginUI.TryLogin(out User user))
-                        return user;
-                    break;
-
-                case "2":
-                    userRegistrationUI.TryRegister();
-                    break;
-
-                case "0":
-                    return new User();
-                default:
-                    Console.WriteLine("Invalid option.");
-                    break;
-            }
+            case "0":
+                return new User();
+            default:
+                Console.WriteLine("Invalid option.");
+                return new User();
         }
     }
 }

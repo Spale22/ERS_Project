@@ -27,6 +27,7 @@ public class OperationalTechnicianView
         Console.WriteLine("1 - View Catalog");
         Console.WriteLine("2 - Order Menu");
         Console.WriteLine("3 - Logout");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine()?.Trim() ?? "";
 
@@ -45,5 +46,6 @@ public class OperationalTechnicianView
                 Console.WriteLine("Invalid option.");
                 break;
         }
+        Console.WriteLine("\n----------------------------------------------");
     }
 }

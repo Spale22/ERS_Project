@@ -13,6 +13,7 @@ public class OrderServiceTests
 {
     private Mock<IOrderRepository> _orderRepository;
     private Mock<ILoggerService> _loggerService;
+    private Mock<IRobotRepository> _robotRepository;
     private OrderService _orderService;
 
     [SetUp]
@@ -20,7 +21,7 @@ public class OrderServiceTests
     {
         _orderRepository = new Mock<IOrderRepository>();
         _loggerService = new Mock<ILoggerService>();
-        _orderService = new OrderService(_orderRepository.Object, _loggerService.Object);
+        _orderService = new OrderService(_orderRepository.Object, _loggerService.Object, _robotRepository.Object);
     }
 
     [Test]

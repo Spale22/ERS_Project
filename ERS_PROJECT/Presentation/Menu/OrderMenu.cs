@@ -6,7 +6,7 @@ namespace Presentation.Menu;
 
 public class OrderMenu
 {
-    IOrderService service;
+    private readonly IOrderService service;
 
     public OrderMenu(IOrderService orderService)
     {
@@ -53,9 +53,34 @@ public class OrderMenu
                 destinationAddress = "Stuttgart Central";
                 break;
         }
+        
+        string termination = "*";
+        Console.WriteLine($"Press 'q' to place order");
+
+        List<OrderItem> items = new List<OrderItem>();
+
+        while (termination != "q")
+        {
+            Console.WriteLine("Robot Model Id: ");
+            Guid robotId;
+            if (!Guid.TryParse(Console.ReadLine(), out robotId))
+            {
+                Console.WriteLine("Invalid id format");
+                continue;
+            }
+
+            Console.WriteLine("Amount: ");
+            if (!int.TryParse(Console.ReadLine(), out input))
+            {
+                Console.WriteLine("Invalid input for amount");
+                continue;
+            }
+
+            items.Add(new OrderItem(robotId, input));
+        }
         try
         {
-            if (service.CreateOrder(destinationAddress, paymentType, saleType))
+            if (service.CreateOrder(destinationAddress, paymentType, saleType, items))
                 Console.WriteLine("Order created successfully.");
             else
                 Console.WriteLine("Order creation failed.");
@@ -64,6 +89,8 @@ public class OrderMenu
         {
             Console.WriteLine($"Error: {ex.Message}");
         }
+        
+        Console.WriteLine("\n----------------------------------------------");
     }
     public void DisplayOrderMenu(ref User currentUser)
     {
@@ -71,6 +98,7 @@ public class OrderMenu
         Console.WriteLine("1 - Create Order");
         Console.WriteLine("2 - Back to Main Menu");
         Console.WriteLine("3 - Logout");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
         switch (choice)
@@ -87,5 +115,6 @@ public class OrderMenu
                 Console.WriteLine("Invalid option.");
                 break;
         }
+        Console.WriteLine("\n----------------------------------------------");
     }
 }

@@ -29,20 +29,21 @@ public class SalesCatalogView
         {
             Console.WriteLine($"Catalog ID: {catalog.CatalogId}");
             Console.WriteLine("Robots in Catalog:");
-            Console.WriteLine("\n------------------------------------------------------");
+            Console.WriteLine("\n----------------------------------------------");
             foreach (Robot robot in catalog.Robots)
             {
                 Console.WriteLine($"\n- Model: {robot.Model}");
                 Console.WriteLine($"\n- Price: {robot.Price} $");
-                Console.WriteLine($"\n- Purpose: {robot.Purpose}");
+                Console.WriteLine($"\n- Purpose: {robot.Purpose.ToString()}");
                 Console.WriteLine($"\n- Payload Capacity (kg): {robot.Payload}");
                 Console.WriteLine($"\n- Final Assembly Date: {robot.FinalAssemblyDate.ToShortDateString()}");
-                Console.WriteLine("\n------------------------------------------------------");
+                Console.WriteLine("\n----------------------------------------------");
             }
         }
 
         Console.WriteLine("1 - Back to Main Menu");
         Console.WriteLine("2 - Logout");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
 
@@ -59,5 +60,6 @@ public class SalesCatalogView
                 Console.WriteLine("Invalid option.");
                 break;
         }
+        Console.WriteLine("\n----------------------------------------------");
     }
 }

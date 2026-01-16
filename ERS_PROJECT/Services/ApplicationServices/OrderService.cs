@@ -7,16 +7,18 @@ namespace Services.ApplicationServices;
 
 public class OrderService : IOrderService
 {
-    IOrderRepository repo;
-    ILoggerService logger;
+    private readonly IOrderRepository orderRepository;
+    private readonly IRobotRepository robotRepository;
+    private readonly ILoggerService logger;
 
-    public OrderService(IOrderRepository orderRepository, ILoggerService log)
+    public OrderService(IOrderRepository _orderRepository, ILoggerService log, IRobotRepository _robotRepository)
     {
-        repo = orderRepository;
+        orderRepository = _orderRepository;
         logger = log;
+        robotRepository = _robotRepository;
     }
 
-    public bool CreateOrder(string destinationAddress, PaymentType paymentType, SaleType saleType)
+    public bool CreateOrder(string destinationAddress, PaymentType paymentType, SaleType saleType, List<OrderItem> items)
     {
         if (!Enum.IsDefined(typeof(PaymentType), paymentType) || !Enum.IsDefined(typeof(SaleType), saleType))
         {
@@ -24,43 +26,24 @@ public class OrderService : IOrderService
             return false;
         }
 
-        Order order = new Order(destinationAddress, saleType, paymentType);
+        Order order = new Order(destinationAddress, saleType, paymentType, items);
 
-        repo.AddOrder(order);
+        foreach (OrderItem item in items)
+        {
+            Robot robot = robotRepository.GetRobotById(item.RobotId);
+
+            if (robot == null || robot.Id == Guid.Empty)
+            {
+                logger.Log(LogType.ERROR, "Ordered robot not found");
+                return false;
+            }
+
+            order.TotalValue += robot.Price * item.Amount;
+        }
+
+        orderRepository.AddOrder(order);
 
         logger.Log(LogType.INFO, "Order created successfully");
-        return true;
-    }
-
-    public bool AddOrderItem(Guid orderId, Robot robot, int amount)
-    {
-        Order order = repo.GetOrderById(orderId);
-        if (order == null || order.Id == Guid.Empty)
-        {
-            logger.Log(LogType.ERROR, "Selected order doesn't exist");
-            return false;
-        }
-
-        OrderItem item = order.OrderItems.FirstOrDefault(i => i.Robot.Id == robot.Id) ?? new OrderItem();
-
-        if (item.Amount != 0)
-        {
-            item.Amount += amount;
-            logger.Log(LogType.INFO, "Order item updated successfully");
-            return true;
-        }
-        else
-        {
-            item = new OrderItem
-            {
-                Robot = robot,
-                Amount = amount
-            };
-        }
-
-        repo.AddOrderItemToOrder(order.Id, item);
-
-        logger.Log(LogType.INFO, "Order item successfully added to selected order");
         return true;
     }
 }

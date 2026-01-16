@@ -26,15 +26,13 @@ public class MainMenu
 
         while (true)
         {
-            if (string.IsNullOrEmpty(currentUser.UserName))
+            do
             {
                 currentUser = authMenu.DisplayAuthentication();
-
-                if (string.IsNullOrEmpty(currentUser.UserName))
-                    break;
-            }
+            } while (currentUser == null || currentUser.Id == Guid.Empty);
 
             Console.WriteLine($"\nLogged in as: {currentUser.UserName} ({currentUser.Role})");
+            Console.WriteLine("\n----------------------------------------------");
 
             if (currentUser.Role == UsersRole.ChiefEngineer)
                 chiefEngineerView.DisplayMainMenuForChiefEngineer(ref currentUser);
@@ -45,6 +43,7 @@ public class MainMenu
             else
             {
                 Console.WriteLine("Unknown role. Logging out.");
+                Console.WriteLine("\n----------------------------------------------");
                 currentUser = new User();
             }
         }

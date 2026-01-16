@@ -35,11 +35,13 @@ public class UserRegistrationUI
         if (success)
         {
             Console.WriteLine($"User: {registeredUser.UserName} has been successfully registered");
+            Console.WriteLine("\n----------------------------------------------");
             return true;
         }
         else
         {
             Console.WriteLine("Error: Registration failed or username already exists.");
+            Console.WriteLine("\n----------------------------------------------");
             return false;
         }
     }

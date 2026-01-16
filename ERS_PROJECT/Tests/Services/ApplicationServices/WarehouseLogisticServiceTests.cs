@@ -91,7 +91,7 @@ public class WarehouseLogisticServiceTests
     public void DeliverContainers_NoContainersReady_ReturnsFalse()
     {
         var logisticCenter = new LogisticCenter("Test Center", "Zone A", 100);
-        var container = new Container("Container1", "Test Address", logisticCenter.Id, ContainerStatus.Ready); // Not InTransit
+        var container = new Container("Container1", "Test Address", logisticCenter.Id, ContainerStatus.Ready);
         logisticCenter.ContainerIds.Add(container.Id);
 
         _logisticCenterRepository

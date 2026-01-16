@@ -25,14 +25,14 @@ public class AdminUserView
         else
         {
             Console.WriteLine("Active Users:");
-            Console.WriteLine("\n------------------------------------------------------");
+            Console.WriteLine("\n----------------------------------------------");
             foreach (User user in users)
             {
                 Console.WriteLine($"\n- ID: {user.Id}");
                 Console.WriteLine($"\n- Username: {user.UserName}");
                 Console.WriteLine($"\n- Name: {user.Name} {user.LastName}");
                 Console.WriteLine($"\n- Role: {user.Role}");
-                Console.WriteLine("\n------------------------------------------------------");
+                Console.WriteLine("\n----------------------------------------------");
             }
         }
     }
@@ -43,6 +43,7 @@ public class AdminUserView
         Console.WriteLine("2 - Assign Role to User");
         Console.WriteLine("3 - Back to Main Menu");
         Console.WriteLine("4 - Logout");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
         switch (choice)
@@ -62,5 +63,6 @@ public class AdminUserView
                 Console.WriteLine("Invalid option.");
                 break;
         }
+        Console.WriteLine("\n----------------------------------------------");
     }
 }
