@@ -67,10 +67,12 @@ public static class DatabaseSeeder
         componentRepository.AddComponent(weldingModule);
         componentRepository.AddComponent(controlUnit);
         componentRepository.AddComponent(transportModule);
+        componentRepository.AddComponent(powerSupply);
+        componentRepository.AddComponent(hydraulicActuator);
+        componentRepository.AddComponent(coolingSystem);
 
         Robot r1 = new Robot
         {
-            Id = Guid.NewGuid(),
             Model = "RB-WELD-100",
             Purpose = RobotPurpose.Welding,
             Payload = RobotSize.Small,
@@ -82,7 +84,6 @@ public static class DatabaseSeeder
 
         Robot r2 = new Robot
         {
-            Id = Guid.NewGuid(),
             Model = "RB-WELD-250",
             Purpose = RobotPurpose.Welding,
             Payload = RobotSize.Large,
@@ -94,7 +95,6 @@ public static class DatabaseSeeder
 
         Robot r3 = new Robot
         {
-            Id = Guid.NewGuid(),
             Model = "RB-ASSEMBLY-100",
             Purpose = RobotPurpose.Assembly,
             Payload = RobotSize.Small,
@@ -106,7 +106,6 @@ public static class DatabaseSeeder
 
         Robot r4 = new Robot
         {
-            Id = Guid.NewGuid(),
             Model = "RB-TRANSPORT-100",
             Purpose = RobotPurpose.Transport,
             Payload = RobotSize.Small,
@@ -118,7 +117,6 @@ public static class DatabaseSeeder
 
         Robot r5 = new Robot
         {
-            Id = Guid.NewGuid(),
             Model = "RB-TRANSPORT-250",
             Purpose = RobotPurpose.Transport,
             Payload = RobotSize.Large,
@@ -155,6 +153,43 @@ public static class DatabaseSeeder
         logisticCenterRepository.AddLogisticCenter(lc1);
         logisticCenterRepository.AddLogisticCenter(lc2);
         logisticCenterRepository.AddLogisticCenter(lc3);
+
+        User admin = new User(
+            "admin",
+            "admin123",
+            "Ana",
+            "Admin",
+            UsersRole.Administrator
+    );
+
+        User chiefEngineer = new User(
+            "chief.eng",
+            "eng123",
+            "Marko",
+            "Petrovic",
+            UsersRole.ChiefEngineer
+        );
+
+        User technician1 = new User(
+            "tech.op1",
+            "tech123",
+            "Jovan",
+            "Ilic",
+            UsersRole.OperationalTechnician
+        );
+
+        User technician2 = new User(
+            "tech.op2",
+            "tech456",
+            "Milica",
+            "Stojanovic",
+            UsersRole.OperationalTechnician
+        );
+
+        userRepository.AddUser(admin);
+        userRepository.AddUser(chiefEngineer);
+        userRepository.AddUser (technician1);
+        userRepository.AddUser (technician2);
 
         SalesCatalog defaultCatalog = new SalesCatalog(
             GetDefaultCatalogId(),
