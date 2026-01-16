@@ -1,0 +1,217 @@
+using Domain.Enumerations;
+using Domain.Models;
+using Domain.Repositories;
+using Domain.Services;
+using Moq;
+using NUnit.Framework;
+using Services.ApplicationServices;
+
+namespace Tests.Services.ApplicationServices;
+
+[TestFixture]
+public class PackagingServiceTests
+{
+    private Mock<IContainerRepository> _containerRepository;
+    private Mock<IOrderRepository> _orderRepository;
+    private Mock<IRobotAssemblyService> _robotAssemblyService;
+    private Mock<ILoggerService> _loggerService;
+    private PackagingService _packagingService;
+
+    [SetUp]
+    public void Setup()
+    {
+        _containerRepository = new Mock<IContainerRepository>();
+        _orderRepository = new Mock<IOrderRepository>();
+        _robotAssemblyService = new Mock<IRobotAssemblyService>();
+        _loggerService = new Mock<ILoggerService>();
+        _packagingService = new PackagingService(_loggerService.Object, _robotAssemblyService.Object, _containerRepository.Object, _orderRepository.Object);
+    }
+
+    [Test]
+    public void PackageOrder_ValidOrderWithAvailableContainer_ReturnsTrue()
+    {
+        var orderId = Guid.NewGuid();
+        var logisticCenterId = Guid.NewGuid();
+        
+        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
+        var orderItem = new OrderItem { Robot = robot, Amount = 2 };
+        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
+        order.OrderItems.Add(orderItem);
+
+        var availableContainer = new Container("Container1", "Test Address", logisticCenterId, ContainerStatus.Ready);
+        var assembledRobots = new List<Robot> { robot, robot };
+
+        _orderRepository
+            .Setup(x => x.GetOrderById(orderId))
+            .Returns(order);
+
+        _containerRepository
+            .Setup(x => x.GetAllContainers())
+            .Returns(new List<Container> { availableContainer });
+
+        _robotAssemblyService
+            .Setup(x => x.GetAssembledRobots(robot, 2))
+            .Returns(assembledRobots);
+
+        _containerRepository
+            .Setup(x => x.UpdateContainer(availableContainer.Id, It.IsAny<Container>()))
+            .Returns(true);
+
+        var result = _packagingService.PackageOrder(orderId, logisticCenterId);
+
+        Assert.That(result, Is.True);
+
+        _containerRepository.Verify(
+            x => x.UpdateContainer(availableContainer.Id, It.Is<Container>(c =>
+                c.RobotIds.Count == 2 &&
+                c.ContainerStatus == ContainerStatus.InTransit
+            )),
+            Times.Exactly(2) 
+        );
+    }
+
+    [Test]
+    public void PackageOrder_OrderNotFound_ReturnsFalse()
+    {
+        var orderId = Guid.NewGuid();
+        var logisticCenterId = Guid.NewGuid();
+
+        _orderRepository
+            .Setup(x => x.GetOrderById(orderId))
+            .Returns((Order)null);
+
+        var result = _packagingService.PackageOrder(orderId, logisticCenterId);
+
+        Assert.That(result, Is.False);
+
+        _loggerService.Verify(
+            x => x.Log(LogType.ERROR, $"Order with ID {orderId} not found."),
+            Times.Once
+        );
+    }
+
+    [Test]
+    public void PackageOrder_NoAvailableContainer_CreatesNewContainer()
+    {
+        var orderId = Guid.NewGuid();
+        var logisticCenterId = Guid.NewGuid();
+        
+        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
+        var orderItem = new OrderItem { Robot = robot, Amount = 1 };
+        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
+        order.OrderItems.Add(orderItem);
+
+        var assembledRobots = new List<Robot> { robot };
+
+        _orderRepository
+            .Setup(x => x.GetOrderById(orderId))
+            .Returns(order);
+
+        _containerRepository
+            .Setup(x => x.GetAllContainers())
+            .Returns(new List<Container>());
+
+        _containerRepository
+            .Setup(x => x.AddContainer(It.IsAny<Container>()))
+            .Returns(true);
+
+        _robotAssemblyService
+            .Setup(x => x.GetAssembledRobots(robot, 1))
+            .Returns(assembledRobots);
+
+        _containerRepository
+            .Setup(x => x.UpdateContainer(It.IsAny<Guid>(), It.IsAny<Container>()))
+            .Returns(true);
+
+        var result = _packagingService.PackageOrder(orderId, logisticCenterId);
+
+        Assert.That(result, Is.True);
+
+        _containerRepository.Verify(
+            x => x.AddContainer(It.Is<Container>(c =>
+                c.Label.StartsWith("Container") &&
+                c.DestinationAddress == order.DestinationAddress &&
+                c.LogisticCenterId == logisticCenterId &&
+                c.ContainerStatus == ContainerStatus.Ready
+            )),
+            Times.Once
+        );
+    }
+
+    [Test]
+    public void PackageOrder_NoRobotsInOrder_ReturnsFalse()
+    {
+        var orderId = Guid.NewGuid();
+        var logisticCenterId = Guid.NewGuid();
+        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
+        var availableContainer = new Container("Container1", "Test Address", logisticCenterId, ContainerStatus.Ready);
+
+        _orderRepository
+            .Setup(x => x.GetOrderById(orderId))
+            .Returns(order);
+
+        _containerRepository
+            .Setup(x => x.GetAllContainers())
+            .Returns(new List<Container> { availableContainer });
+
+        var result = _packagingService.PackageOrder(orderId, logisticCenterId);
+
+        Assert.That(result, Is.False);
+
+        _loggerService.Verify(
+            x => x.Log(LogType.ERROR, $"Thera are no robots ordered in Order with ID {orderId}."),
+            Times.Once
+        );
+    }
+
+    [Test]
+    public void ShipContainer_ValidContainer_ReturnsTrue()
+    {
+        var container = new Container("TestContainer", "Test Address", Guid.NewGuid(), ContainerStatus.Ready);
+
+        _containerRepository
+            .Setup(x => x.UpdateContainer(container.Id, It.IsAny<Container>()))
+            .Returns(true);
+
+        var result = _packagingService.ShipCointainer(container);
+
+        Assert.That(result, Is.True);
+        Assert.That(container.ContainerStatus, Is.EqualTo(ContainerStatus.InTransit));
+
+        _containerRepository.Verify(
+            x => x.UpdateContainer(container.Id, It.Is<Container>(c =>
+                c.ContainerStatus == ContainerStatus.InTransit
+            )),
+            Times.Once
+        );
+    }
+
+    [Test]
+    public void ShipContainer_UpdateFails_ReturnsFalse()
+    {
+        var container = new Container("TestContainer", "Test Address", Guid.NewGuid(), ContainerStatus.Ready);
+
+        _containerRepository
+            .Setup(x => x.UpdateContainer(container.Id, It.IsAny<Container>()))
+            .Returns(false);
+
+        var result = _packagingService.ShipCointainer(container);
+
+        Assert.That(result, Is.False);
+
+        _loggerService.Verify(
+            x => x.Log(LogType.ERROR, $"Failed to update Container ID: {container.Id} in repository to InTransit status."),
+            Times.Once
+        );
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _containerRepository = null;
+        _orderRepository = null;
+        _robotAssemblyService = null;
+        _loggerService = null;
+        _packagingService = null;
+    }
+}
