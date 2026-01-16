@@ -7,7 +7,6 @@ public class LogisticCenter
     public string StorageZone { get; set; } = string.Empty;
     public int Capacity { get; set; } = 0;
     public List<Guid> ContainerIds { get; set; } = new();
-
     public LogisticCenter() { }
     public LogisticCenter(string name, string storageZone, int capacity)
     {

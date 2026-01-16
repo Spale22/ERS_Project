@@ -4,5 +4,6 @@ public enum ContainerStatus
 {
     Unknown,
     Ready,
-    InTransit
+    InTransit,
+    Delivered
 }

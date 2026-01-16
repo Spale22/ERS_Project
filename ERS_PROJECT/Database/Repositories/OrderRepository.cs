@@ -81,7 +81,7 @@ public class OrderRepository : IOrderRepository
     }
 
     public IEnumerable<Order> GetAllOrders()
-    { 
+    {
         return db.Tables.Orders;
     }
 }
