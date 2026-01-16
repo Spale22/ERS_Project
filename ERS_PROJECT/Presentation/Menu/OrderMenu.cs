@@ -54,16 +54,18 @@ public class OrderMenu
                 break;
         }
         
-        string termination = "*";
         Console.WriteLine($"Press 'q' to place order");
 
         List<OrderItem> items = new List<OrderItem>();
-
-        while (termination != "q")
+        string robotIdInput;
+        while (true)
         {
             Console.WriteLine("Robot Model Id: ");
             Guid robotId;
-            if (!Guid.TryParse(Console.ReadLine(), out robotId))
+            robotIdInput = Console.ReadLine() ?? "";
+            if (robotIdInput == "q")
+                break;
+            if (!Guid.TryParse(robotIdInput, out robotId))
             {
                 Console.WriteLine("Invalid id format");
                 continue;
@@ -90,7 +92,7 @@ public class OrderMenu
             Console.WriteLine($"Error: {ex.Message}");
         }
         
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
     }
     public void DisplayOrderMenu(ref User currentUser)
     {
@@ -98,10 +100,10 @@ public class OrderMenu
         Console.WriteLine("1 - Create Order");
         Console.WriteLine("2 - Back to Main Menu");
         Console.WriteLine("3 - Logout");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
 
         switch (choice)
         {
@@ -117,6 +119,6 @@ public class OrderMenu
                 Console.WriteLine("Invalid option.");
                 break;
         }
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
     }
 }

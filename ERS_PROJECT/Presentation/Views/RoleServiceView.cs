@@ -21,7 +21,7 @@ public class RoleServiceView
     public void AssignRoleInteractive(User loggedUser)
     {
         Console.WriteLine("Assigning the roles");
-        Console.WriteLine("\n----------------------------------------------\n");
+        Console.WriteLine("----------------------------------------------\n");
         Console.WriteLine("Enter the user ID: ");
 
         string inputId = Console.ReadLine()?.Trim() ?? string.Empty;
@@ -55,7 +55,7 @@ public class RoleServiceView
             Console.WriteLine("The role was successfully assigned.");
         else
             Console.WriteLine("The user does not exist or you don't have the rights for the action.");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
 
     }
     public void DisplayRoleAssignmentMenu(ref User currentUser)
@@ -64,10 +64,10 @@ public class RoleServiceView
         Console.WriteLine("1 - Assign Role to User");
         Console.WriteLine("2 - Back to Main Menu");
         Console.WriteLine("3 - Logout");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
 
         switch (choice)
         {
@@ -83,6 +83,6 @@ public class RoleServiceView
                 Console.WriteLine("Invalid option.");
                 break;
         }
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
     }
 }

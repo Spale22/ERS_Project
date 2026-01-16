@@ -15,14 +15,14 @@ public class AuthenticationMenu
 
     public User DisplayAuthentication()
     {
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.WriteLine("1 - Login");
         Console.WriteLine("2 - Register");
         Console.WriteLine("0 - Exit");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
 
 
         switch (choice)

@@ -37,6 +37,12 @@ public class OrderServiceTests
             .Setup(x => x.AddOrder(It.IsAny<Order>()))
             .Returns(true);
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
+        _robotRepository
+            .Setup(x => x.GetRobotById(robot.Id))
+            .Returns(robot);
+        _robotRepository
+            .Setup(x => x.AddRobot(robot))
+            .Returns(true);
         var orderItems = new List<OrderItem>() { new OrderItem(robot.Id, 1)};
         var result = _orderService.CreateOrder(destinationAddress, paymentType, saleType, orderItems);
 

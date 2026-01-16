@@ -25,17 +25,25 @@ public class PackagingServiceTests
         _orderRepository = new Mock<IOrderRepository>();
         _robotAssemblyService = new Mock<IRobotAssemblyService>();
         _loggerService = new Mock<ILoggerService>();
+        _robotRepository = new Mock<IRobotRepository>();
         _packagingService = new PackagingService(_loggerService.Object, _robotAssemblyService.Object, _containerRepository.Object, _orderRepository.Object,_robotRepository.Object);
     }
 
     [Test]
     public void PackageOrder_ValidOrderWithAvailableContainer_ReturnsTrue()
     {
-        var orderId = Guid.NewGuid();
         var logisticCenterId = Guid.NewGuid();
 
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
         var orderItem = new OrderItem { RobotId = robot.Id, Amount = 2 };
+
+        _robotRepository
+            .Setup(x => x.GetRobotById(robot.Id))
+            .Returns(robot);
+        _robotRepository
+            .Setup(x => x.AddRobot(robot))
+            .Returns(true);
+
         var orderItems = new List<OrderItem> { orderItem };
         var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance, orderItems);
 
@@ -43,7 +51,7 @@ public class PackagingServiceTests
         var assembledRobots = new List<Robot> { robot, robot };
 
         _orderRepository
-            .Setup(x => x.GetOrderById(orderId))
+            .Setup(x => x.GetOrderById(order.Id))
             .Returns(order);
 
         _containerRepository
@@ -58,7 +66,7 @@ public class PackagingServiceTests
             .Setup(x => x.UpdateContainer(availableContainer.Id, It.IsAny<Container>()))
             .Returns(true);
 
-        var result = _packagingService.PackageOrder(orderId, logisticCenterId);
+        var result = _packagingService.PackageOrder(order.Id, logisticCenterId);
 
         Assert.That(result, Is.True);
 
@@ -97,6 +105,14 @@ public class PackagingServiceTests
         var logisticCenterId = Guid.NewGuid();
 
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
+        
+        _robotRepository
+            .Setup(x => x.GetRobotById(robot.Id))
+            .Returns(robot);
+        _robotRepository
+            .Setup(x => x.AddRobot(robot))
+            .Returns(true);
+
         var orderItem = new OrderItem { RobotId = robot.Id, Amount = 1 };
         List<OrderItem> orderItems = new List<OrderItem> { orderItem };
         var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance, orderItems);
@@ -142,25 +158,24 @@ public class PackagingServiceTests
     [Test]
     public void PackageOrder_NoRobotsInOrder_ReturnsFalse()
     {
-        var orderId = Guid.NewGuid();
         var logisticCenterId = Guid.NewGuid();
         var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance, new List<OrderItem>());
         var availableContainer = new Container("Container1", "Test Address", logisticCenterId, ContainerStatus.Ready);
 
         _orderRepository
-            .Setup(x => x.GetOrderById(orderId))
+            .Setup(x => x.GetOrderById(order.Id))
             .Returns(order);
 
         _containerRepository
             .Setup(x => x.GetAllContainers())
             .Returns(new List<Container> { availableContainer });
 
-        var result = _packagingService.PackageOrder(orderId, logisticCenterId);
+        var result = _packagingService.PackageOrder(order.Id, logisticCenterId);
 
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, $"Thera are no robots ordered in Order with ID {orderId}."),
+            x => x.Log(LogType.ERROR, $"There are no robots ordered in Order with ID {order.Id}."),
             Times.Once
         );
     }

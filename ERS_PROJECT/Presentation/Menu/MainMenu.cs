@@ -30,7 +30,7 @@ public class MainMenu
                 currentUser = authMenu.DisplayAuthentication();
 
             Console.WriteLine($"\nLogged in as: {currentUser.UserName} ({currentUser.Role})");
-            Console.WriteLine("\n----------------------------------------------");
+            Console.WriteLine("----------------------------------------------");
 
             if (currentUser.Role == UsersRole.ChiefEngineer)
                 chiefEngineerView.DisplayMainMenuForChiefEngineer(ref currentUser);
@@ -41,7 +41,7 @@ public class MainMenu
             else
             {
                 Console.WriteLine("Unknown role. Logging out.");
-                Console.WriteLine("\n----------------------------------------------");
+                Console.WriteLine("----------------------------------------------");
                 currentUser = new User();
             }
         }

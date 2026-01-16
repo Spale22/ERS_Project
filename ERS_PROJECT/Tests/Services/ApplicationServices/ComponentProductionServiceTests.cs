@@ -6,6 +6,7 @@ using Domain.Services;
 using Moq;
 using NUnit.Framework;
 using Services.ApplicationServices;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Tests.Services.ApplicationServices;
 
@@ -98,7 +99,7 @@ public class ComponentProductionServiceTests
         Assert.That(component.PrecisionLevel, Is.EqualTo(OptimalComponentTolerance.Tolerance));
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, $"Marked 1 components of type <{component.Name}> as tested was successful"),
+        x => x.Log(LogType.INFO, $"Marking 1 components of type <{component.Name}> as tested was successful"),
             Times.Once
         );
     }
@@ -155,7 +156,7 @@ public class ComponentProductionServiceTests
         );
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, $"Marked {numberOfComponents} components of type <{componentName}> as tested was successful"),
+            x => x.Log(LogType.INFO, $"Marking {numberOfComponents} components of type <{componentName}> as tested was successful"),
             Times.Once
         );
     }

@@ -24,28 +24,28 @@ public class OrdersView
         {
             foreach (Order order in orders)
             { 
-                Console.WriteLine($"-Order ID: {order.Id}");
-                Console.WriteLine($"-Sale Type: {order.SaleType}");
-                Console.WriteLine($"-Payment Type: {order.PaymentType.ToString()}");
-                Console.WriteLine($"-Destination Address: {order.DestinationAddress}");
-                Console.WriteLine($"-Total Value: {order.TotalValue}");
-                Console.WriteLine("-Order Items:");
-                Console.WriteLine("\n----------------------------------------------");
+                Console.WriteLine($"- Order ID: {order.Id}");
+                Console.WriteLine($"- Sale Type: {order.SaleType}");
+                Console.WriteLine($"- Payment Type: {order.PaymentType.ToString()}");
+                Console.WriteLine($"- Destination Address: {order.DestinationAddress}");
+                Console.WriteLine($"- Total Value: {order.TotalValue}");
+                Console.WriteLine("- Order Items:");
+                Console.WriteLine("----------------------------------------------");
                 foreach (OrderItem item in order.OrderItems)
                 {
-                    Console.WriteLine($"\n- Robot Model Id: {item.RobotId}");
-                    Console.WriteLine($"Amount: {item.Amount}");
-                    Console.WriteLine("\n----------------------------------------------");
+                    Console.WriteLine($"- Robot Model Id: {item.RobotId}");
+                    Console.WriteLine($"- Amount: {item.Amount}");
+                    Console.WriteLine("----------------------------------------------");
                 }
             }
         }
 
         Console.WriteLine("1 - Back to Main Menu");
         Console.WriteLine("2 - Logout");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
 
         switch (choice)
         {
@@ -60,6 +60,6 @@ public class OrdersView
                 Console.WriteLine("Invalid option.");
                 break;
         }
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
     }
 }

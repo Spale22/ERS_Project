@@ -41,8 +41,7 @@ public class AdminUserView
         Console.WriteLine("\n================ Admin User Menu ================\n");
         Console.WriteLine("1 - List of Active Users");
         Console.WriteLine("2 - Assign Role to User");
-        Console.WriteLine("3 - Back to Main Menu");
-        Console.WriteLine("4 - Logout");
+        Console.WriteLine("3 - Logout");
         Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
@@ -56,8 +55,6 @@ public class AdminUserView
                 roleService.AssignRoleInteractive(currentUser);
                 break;
             case "3":
-                break;
-            case "4":
                 currentUser = new User();
                 break;
             default:
