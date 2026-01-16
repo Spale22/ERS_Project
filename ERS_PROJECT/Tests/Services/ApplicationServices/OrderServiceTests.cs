@@ -134,10 +134,10 @@ public class OrderServiceTests
         var orderId = Guid.NewGuid();
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
         var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
-        
+
         var existingItem = new OrderItem { Robot = robot, Amount = 3 };
         order.OrderItems.Add(existingItem);
-        
+
         int additionalAmount = 2;
 
         _orderRepository
@@ -147,7 +147,7 @@ public class OrderServiceTests
         var result = _orderService.AddOrderItem(orderId, robot, additionalAmount);
 
         Assert.That(result, Is.True);
-        Assert.That(existingItem.Amount, Is.EqualTo(5)); 
+        Assert.That(existingItem.Amount, Is.EqualTo(5));
 
         _loggerService.Verify(
             x => x.Log(LogType.INFO, "Order item updated successfully"),

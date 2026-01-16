@@ -32,7 +32,7 @@ public class PackagingServiceTests
     {
         var orderId = Guid.NewGuid();
         var logisticCenterId = Guid.NewGuid();
-        
+
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
         var orderItem = new OrderItem { Robot = robot, Amount = 2 };
         var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
@@ -66,7 +66,7 @@ public class PackagingServiceTests
                 c.RobotIds.Count == 2 &&
                 c.ContainerStatus == ContainerStatus.InTransit
             )),
-            Times.Exactly(2) 
+            Times.Exactly(2)
         );
     }
 
@@ -95,7 +95,7 @@ public class PackagingServiceTests
     {
         var orderId = Guid.NewGuid();
         var logisticCenterId = Guid.NewGuid();
-        
+
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
         var orderItem = new OrderItem { Robot = robot, Amount = 1 };
         var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);

@@ -54,7 +54,7 @@ public class UserLoginServiceTests
     {
         string username = "nonexistent";
         string password = "password";
-        var emptyUser = new User(); 
+        var emptyUser = new User();
 
         _userRepository
             .Setup(x => x.GetUserByUserName(username))
@@ -144,7 +144,7 @@ public class UserLoginServiceTests
     public void Login_CaseSensitiveUsername_ReturnsFailure()
     {
         string correctUsername = "TestUser";
-        string incorrectUsername = "testuser"; 
+        string incorrectUsername = "testuser";
         string password = "password";
         var existingUser = new User(correctUsername, password, "Test", "User", UsersRole.Administrator);
         var emptyUser = new User();

@@ -120,7 +120,7 @@ public class ComponentProductionServiceTests
         var result = _componentProductionService.CalibratePrecision(component);
 
         Assert.That(result, Is.True);
-        Assert.That(component.PrecisionLevel, Is.EqualTo(originalPrecision)); 
+        Assert.That(component.PrecisionLevel, Is.EqualTo(originalPrecision));
     }
 
     [Test]
@@ -131,7 +131,7 @@ public class ComponentProductionServiceTests
     {
         string componentName = "Test Component";
         var components = new List<Component>();
-        for (int i = 0; i < numberOfComponents + 2; i++) 
+        for (int i = 0; i < numberOfComponents + 2; i++)
             components.Add(new Component(componentName, 0.01, "Steel", "Germany", ComponentStatus.Produced));
 
         _componentRepository
@@ -176,7 +176,7 @@ public class ComponentProductionServiceTests
             .Setup(x => x.UpdateComponent(It.IsAny<Guid>(), It.IsAny<Component>()))
             .Returns(true);
 
-        var result = _componentProductionService.MarkComponentAsTested(componentName, 3); 
+        var result = _componentProductionService.MarkComponentAsTested(componentName, 3);
 
         Assert.That(result, Is.False);
 
@@ -192,7 +192,7 @@ public class ComponentProductionServiceTests
         string componentName = "Test Component";
         var components = new List<Component>
         {
-            new Component(componentName, 0.01, "Steel", "Germany", ComponentStatus.Tested), 
+            new Component(componentName, 0.01, "Steel", "Germany", ComponentStatus.Tested),
             new Component(componentName, 0.01, "Steel", "Germany", ComponentStatus.Installed)
         };
 

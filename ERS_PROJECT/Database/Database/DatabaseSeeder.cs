@@ -1,6 +1,4 @@
-﻿using Database.Repositories;
-using Domain.Database;
-using Domain.Enumerations;
+﻿using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
 
@@ -8,6 +6,7 @@ namespace Database.Database;
 
 public static class DatabaseSeeder
 {
+    public static Guid GetDefaultCatalogId() => Guid.Parse("Default sales catalog");
     public static void Seed(
         IRobotRepository robotRepository,
         IComponentRepository componentRepository,
@@ -157,5 +156,11 @@ public static class DatabaseSeeder
         logisticCenterRepository.AddLogisticCenter(lc2);
         logisticCenterRepository.AddLogisticCenter(lc3);
 
+        SalesCatalog defaultCatalog = new SalesCatalog(
+            GetDefaultCatalogId(),
+            new List<Robot> { r1, r2, r3, r4, r5 }
+        );
+
+        salesCatalogRepository.AddSalesCatalog(defaultCatalog);
     }
 }

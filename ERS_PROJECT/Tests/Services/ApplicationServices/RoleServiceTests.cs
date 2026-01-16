@@ -108,7 +108,7 @@ public class RoleServiceTests
     {
         var admin = new User("admin", "password", "Admin", "User", UsersRole.Administrator);
         var targetUserId = Guid.NewGuid();
-        var targetUser = new User(); 
+        var targetUser = new User();
 
         _userRepository
             .Setup(x => x.GetUserById(targetUserId))

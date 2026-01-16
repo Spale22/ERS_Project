@@ -30,7 +30,7 @@ public class UserRegistrationServiceTests
     public void Registration_NewUser_ReturnsSuccessAndUser(string username, string password, string name, string lastName, UsersRole role)
     {
         var newUser = new User(username, password, name, lastName, role);
-        var emptyUser = new User(); 
+        var emptyUser = new User();
 
         _userRepository
             .Setup(x => x.GetUserByUserName(username))
@@ -69,7 +69,7 @@ public class UserRegistrationServiceTests
 
         _userRepository
             .Setup(x => x.GetUserByUserName(username))
-            .Returns(existingUser); 
+            .Returns(existingUser);
 
         var (success, returnedUser) = _userRegistrationService.Registration(newUser);
 
@@ -97,7 +97,7 @@ public class UserRegistrationServiceTests
 
         _userRepository
             .Setup(x => x.GetUserByUserName(newUser.UserName))
-            .Returns(emptyUser); 
+            .Returns(emptyUser);
         _userRepository
             .Setup(x => x.AddUser(newUser))
             .Returns(false);
@@ -123,7 +123,7 @@ public class UserRegistrationServiceTests
     public void Registration_EmptyUsernameInExistingUser_AllowsRegistration()
     {
         var newUser = new User("valid_user", "password", "Valid", "User", UsersRole.Administrator);
-        var emptyUser = new User(); 
+        var emptyUser = new User();
 
         _userRepository
             .Setup(x => x.GetUserByUserName(newUser.UserName))
@@ -178,7 +178,7 @@ public class UserRegistrationServiceTests
     public void Registration_CaseSensitiveUsername_TreatsAsDifferent()
     {
         var existingUser = new User("TestUser", "password", "Existing", "User", UsersRole.Administrator);
-        var newUser = new User("testuser", "password", "New", "User", UsersRole.ChiefEngineer); 
+        var newUser = new User("testuser", "password", "New", "User", UsersRole.ChiefEngineer);
         var emptyUser = new User();
 
         _userRepository
@@ -186,7 +186,7 @@ public class UserRegistrationServiceTests
             .Returns(existingUser);
         _userRepository
             .Setup(x => x.GetUserByUserName("testuser"))
-            .Returns(emptyUser); 
+            .Returns(emptyUser);
         _userRepository
             .Setup(x => x.AddUser(newUser))
             .Returns(true);

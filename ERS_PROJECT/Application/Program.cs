@@ -48,7 +48,9 @@ public class Program
         SalesCatalogView catalogMenu = new SalesCatalogView(salesService);
         RoleServiceView roleServiceView = new RoleServiceView(roleService);
         AdminUserView adminUserView = new AdminUserView(adminUserViewService);
-        MainMenu mainMenu = new MainMenu(authMenu, orderMenu, catalogMenu, roleServiceView, adminUserView);
+        Guid catalogId = DatabaseSeeder.GetDefaultCatalogId();
+
+        MainMenu mainMenu = new MainMenu(authMenu, orderMenu, catalogMenu, roleServiceView, adminUserView, catalogId);
 
         mainMenu.Run();
     }

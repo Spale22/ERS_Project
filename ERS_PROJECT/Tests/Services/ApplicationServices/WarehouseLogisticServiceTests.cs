@@ -45,7 +45,7 @@ public class WarehouseLogisticServiceTests
     {
         var logisticCenter = new LogisticCenter("Test Center", "Zone A", 100);
         var containers = new List<Container>();
-        
+
         for (int i = 0; i < numberOfContainers; i++)
         {
             var container = new Container($"Container{i + 1}", "Test Address", logisticCenter.Id, ContainerStatus.InTransit);
@@ -130,7 +130,7 @@ public class WarehouseLogisticServiceTests
             .Setup(x => x.UpdateContainer(container.Id, It.IsAny<Container>()))
             .Returns(true);
 
-        var result = _warehouseLogisticService.DeliverContainers(5); 
+        var result = _warehouseLogisticService.DeliverContainers(5);
 
         Assert.That(result, Is.True);
 
@@ -145,13 +145,13 @@ public class WarehouseLogisticServiceTests
     {
         var logisticCenter = new LogisticCenter("Test Center", "Zone A", 100);
         var containers = new List<Container>();
-        
+
         for (int i = 0; i < 5; i++)
         {
             var container = new Container($"Container{i + 1}", "Test Address", logisticCenter.Id, ContainerStatus.InTransit);
             containers.Add(container);
             logisticCenter.ContainerIds.Add(container.Id);
-            
+
             _containerRepository
                 .Setup(x => x.GetContainerById(container.Id))
                 .Returns(container);
@@ -190,7 +190,7 @@ public class WarehouseLogisticServiceTests
             .Returns(container);
         _containerRepository
             .Setup(x => x.UpdateContainer(container.Id, It.IsAny<Container>()))
-            .Returns(false); 
+            .Returns(false);
 
         var result = _warehouseLogisticService.DeliverContainers(1);
 

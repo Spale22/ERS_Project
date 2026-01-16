@@ -6,9 +6,9 @@ public class SalesCatalog
     public List<Robot> Robots { get; set; } = new();
 
     public SalesCatalog() { }
-    public SalesCatalog(List<Robot> robots)
+    public SalesCatalog(Guid catalogId, List<Robot> robots)
     {
-        CatalogId = Guid.NewGuid();
+        CatalogId = catalogId;
         Robots = robots;
     }
 
