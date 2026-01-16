@@ -32,6 +32,8 @@ public class ChiefEngineerView
         Console.WriteLine("4 - Logout");
         Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
+        Console.WriteLine("\n----------------------------------------------");
+
         string choice = Console.ReadLine()?.Trim() ?? "";
 
         switch (choice)

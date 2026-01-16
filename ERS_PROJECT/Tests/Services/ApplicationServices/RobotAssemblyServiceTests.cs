@@ -105,8 +105,8 @@ public class RobotAssemblyServiceTests
         _componentRepository.Setup(x => x.GetComponentById(secondaryComponentId)).Returns(secondaryComponent);
         _componentRepository.Setup(x => x.GetComponentsByName(keyComponent.Name)).Returns(new[] { keyComponent });
         _componentRepository.Setup(x => x.GetComponentsByName(secondaryComponent.Name)).Returns(new[] { secondaryComponent });
-        _componentProductionService.Setup(x => x.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureMaterial)).Returns(newKeyComponent);
-        _componentProductionService.Setup(x => x.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureMaterial)).Returns(newSecondaryComponent);
+        _componentProductionService.Setup(x => x.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureCountry)).Returns(newKeyComponent);
+        _componentProductionService.Setup(x => x.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureCountry)).Returns(newSecondaryComponent);
         _componentProductionService.Setup(x => x.CalibratePrecision(It.IsAny<Component>())).Returns(true);
         _componentRepository.Setup(x => x.UpdateComponent(It.IsAny<Guid>(), It.IsAny<Component>())).Returns(true);
         _robotRepository.Setup(x => x.AddRobot(It.IsAny<Robot>())).Returns(true);
@@ -115,8 +115,8 @@ public class RobotAssemblyServiceTests
 
         Assert.That(result.Id, Is.Not.EqualTo(Guid.Empty));
 
-        _componentProductionService.Verify(x => x.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureMaterial), Times.Once);
-        _componentProductionService.Verify(x => x.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureMaterial), Times.Once);
+        _componentProductionService.Verify(x => x.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureCountry), Times.Once);
+        _componentProductionService.Verify(x => x.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureCountry), Times.Once);
         _componentProductionService.Verify(x => x.CalibratePrecision(newKeyComponent), Times.Once);
         _componentProductionService.Verify(x => x.CalibratePrecision(newSecondaryComponent), Times.Once);
     }

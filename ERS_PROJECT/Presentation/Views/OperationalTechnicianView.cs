@@ -30,6 +30,8 @@ public class OperationalTechnicianView
         Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine()?.Trim() ?? "";
+        Console.WriteLine("\n----------------------------------------------");
+
 
         switch (choice)
         {

@@ -12,6 +12,7 @@ namespace Tests.Services.ApplicationServices;
 public class PackagingServiceTests
 {
     private Mock<IContainerRepository> _containerRepository;
+    private Mock<IRobotRepository>  _robotRepository;
     private Mock<IOrderRepository> _orderRepository;
     private Mock<IRobotAssemblyService> _robotAssemblyService;
     private Mock<ILoggerService> _loggerService;
@@ -24,7 +25,7 @@ public class PackagingServiceTests
         _orderRepository = new Mock<IOrderRepository>();
         _robotAssemblyService = new Mock<IRobotAssemblyService>();
         _loggerService = new Mock<ILoggerService>();
-        _packagingService = new PackagingService(_loggerService.Object, _robotAssemblyService.Object, _containerRepository.Object, _orderRepository.Object);
+        _packagingService = new PackagingService(_loggerService.Object, _robotAssemblyService.Object, _containerRepository.Object, _orderRepository.Object,_robotRepository.Object);
     }
 
     [Test]
@@ -34,9 +35,9 @@ public class PackagingServiceTests
         var logisticCenterId = Guid.NewGuid();
 
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-        var orderItem = new OrderItem { Robot = robot, Amount = 2 };
-        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
-        order.OrderItems.Add(orderItem);
+        var orderItem = new OrderItem { RobotId = robot.Id, Amount = 2 };
+        var orderItems = new List<OrderItem> { orderItem };
+        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance, orderItems);
 
         var availableContainer = new Container("Container1", "Test Address", logisticCenterId, ContainerStatus.Ready);
         var assembledRobots = new List<Robot> { robot, robot };
@@ -96,8 +97,9 @@ public class PackagingServiceTests
         var logisticCenterId = Guid.NewGuid();
 
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-        var orderItem = new OrderItem { Robot = robot, Amount = 1 };
-        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
+        var orderItem = new OrderItem { RobotId = robot.Id, Amount = 1 };
+        List<OrderItem> orderItems = new List<OrderItem> { orderItem };
+        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance, orderItems);
         order.OrderItems.Add(orderItem);
 
         var assembledRobots = new List<Robot> { robot };
@@ -142,7 +144,7 @@ public class PackagingServiceTests
     {
         var orderId = Guid.NewGuid();
         var logisticCenterId = Guid.NewGuid();
-        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
+        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance, new List<OrderItem>());
         var availableContainer = new Container("Container1", "Test Address", logisticCenterId, ContainerStatus.Ready);
 
         _orderRepository

@@ -26,10 +26,8 @@ public class MainMenu
 
         while (true)
         {
-            do
-            {
+           if(currentUser == null || currentUser.Id == Guid.Empty)
                 currentUser = authMenu.DisplayAuthentication();
-            } while (currentUser == null || currentUser.Id == Guid.Empty);
 
             Console.WriteLine($"\nLogged in as: {currentUser.UserName} ({currentUser.Role})");
             Console.WriteLine("\n----------------------------------------------");

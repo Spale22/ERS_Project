@@ -21,6 +21,7 @@ public class OrderServiceTests
     {
         _orderRepository = new Mock<IOrderRepository>();
         _loggerService = new Mock<ILoggerService>();
+        _robotRepository = new Mock<IRobotRepository>();
         _orderService = new OrderService(_orderRepository.Object, _loggerService.Object, _robotRepository.Object);
     }
 
@@ -35,8 +36,9 @@ public class OrderServiceTests
         _orderRepository
             .Setup(x => x.AddOrder(It.IsAny<Order>()))
             .Returns(true);
-
-        var result = _orderService.CreateOrder(destinationAddress, paymentType, saleType);
+        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
+        var orderItems = new List<OrderItem>() { new OrderItem(robot.Id, 1)};
+        var result = _orderService.CreateOrder(destinationAddress, paymentType, saleType, orderItems);
 
         Assert.That(result, Is.True);
 
@@ -62,7 +64,9 @@ public class OrderServiceTests
         PaymentType invalidPaymentType = (PaymentType)999;
         SaleType validSaleType = SaleType.DirectSale;
 
-        var result = _orderService.CreateOrder("Test Address", invalidPaymentType, validSaleType);
+        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
+        var orderItems = new List<OrderItem>() { new OrderItem(robot.Id, 1) };
+        var result = _orderService.CreateOrder("Test address", invalidPaymentType, validSaleType, orderItems);
 
         Assert.That(result, Is.False);
 
@@ -83,118 +87,14 @@ public class OrderServiceTests
         PaymentType validPaymentType = PaymentType.Cash;
         SaleType invalidSaleType = (SaleType)999;
 
-        var result = _orderService.CreateOrder("Test Address", validPaymentType, invalidSaleType);
+        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
+        var orderItems = new List<OrderItem>() { new OrderItem(robot.Id, 1) };
+        var result = _orderService.CreateOrder("Test address", validPaymentType, invalidSaleType, orderItems);
 
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
             x => x.Log(LogType.WARNING, "Selected payment or sale type is invalid"),
-            Times.Once
-        );
-    }
-
-    [Test]
-    public void AddOrderItem_ValidOrderAndNewRobot_ReturnsTrue()
-    {
-        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-        var order = new Order("Test Address", SaleType.DirectSale, PaymentType.Cash);
-        int amount = 5;
-
-        _orderRepository
-            .Setup(x => x.GetOrderById(order.Id))
-            .Returns(order);
-
-        _orderRepository
-            .Setup(x => x.AddOrderItemToOrder(order.Id, It.IsAny<OrderItem>()))
-            .Returns(true);
-
-        var result = _orderService.AddOrderItem(order.Id, robot, amount);
-
-        Assert.That(result, Is.True);
-
-        _orderRepository.Verify(
-            x => x.AddOrderItemToOrder(order.Id, It.Is<OrderItem>(item =>
-                item.Robot.Id == robot.Id &&
-                item.Amount == amount
-            )),
-            Times.Once
-        );
-
-        _loggerService.Verify(
-            x => x.Log(LogType.INFO, "Order item successfully added to selected order"),
-            Times.Once
-        );
-    }
-
-    [Test]
-    public void AddOrderItem_ExistingRobotInOrder_UpdatesAmountAndReturnsTrue()
-    {
-        var orderId = Guid.NewGuid();
-        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-        var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance);
-
-        var existingItem = new OrderItem { Robot = robot, Amount = 3 };
-        order.OrderItems.Add(existingItem);
-
-        int additionalAmount = 2;
-
-        _orderRepository
-            .Setup(x => x.GetOrderById(orderId))
-            .Returns(order);
-
-        var result = _orderService.AddOrderItem(orderId, robot, additionalAmount);
-
-        Assert.That(result, Is.True);
-        Assert.That(existingItem.Amount, Is.EqualTo(5));
-
-        _loggerService.Verify(
-            x => x.Log(LogType.INFO, "Order item updated successfully"),
-            Times.Once
-        );
-
-        _orderRepository.Verify(
-            x => x.AddOrderItemToOrder(It.IsAny<Guid>(), It.IsAny<OrderItem>()),
-            Times.Never
-        );
-    }
-
-    [Test]
-    public void AddOrderItem_OrderNotFound_ReturnsFalse()
-    {
-        var orderId = Guid.NewGuid();
-        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-
-        _orderRepository
-            .Setup(x => x.GetOrderById(orderId))
-            .Returns((Order)null);
-
-        var result = _orderService.AddOrderItem(orderId, robot, 1);
-
-        Assert.That(result, Is.False);
-
-        _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "Selected order doesn't exist"),
-            Times.Once
-        );
-    }
-
-    [Test]
-    public void AddOrderItem_OrderWithEmptyId_ReturnsFalse()
-    {
-        var orderId = Guid.NewGuid();
-        var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-        var order = new Order();
-
-        _orderRepository
-            .Setup(x => x.GetOrderById(orderId))
-            .Returns(order);
-
-        var result = _orderService.AddOrderItem(orderId, robot, 1);
-
-        Assert.That(result, Is.False);
-
-        _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "Selected order doesn't exist"),
             Times.Once
         );
     }

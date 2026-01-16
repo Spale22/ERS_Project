@@ -15,10 +15,10 @@ public class OrderItemTests
     {
         Robot robot = new("Industrial Robot", 15000, RobotPurpose.Welding, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
 
-        OrderItem orderItem = new(robot, amount);
+        OrderItem orderItem = new(robot.Id, amount);
 
         Assert.That(orderItem, Is.Not.Null);
-        Assert.That(orderItem.Robot, Is.EqualTo(robot));
+        Assert.That(orderItem.RobotId, Is.EqualTo(robot.Id));
         Assert.That(orderItem.Amount, Is.EqualTo(amount));
     }
 
@@ -28,8 +28,8 @@ public class OrderItemTests
         OrderItem orderItem = new();
 
         Assert.That(orderItem, Is.Not.Null);
-        Assert.That(orderItem.Robot, Is.Not.Null);
-        Assert.That(orderItem.Robot.Id, Is.EqualTo(Guid.Empty));
+        Assert.That(orderItem.RobotId, Is.Not.Null);
+        Assert.That(orderItem.RobotId, Is.EqualTo(Guid.Empty));
         Assert.That(orderItem.Amount, Is.EqualTo(0));
     }
 
@@ -41,19 +41,10 @@ public class OrderItemTests
     {
         Robot robot = new("Service Robot", 8000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
 
-        OrderItem orderItem = new(robot, amount);
+        OrderItem orderItem = new(robot.Id, amount);
 
         Assert.That(orderItem.Amount, Is.EqualTo(amount));
-        Assert.That(orderItem.Robot, Is.EqualTo(robot));
-    }
-
-    [Test]
-    public void Constructor_NullRobot_CreatesOrderItemWithNullRobot()
-    {
-        OrderItem orderItem = new(null, 5);
-
-        Assert.That(orderItem.Robot, Is.Null);
-        Assert.That(orderItem.Amount, Is.EqualTo(5));
+        Assert.That(orderItem.RobotId, Is.EqualTo(robot.Id));
     }
 
     [Test]
@@ -61,12 +52,12 @@ public class OrderItemTests
     {
         Robot originalRobot = new("Original Robot", 1000, RobotPurpose.Assembly, RobotSize.Small, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
         Robot newRobot = new("New Robot", 2000, RobotPurpose.Transport, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-        OrderItem orderItem = new(originalRobot, 3);
+        OrderItem orderItem = new(originalRobot.Id, 3);
 
-        orderItem.Robot = newRobot;
+        orderItem.RobotId = newRobot.Id;
         orderItem.Amount = 7;
 
-        Assert.That(orderItem.Robot, Is.EqualTo(newRobot));
+        Assert.That(orderItem.RobotId, Is.EqualTo(newRobot.Id));
         Assert.That(orderItem.Amount, Is.EqualTo(7));
     }
 }

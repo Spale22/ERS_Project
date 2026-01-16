@@ -46,6 +46,7 @@ public class AdminUserView
         Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
+        Console.WriteLine("\n----------------------------------------------");
         switch (choice)
         {
             case "1":
