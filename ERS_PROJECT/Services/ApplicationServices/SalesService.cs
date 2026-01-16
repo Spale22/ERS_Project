@@ -5,7 +5,7 @@ using Domain.Services;
 
 namespace Services.ApplicationServices;
 
-public class SalesService
+public class SalesService : ISalesService
 {
     IOrderRepository orderRepository;
     ISalesCatalogRepository catalogRepository;

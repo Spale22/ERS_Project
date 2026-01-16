@@ -1,4 +1,6 @@
-﻿using Domain.Enumerations;
+﻿using Database.Repositories;
+using Domain.Database;
+using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
 
@@ -9,7 +11,11 @@ public static class DatabaseSeeder
     public static void Seed(
         IRobotRepository robotRepository,
         IComponentRepository componentRepository,
-        ILogisticCenterRepository logisticCenterRepository)
+        ILogisticCenterRepository logisticCenterRepository,
+        IUserRepository userRepository,
+        IContainerRepository containerRepository,
+        ISalesCatalogRepository salesCatalogRepository,
+        IOrderRepository orderRepository)
     {
         Component weldingModule = new Component(
             "WeldingModule",

@@ -2,6 +2,14 @@
 using Database.Repositories;
 using Domain.Database;
 using Domain.Repositories;
+using Domain.Services;
+using Presentation.Authentication;
+using Presentation.Menu;
+using Presentation.Views;
+using Services.ApplicationServices;
+using Services.AuthenticationServices;
+using Services.LoggerServices;
+using Services.PresentationServices;
 
 namespace Application;
 
@@ -10,9 +18,38 @@ public class Program
     public static void Main(string[] args)
     {
         IDatabase database = new InMemoryDatabase();
+
         IRobotRepository robotRepository = new RobotRepository(database);
         IComponentRepository componentRepository = new ComponentRepository(database);
         ILogisticCenterRepository logisticCenterRepository = new LogisticCenterRepository(database);
-        DatabaseSeeder.Seed(robotRepository, componentRepository, logisticCenterRepository);
+        IContainerRepository containerRepository = new ContainerRepository(database);
+        IOrderRepository orderRepository = new OrderRepository(database);
+        ISalesCatalogRepository salesCatalogRepository = new SalesCatalogRepository(database);
+        IUserRepository userRepository = new UserRepository(database);
+
+        DatabaseSeeder.Seed(robotRepository, componentRepository, logisticCenterRepository, userRepository, containerRepository, salesCatalogRepository, orderRepository);
+
+        ILoggerService loggerService = new FileLoggerService();
+        IUserLoginService userLoginService = new UserLoginService(userRepository, loggerService);
+        IUserRegistrationService userRegistrationService = new UserRegistrationService(userRepository, loggerService);
+        IComponentProductionService componentProductionService = new ComponentProductionService(componentRepository, loggerService);
+        IRobotAssemblyService robotAssemblyService = new RobotAssemblyService(componentRepository, robotRepository, componentProductionService, loggerService);
+        IOrderService orderService = new OrderService(orderRepository, loggerService);
+        IPackagingService packagingService = new PackagingService(loggerService, robotAssemblyService, containerRepository, orderRepository);
+        IRoleService roleService = new RoleService(userRepository, loggerService);
+        ISalesService salesService = new SalesService(orderRepository, salesCatalogRepository, loggerService);
+        IAdminUserViewService adminUserViewService = new AdminUserViewService(userRepository, loggerService);
+
+        UserLoginUI userLoginUI = new UserLoginUI(userLoginService);
+        UserRegistrationUI userRegistrationUI = new UserRegistrationUI(userRegistrationService);
+        AuthenticationMenu authMenu = new AuthenticationMenu(userLoginUI, userRegistrationUI);
+
+        OrderMenu orderMenu = new OrderMenu(orderService);
+        SalesCatalogView catalogMenu = new SalesCatalogView(salesService);
+        RoleServiceView roleServiceView = new RoleServiceView(roleService);
+        AdminUserView adminUserView = new AdminUserView(adminUserViewService);
+        MainMenu mainMenu = new MainMenu(authMenu, orderMenu, catalogMenu, roleServiceView, adminUserView);
+
+        mainMenu.Run();
     }
 }
