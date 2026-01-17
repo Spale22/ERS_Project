@@ -52,7 +52,7 @@ public class RoleServiceTests
     public void AssignRole_NonAdminUser_ReturnsFalse()
     {
         var nonAdmin = new User("user", "password", "Regular", "User", UsersRole.ChiefEngineer);
-        var targetUser = new User("targetUser","targetUserPassword","Target","Target",UsersRole.Unknown);
+        var targetUser = new User("targetUser", "targetUserPassword", "Target", "Target", UsersRole.Unknown);
         var result = _roleService.AssignRole(nonAdmin, targetUser.Id, UsersRole.ChiefEngineer);
 
         Assert.That(result, Is.False);

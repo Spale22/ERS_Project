@@ -6,7 +6,6 @@ using Domain.Services;
 using Moq;
 using NUnit.Framework;
 using Services.ApplicationServices;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Tests.Services.ApplicationServices;
 

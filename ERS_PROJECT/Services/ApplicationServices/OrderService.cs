@@ -13,7 +13,7 @@ public class OrderService : IOrderService
     private readonly ILoggerService logger;
     private readonly IPackagingService packagingService;
 
-    public OrderService(IOrderRepository _orderRepository, IRobotRepository _robotRepository, ILogisticCenterRepository _logisticCenterRepository ,ILoggerService log, IPackagingService _packagingService)
+    public OrderService(IOrderRepository _orderRepository, IRobotRepository _robotRepository, ILogisticCenterRepository _logisticCenterRepository, ILoggerService log, IPackagingService _packagingService)
     {
         orderRepository = _orderRepository;
         robotRepository = _robotRepository;
@@ -61,13 +61,13 @@ public class OrderService : IOrderService
         logger.Log(LogType.INFO, "Order created successfully");
 
         Guid logisticCenterId = GetLogisticCenterId(destinationAddress);
-        if(logisticCenterId == Guid.Empty)
+        if (logisticCenterId == Guid.Empty)
         {
             logger.Log(LogType.ERROR, "No logistic center found for the given destination address.");
             return false;
         }
 
-        if (!packagingService.PackageOrder(order.Id,logisticCenterId))
+        if (!packagingService.PackageOrder(order.Id, logisticCenterId))
         {
             logger.Log(LogType.ERROR, "Failed to package the order.");
             return false;

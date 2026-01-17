@@ -53,7 +53,7 @@ public class OrderMenu
                 destinationAddress = "Stuttgart Central";
                 break;
         }
-        
+
         Console.WriteLine($"Press 'q' to place order");
 
         List<OrderItem> items = new List<OrderItem>();
@@ -91,7 +91,7 @@ public class OrderMenu
         {
             Console.WriteLine($"Error: {ex.Message}");
         }
-        
+
         Console.WriteLine("----------------------------------------------");
     }
     public void DisplayOrderMenu(ref User currentUser)

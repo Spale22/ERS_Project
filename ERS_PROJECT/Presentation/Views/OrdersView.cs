@@ -1,6 +1,5 @@
 ﻿using Domain.Models;
 using Domain.Services;
-using Domain.Enumerations;
 
 namespace Presentation.Views;
 
@@ -23,7 +22,7 @@ public class OrdersView
         else
         {
             foreach (Order order in orders)
-            { 
+            {
                 Console.WriteLine($"- Order ID: {order.Id}");
                 Console.WriteLine($"- Sale Type: {order.SaleType}");
                 Console.WriteLine($"- Payment Type: {order.PaymentType.ToString()}");

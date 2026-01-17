@@ -14,7 +14,7 @@ public class PackagingService : IPackagingService
     private readonly IRobotAssemblyService robotAssemblyService;
     private readonly IRobotRepository robotRepository;
     private static int containerCounter = 0;
-    public PackagingService(ILoggerService _logger, IRobotAssemblyService _robotAssemblyService, IContainerRepository _containerRepository, IOrderRepository _orderRepository,ILogisticCenterRepository _logisticCenterRepository, IRobotRepository _robotRepository)
+    public PackagingService(ILoggerService _logger, IRobotAssemblyService _robotAssemblyService, IContainerRepository _containerRepository, IOrderRepository _orderRepository, ILogisticCenterRepository _logisticCenterRepository, IRobotRepository _robotRepository)
     {
         logger = _logger;
         robotAssemblyService = _robotAssemblyService;
@@ -41,7 +41,7 @@ public class PackagingService : IPackagingService
             return new Container();
         }
 
-        if(!logisticCenterRepository.AddContainerToLogisticCenter(logisticCenterId, availableContainer.Id))
+        if (!logisticCenterRepository.AddContainerToLogisticCenter(logisticCenterId, availableContainer.Id))
         {
             logger.Log(LogType.ERROR, "Failed to associate new Container with Logistic Center.");
             return new Container();
