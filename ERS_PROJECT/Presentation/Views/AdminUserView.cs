@@ -26,7 +26,7 @@ public class AdminUserView
         else
         {
             Console.WriteLine(new string('=', 80));
-            Console.WriteLine("{0,-5} | {1,-20} | {2,-25} | {3,-15}", "No.", "Username", "Name", "Role");
+            Console.WriteLine("{0,-5} | {1,-20} | {2,-25} | {3,-15}", "ID", "Username", "Name", "Role");
             Console.WriteLine(new string('-', 80));
 
             int i = 1;
