@@ -31,7 +31,7 @@ public class MainMenu
         else
         {
             Console.WriteLine("Unknown role. Logging out.");
-            Console.WriteLine("----------------------------------------------");
+            Console.WriteLine("==============================================\n");
             currentUser = new User();
         }
     }

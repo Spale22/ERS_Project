@@ -17,11 +17,13 @@ public class OperationalTechnicianView
     }
     public void DisplayMainMenuForOperationalTechnician(ref User currentUser)
     {
-        Console.WriteLine("\n=== Main Menu (Operational Technician) ===");
+        Console.WriteLine("\n==============================================");
+        Console.WriteLine("        MAIN MENU - OPERATIONAL TECHNICIAN    ");
+        Console.WriteLine("==============================================");
         Console.WriteLine("1 - View Catalog");
         Console.WriteLine("2 - Order Menu");
         Console.WriteLine("3 - Logout");
-        Console.WriteLine("----------------------------------------------");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine()?.Trim() ?? "";
         Console.WriteLine("----------------------------------------------");
@@ -42,6 +44,5 @@ public class OperationalTechnicianView
                 Console.WriteLine("Invalid option.");
                 break;
         }
-        Console.WriteLine("----------------------------------------------");
     }
 }

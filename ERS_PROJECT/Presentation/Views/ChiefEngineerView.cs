@@ -19,12 +19,14 @@ public class ChiefEngineerView
     }
     public void DisplayMainMenuForChiefEngineer(ref User currentUser)
     {
-        Console.WriteLine("\n=== Main Menu (Chief Engineer) ===");
+        Console.WriteLine("\n==============================================");
+        Console.WriteLine("             MAIN MENU - CHIEF ENGINEER       ");
+        Console.WriteLine("==============================================");
         Console.WriteLine("1 - View Orders");
         Console.WriteLine("2 - View Catalog");
         Console.WriteLine("3 - Order Menu");
         Console.WriteLine("4 - Logout");
-        Console.WriteLine("----------------------------------------------");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
 
         string choice = Console.ReadLine()?.Trim() ?? "";
@@ -48,6 +50,6 @@ public class ChiefEngineerView
                 Console.WriteLine("Invalid option.");
                 break;
         }
-        Console.WriteLine("----------------------------------------------");
+        Console.WriteLine("==============================================\n");
     }
 }

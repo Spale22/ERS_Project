@@ -18,61 +18,70 @@ public class RoleServiceView
         return roleService.AssignRole(loggedUser, userId, usersRole);
     }
 
-    public void AssignRoleInteractive(User loggedUser)
+    public void AssignRoleInteractive(User loggedUser, List<User> users)
     {
-        Console.WriteLine("Assigning the roles");
-        Console.WriteLine("----------------------------------------------\n");
-        Console.WriteLine("Enter the user ID: ");
+        Console.WriteLine("\n==============================================");
+        Console.WriteLine("              ROLE ASSIGNMENT                 ");
+        Console.WriteLine("==============================================");
 
-        string inputId = Console.ReadLine()?.Trim() ?? string.Empty;
+        Console.Write("Enter User ID: ");
 
-        if (!Guid.TryParse(inputId, out Guid userId))
+        int input;
+        if (!int.TryParse(Console.ReadLine(), out input) || input > users.Count)
         {
             Console.WriteLine("Entered ID is invalid!");
+            Console.WriteLine("----------------------------------------------");
             return;
         }
 
-        Console.WriteLine("Choose the role: \n1. Chief Engineer\n2. Operational Technician");
+        Console.WriteLine("\nChoose the role:");
+        Console.WriteLine("----------------------------------------------");
+        Console.WriteLine("1 - Chief Engineer");
+        Console.WriteLine("2 - Operational Technician");
+        Console.WriteLine("----------------------------------------------");
 
-        UsersRole newRole;
+        Console.Write("Choice: ");
         string choice = Console.ReadLine()?.Trim() ?? string.Empty;
 
-        if (choice == "1")
+        UsersRole newRole;
+        switch (choice)
         {
-            newRole = UsersRole.ChiefEngineer;
-        }
-        else if (choice == "2")
-        {
-            newRole = UsersRole.OperationalTechnician;
-        }
-        else
-        {
-            Console.WriteLine("The selected role does not exist!");
-            return;
+            case "1":
+                newRole = UsersRole.ChiefEngineer;
+                break;
+            case "2":
+                newRole = UsersRole.OperationalTechnician;
+                break;
+            default:
+                Console.WriteLine("The selected role does not exist!");
+                Console.WriteLine("----------------------------------------------");
+                return;
         }
 
-        if (AssignRole(loggedUser, userId, newRole))
+        Console.WriteLine("----------------------------------------------");
+        if (AssignRole(loggedUser, users[input-1].Id, newRole))
             Console.WriteLine("The role was successfully assigned.");
         else
             Console.WriteLine("The user does not exist or you don't have the rights for the action.");
-        Console.WriteLine("----------------------------------------------");
-
+        Console.WriteLine("==============================================");
     }
-    public void DisplayRoleAssignmentMenu(ref User currentUser)
+    public void DisplayRoleAssignmentMenu(ref User currentUser, List<User> users)
     {
-        Console.WriteLine("\n================ Role Assignment Menu ================\n");
-        Console.WriteLine("1 - Assign Role to User");
-        Console.WriteLine("2 - Back to Main Menu");
+        Console.WriteLine("\n==============================================");
+        Console.WriteLine("          ROLE ASSIGNMENT MENU                ");
+        Console.WriteLine("==============================================");
+        Console.WriteLine("1 - Assign role to user");
+        Console.WriteLine("2 - Back to main menu");
         Console.WriteLine("3 - Logout");
-        Console.WriteLine("----------------------------------------------");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
-        string choice = Console.ReadLine() ?? "";
+        string choice = Console.ReadLine() ?? string.Empty;
         Console.WriteLine("----------------------------------------------");
 
         switch (choice)
         {
             case "1":
-                AssignRoleInteractive(currentUser);
+                AssignRoleInteractive(currentUser, users);
                 break;
             case "2":
                 break;
@@ -83,6 +92,5 @@ public class RoleServiceView
                 Console.WriteLine("Invalid option.");
                 break;
         }
-        Console.WriteLine("----------------------------------------------");
     }
 }

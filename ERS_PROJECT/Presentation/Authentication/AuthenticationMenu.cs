@@ -15,7 +15,10 @@ public class AuthenticationMenu
 
     public User DisplayAuthentication()
     {
-        Console.WriteLine("----------------------------------------------");
+        Console.WriteLine("\n==============================================");
+        Console.WriteLine("             AUTHENTICATION MENU              ");
+        Console.WriteLine("==============================================");
+
         Console.WriteLine("1 - Login");
         Console.WriteLine("2 - Register");
         Console.WriteLine("----------------------------------------------");
