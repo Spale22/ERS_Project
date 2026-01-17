@@ -12,8 +12,9 @@ namespace Tests.Services.ApplicationServices;
 public class PackagingServiceTests
 {
     private Mock<IContainerRepository> _containerRepository;
-    private Mock<IRobotRepository>  _robotRepository;
+    private Mock<IRobotRepository> _robotRepository;
     private Mock<IOrderRepository> _orderRepository;
+    private Mock<ILogisticCenterRepository> _logisticCenterRepository;
     private Mock<IRobotAssemblyService> _robotAssemblyService;
     private Mock<ILoggerService> _loggerService;
     private PackagingService _packagingService;
@@ -26,7 +27,8 @@ public class PackagingServiceTests
         _robotAssemblyService = new Mock<IRobotAssemblyService>();
         _loggerService = new Mock<ILoggerService>();
         _robotRepository = new Mock<IRobotRepository>();
-        _packagingService = new PackagingService(_loggerService.Object, _robotAssemblyService.Object, _containerRepository.Object, _orderRepository.Object,_robotRepository.Object);
+        _logisticCenterRepository = new Mock<ILogisticCenterRepository>();
+        _packagingService = new PackagingService(_loggerService.Object, _robotAssemblyService.Object, _containerRepository.Object, _orderRepository.Object, _logisticCenterRepository.Object, _robotRepository.Object);
     }
 
     [Test]
@@ -102,10 +104,9 @@ public class PackagingServiceTests
     [Test]
     public void PackageOrder_NoAvailableContainer_CreatesNewContainer()
     {
-        var logisticCenterId = Guid.NewGuid();
 
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
-        
+
         _robotRepository
             .Setup(x => x.GetRobotById(robot.Id))
             .Returns(robot);
@@ -117,6 +118,14 @@ public class PackagingServiceTests
         List<OrderItem> orderItems = new List<OrderItem> { orderItem };
         var order = new Order("Test Address", SaleType.DistributorSale, PaymentType.Advance, orderItems);
         order.OrderItems.Add(orderItem);
+
+        var logisticCenter = new LogisticCenter("Test Address", "Zone A", 100);
+
+        _logisticCenterRepository.Setup(x => x.GetLogisticCenterById(logisticCenter.Id))
+            .Returns(logisticCenter);
+        _logisticCenterRepository
+        .Setup(x => x.AddContainerToLogisticCenter(logisticCenter.Id, It.IsAny<Guid>()))
+        .Returns(true);
 
         var assembledRobots = new List<Robot> { robot };
 
@@ -140,7 +149,7 @@ public class PackagingServiceTests
             .Setup(x => x.UpdateContainer(It.IsAny<Guid>(), It.IsAny<Container>()))
             .Returns(true);
 
-        var result = _packagingService.PackageOrder(order.Id, logisticCenterId);
+        var result = _packagingService.PackageOrder(order.Id, logisticCenter.Id);
 
         Assert.That(result, Is.True);
 
@@ -148,7 +157,7 @@ public class PackagingServiceTests
             x => x.AddContainer(It.Is<Container>(c =>
                 c.Label.StartsWith("Container") &&
                 c.DestinationAddress == order.DestinationAddress &&
-                c.LogisticCenterId == logisticCenterId &&
+                c.LogisticCenterId == logisticCenter.Id &&
                 c.ContainerStatus == ContainerStatus.InTransit
             )),
             Times.Once

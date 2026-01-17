@@ -8,14 +8,25 @@ namespace Services.ApplicationServices;
 public class OrderService : IOrderService
 {
     private readonly IOrderRepository orderRepository;
+    private readonly ILogisticCenterRepository logisticCenterRepository;
     private readonly IRobotRepository robotRepository;
     private readonly ILoggerService logger;
+    private readonly IPackagingService packagingService;
 
-    public OrderService(IOrderRepository _orderRepository, ILoggerService log, IRobotRepository _robotRepository)
+    public OrderService(IOrderRepository _orderRepository, IRobotRepository _robotRepository, ILogisticCenterRepository _logisticCenterRepository ,ILoggerService log, IPackagingService _packagingService)
     {
         orderRepository = _orderRepository;
-        logger = log;
         robotRepository = _robotRepository;
+        logisticCenterRepository = _logisticCenterRepository;
+        logger = log;
+        packagingService = _packagingService;
+    }
+
+    private Guid GetLogisticCenterId(string destinationAddress)
+    {
+        List<LogisticCenter> centers = logisticCenterRepository.GetAllLogisticCenters().ToList();
+        LogisticCenter center = centers.FirstOrDefault(c => c.Name.Equals(destinationAddress)) ?? new LogisticCenter();
+        return center.Id;
     }
 
     public bool CreateOrder(string destinationAddress, PaymentType paymentType, SaleType saleType, List<OrderItem> items)
@@ -41,9 +52,27 @@ public class OrderService : IOrderService
             order.TotalValue += robot.Price * item.Amount;
         }
 
-        orderRepository.AddOrder(order);
+        if (!orderRepository.AddOrder(order))
+        {
+            logger.Log(LogType.ERROR, "Failed to add new Order to repository.");
+            return false;
+        }
 
         logger.Log(LogType.INFO, "Order created successfully");
+
+        Guid logisticCenterId = GetLogisticCenterId(destinationAddress);
+        if(logisticCenterId == Guid.Empty)
+        {
+            logger.Log(LogType.ERROR, "No logistic center found for the given destination address.");
+            return false;
+        }
+
+        if (!packagingService.PackageOrder(order.Id,logisticCenterId))
+        {
+            logger.Log(LogType.ERROR, "Failed to package the order.");
+            return false;
+        }
+        logger.Log(LogType.INFO, "Order packaged and shipped successfully");
         return true;
     }
 }

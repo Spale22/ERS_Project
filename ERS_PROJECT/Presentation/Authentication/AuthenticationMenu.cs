@@ -18,7 +18,6 @@ public class AuthenticationMenu
         Console.WriteLine("----------------------------------------------");
         Console.WriteLine("1 - Login");
         Console.WriteLine("2 - Register");
-        Console.WriteLine("0 - Exit");
         Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
@@ -36,8 +35,6 @@ public class AuthenticationMenu
                 userRegistrationUI.TryRegister();
                 return new User();
 
-            case "0":
-                return new User();
             default:
                 Console.WriteLine("Invalid option.");
                 return new User();

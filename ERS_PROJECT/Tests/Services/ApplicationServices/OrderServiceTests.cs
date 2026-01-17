@@ -12,8 +12,10 @@ namespace Tests.Services.ApplicationServices;
 public class OrderServiceTests
 {
     private Mock<IOrderRepository> _orderRepository;
-    private Mock<ILoggerService> _loggerService;
+    private Mock<ILogisticCenterRepository> _logisticCenterRepository;
     private Mock<IRobotRepository> _robotRepository;
+    private Mock<ILoggerService> _loggerService;
+    private Mock<IPackagingService> _packagingService;
     private OrderService _orderService;
 
     [SetUp]
@@ -22,7 +24,9 @@ public class OrderServiceTests
         _orderRepository = new Mock<IOrderRepository>();
         _loggerService = new Mock<ILoggerService>();
         _robotRepository = new Mock<IRobotRepository>();
-        _orderService = new OrderService(_orderRepository.Object, _loggerService.Object, _robotRepository.Object);
+        _logisticCenterRepository = new Mock<ILogisticCenterRepository>();
+        _packagingService = new Mock<IPackagingService>();
+        _orderService = new OrderService(_orderRepository.Object, _robotRepository.Object, _logisticCenterRepository.Object, _loggerService.Object, _packagingService.Object);
     }
 
     [Test]
@@ -32,21 +36,35 @@ public class OrderServiceTests
     public void CreateOrder_ValidParameters_ReturnsTrue(PaymentType paymentType, SaleType saleType)
     {
         string destinationAddress = "123 Main Street, New York";
+        var logisticCenter = new LogisticCenter("123 Main Street, New York", "123 Main Street, New York", 5000);
+
+        _logisticCenterRepository
+            .Setup(x => x.GetAllLogisticCenters())
+            .Returns(new List<LogisticCenter> { logisticCenter });
 
         _orderRepository
             .Setup(x => x.AddOrder(It.IsAny<Order>()))
             .Returns(true);
+
+        _packagingService
+        .Setup(x => x.PackageOrder(It.IsAny<Guid>(), logisticCenter.Id))
+        .Returns(true);
+
         var robot = new Robot("TestRobot", 1000, RobotPurpose.Assembly, RobotSize.Large, Guid.NewGuid(), Guid.NewGuid(), DateTime.Now);
+
         _robotRepository
             .Setup(x => x.GetRobotById(robot.Id))
             .Returns(robot);
+
         _robotRepository
             .Setup(x => x.AddRobot(robot))
             .Returns(true);
-        var orderItems = new List<OrderItem>() { new OrderItem(robot.Id, 1)};
+        var orderItems = new List<OrderItem>() { new OrderItem(robot.Id, 1) };
         var result = _orderService.CreateOrder(destinationAddress, paymentType, saleType, orderItems);
 
         Assert.That(result, Is.True);
+
+
 
         _orderRepository.Verify(
             x => x.AddOrder(It.Is<Order>(o =>
@@ -56,6 +74,11 @@ public class OrderServiceTests
                 o.Id != Guid.Empty
             )),
             Times.Once
+        );
+
+        _packagingService.Verify(
+        x => x.PackageOrder(It.IsAny<Guid>(), logisticCenter.Id),
+        Times.Once
         );
 
         _loggerService.Verify(

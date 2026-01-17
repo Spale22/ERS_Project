@@ -8,18 +8,20 @@ namespace Services.ApplicationServices;
 public class PackagingService : IPackagingService
 {
     private readonly IContainerRepository containerRepository;
+    private readonly ILogisticCenterRepository logisticCenterRepository;
     private readonly IOrderRepository orderRepository;
     private readonly ILoggerService logger;
     private readonly IRobotAssemblyService robotAssemblyService;
     private readonly IRobotRepository robotRepository;
     private static int containerCounter = 0;
-    public PackagingService(ILoggerService _logger, IRobotAssemblyService _robotAssemblyService, IContainerRepository _containerRepository, IOrderRepository _orderRepository, IRobotRepository _robotRepository)
+    public PackagingService(ILoggerService _logger, IRobotAssemblyService _robotAssemblyService, IContainerRepository _containerRepository, IOrderRepository _orderRepository,ILogisticCenterRepository _logisticCenterRepository, IRobotRepository _robotRepository)
     {
         logger = _logger;
         robotAssemblyService = _robotAssemblyService;
         containerRepository = _containerRepository;
         orderRepository = _orderRepository;
         robotRepository = _robotRepository;
+        logisticCenterRepository = _logisticCenterRepository;
     }
 
     private Container GetReadyContainer(Order order, Guid logisticCenterId)
@@ -39,6 +41,13 @@ public class PackagingService : IPackagingService
             return new Container();
         }
 
+        if(!logisticCenterRepository.AddContainerToLogisticCenter(logisticCenterId, availableContainer.Id))
+        {
+            logger.Log(LogType.ERROR, "Failed to associate new Container with Logistic Center.");
+            return new Container();
+        }
+
+        logger.Log(LogType.INFO, $"New Container created with ID: {availableContainer.Id} for Logistic Center ID: {logisticCenterId}.");
         return availableContainer;
     }
 
@@ -108,6 +117,7 @@ public class PackagingService : IPackagingService
             logger.Log(LogType.ERROR, $"Failed to update Container ID: {container.Id} in repository to InTransit status.");
             return false;
         }
+        logger.Log(LogType.INFO, $"Container ID: {container.Id} is now In Transit.");
         return true;
     }
 }
