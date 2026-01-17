@@ -58,25 +58,8 @@ public class OrderRepository : IOrderRepository
         return false;
     }
 
-    public bool AddOrderItemToOrder(Guid orderId, OrderItem orderItem)
+    public IEnumerable<Order> GetAllOrders()
     {
-        Order order = GetOrderById(orderId);
-
-        if (order == null || order.Id == Guid.Empty)
-            return false;
-
-        order.OrderItems.Add(orderItem);
-
-        return true;
-    }
-
-    public bool RemoveOrderItemFromOrder(Guid orderId, OrderItem orderItem)
-    {
-        Order order = GetOrderById(orderId);
-
-        if (order == null || order.Id == Guid.Empty)
-            return false;
-
-        return order.OrderItems.Remove(orderItem);
+        return db.Tables.Orders;
     }
 }

@@ -1,0 +1,48 @@
+﻿using Domain.Models;
+using Presentation.Menu;
+
+namespace Presentation.Views;
+
+public class OperationalTechnicianView
+{
+    private readonly OrderMenu orderMenu;
+    private readonly SalesCatalogView catalogMenu;
+    private readonly Guid catalogId;
+
+    public OperationalTechnicianView(OrderMenu _orderMenu, SalesCatalogView _salesCatalogView, Guid _catalogId)
+    {
+        orderMenu = _orderMenu;
+        catalogMenu = _salesCatalogView;
+        catalogId = _catalogId;
+    }
+    public void DisplayMainMenuForOperationalTechnician(ref User currentUser)
+    {
+        Console.WriteLine("\n==============================================");
+        Console.WriteLine("        MAIN MENU - OPERATIONAL TECHNICIAN    ");
+        Console.WriteLine("==============================================");
+        Console.WriteLine("1 - View Catalog");
+        Console.WriteLine("2 - Order Menu");
+        Console.WriteLine("3 - Logout");
+        Console.WriteLine("----------------------------------------------");
+        Console.Write("Choice: ");
+        string choice = Console.ReadLine()?.Trim() ?? "";
+        Console.WriteLine("----------------------------------------------");
+
+
+        switch (choice)
+        {
+            case "1":
+                catalogMenu.DisplayCatalogMenu(ref currentUser, catalogId);
+                break;
+            case "2":
+                orderMenu.DisplayOrderMenu(ref currentUser);
+                break;
+            case "3":
+                currentUser = new User();
+                break;
+            default:
+                Console.WriteLine("Invalid option.");
+                break;
+        }
+    }
+}

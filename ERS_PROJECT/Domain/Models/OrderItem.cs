@@ -2,18 +2,18 @@
 
 public class OrderItem
 {
-    public Robot Robot { get; set; }
+    public Guid RobotId { get; set; }
     public int Amount { get; set; }
 
     public OrderItem()
     {
-        Robot = new Robot();
+        RobotId = Guid.Empty;
         Amount = 0;
     }
 
-    public OrderItem(Robot robot, int amount)
+    public OrderItem(Guid robotId, int amount)
     {
-        Robot = robot;
+        RobotId = robotId;
         Amount = amount;
     }
 }

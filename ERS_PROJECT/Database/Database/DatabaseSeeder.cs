@@ -6,10 +6,15 @@ namespace Database.Database;
 
 public static class DatabaseSeeder
 {
+    public static Guid GetDefaultCatalogId() => Guid.Parse("00000000-0000-0000-0000-000000000000");
     public static void Seed(
         IRobotRepository robotRepository,
         IComponentRepository componentRepository,
-        ILogisticCenterRepository logisticCenterRepository)
+        ILogisticCenterRepository logisticCenterRepository,
+        IUserRepository userRepository,
+        IContainerRepository containerRepository,
+        ISalesCatalogRepository salesCatalogRepository,
+        IOrderRepository orderRepository)
     {
         Component weldingModule = new Component(
             "WeldingModule",
@@ -62,66 +67,64 @@ public static class DatabaseSeeder
         componentRepository.AddComponent(weldingModule);
         componentRepository.AddComponent(controlUnit);
         componentRepository.AddComponent(transportModule);
+        componentRepository.AddComponent(powerSupply);
+        componentRepository.AddComponent(hydraulicActuator);
+        componentRepository.AddComponent(coolingSystem);
 
         Robot r1 = new Robot
-        {
-            Id = Guid.NewGuid(),
-            Model = "RB-WELD-100",
-            Purpose = RobotPurpose.Welding,
-            Payload = RobotSize.Small,
-            KeyComponentId = weldingModule.Id,
-            SecondaryComponentId = powerSupply.Id,
-            FinalAssemblyDate = DateTime.Now,
-            Price = 25000
-        };
+        (
+             "RB-WELD-100",
+             25000,
+             RobotPurpose.Welding,
+             RobotSize.Small,
+             weldingModule.Id,
+             powerSupply.Id,
+             DateTime.Now
+        );
 
         Robot r2 = new Robot
-        {
-            Id = Guid.NewGuid(),
-            Model = "RB-WELD-250",
-            Purpose = RobotPurpose.Welding,
-            Payload = RobotSize.Large,
-            KeyComponentId = weldingModule.Id,
-            SecondaryComponentId = hydraulicActuator.Id,
-            FinalAssemblyDate = DateTime.Now,
-            Price = 34000
-        };
+        (
+             "RB-WELD-250",
+             34000,
+             RobotPurpose.Welding,
+             RobotSize.Large,
+             weldingModule.Id,
+             hydraulicActuator.Id,
+             DateTime.Now
+        );
 
         Robot r3 = new Robot
-        {
-            Id = Guid.NewGuid(),
-            Model = "RB-ASSEMBLY-100",
-            Purpose = RobotPurpose.Assembly,
-            Payload = RobotSize.Small,
-            KeyComponentId = controlUnit.Id,
-            SecondaryComponentId = coolingSystem.Id,
-            FinalAssemblyDate = DateTime.Now,
-            Price = 22000
-        };
+        (
+             "RB-ASSEMBLY-100",
+             22000,
+             RobotPurpose.Assembly,
+             RobotSize.Small,
+             controlUnit.Id,
+             coolingSystem.Id,
+             DateTime.Now
+        );
 
         Robot r4 = new Robot
-        {
-            Id = Guid.NewGuid(),
-            Model = "RB-TRANSPORT-100",
-            Purpose = RobotPurpose.Transport,
-            Payload = RobotSize.Small,
-            KeyComponentId = transportModule.Id,
-            SecondaryComponentId = hydraulicActuator.Id,
-            FinalAssemblyDate = DateTime.Now,
-            Price = 20000
-        };
+        (
+             "RB-TRANSPORT-100",
+             20000,
+             RobotPurpose.Transport,
+             RobotSize.Small,
+             transportModule.Id,
+             hydraulicActuator.Id,
+             DateTime.Now
+        );
 
         Robot r5 = new Robot
-        {
-            Id = Guid.NewGuid(),
-            Model = "RB-TRANSPORT-250",
-            Purpose = RobotPurpose.Transport,
-            Payload = RobotSize.Large,
-            KeyComponentId = transportModule.Id,
-            SecondaryComponentId = coolingSystem.Id,
-            FinalAssemblyDate = DateTime.Now,
-            Price = 29000
-        };
+        (
+             "RB-TRANSPORT-250",
+             29000,
+             RobotPurpose.Transport,
+             RobotSize.Large,
+             transportModule.Id,
+             coolingSystem.Id,
+             DateTime.Now
+        );
 
         robotRepository.AddRobot(r1);
         robotRepository.AddRobot(r2);
@@ -151,5 +154,48 @@ public static class DatabaseSeeder
         logisticCenterRepository.AddLogisticCenter(lc2);
         logisticCenterRepository.AddLogisticCenter(lc3);
 
+        User admin = new User(
+            "admin",
+            "admin123",
+            "Ana",
+            "Admin",
+            UsersRole.Administrator
+    );
+
+        User chiefEngineer = new User(
+            "chief.eng",
+            "eng123",
+            "Marko",
+            "Petrovic",
+            UsersRole.ChiefEngineer
+        );
+
+        User technician1 = new User(
+            "tech.op1",
+            "tech123",
+            "Jovan",
+            "Ilic",
+            UsersRole.OperationalTechnician
+        );
+
+        User technician2 = new User(
+            "tech.op2",
+            "tech456",
+            "Milica",
+            "Stojanovic",
+            UsersRole.OperationalTechnician
+        );
+
+        userRepository.AddUser(admin);
+        userRepository.AddUser(chiefEngineer);
+        userRepository.AddUser(technician1);
+        userRepository.AddUser(technician2);
+
+        SalesCatalog defaultCatalog = new SalesCatalog(
+            GetDefaultCatalogId(),
+            new List<Robot> { r1, r2, r3, r4, r5 }
+        );
+
+        salesCatalogRepository.AddSalesCatalog(defaultCatalog);
     }
 }

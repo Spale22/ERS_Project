@@ -4,7 +4,7 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
-namespace Services.ApplicationServices;
+namespace Services.ProductionServices;
 
 public class ComponentProductionService : IComponentProductionService
 {
@@ -39,11 +39,11 @@ public class ComponentProductionService : IComponentProductionService
 
         if (!componentRepository.AddComponent(newComponent))
         {
-            logger.Log(LogType.ERROR, $"Adding component <{componentName}> to repository was unsuccessful");
+            logger.Log(LogType.ERROR, $"[ComponentProductionService] Adding component <{componentName}> to repository was unsuccessful");
             return new Component();
         }
 
-        logger.Log(LogType.INFO, $"Manufacturing component <{componentName}> was successful");
+        logger.Log(LogType.INFO, $"[ComponentProductionService] Manufacturing component <{componentName}> was successful");
 
         return newComponent;
     }
@@ -63,12 +63,12 @@ public class ComponentProductionService : IComponentProductionService
 
         if (markedComponents == number)
         {
-            logger.Log(LogType.INFO, $"Marked {number} components of type <{componentName}> as tested was successful");
+            logger.Log(LogType.INFO, $"[ComponentProductionService] Marking {number} components of type <{componentName}> as tested was successful");
             return true;
         }
         else
         {
-            logger.Log(LogType.ERROR, $"Marking components of type <{componentName}> as tested was unsuccessful");
+            logger.Log(LogType.ERROR, $"[ComponentProductionService] Marking components of type <{componentName}> as tested was unsuccessful");
             return false;
         }
     }

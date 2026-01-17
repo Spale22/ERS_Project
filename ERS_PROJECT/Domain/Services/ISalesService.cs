@@ -2,7 +2,8 @@
 
 namespace Domain.Services;
 
-public interface ISalesCatalogViewService
+public interface ISalesService
 {
+    public IEnumerable<Order> GetAllOrders();
     public SalesCatalog GetCatalogForPresentation(Guid catalogId);
 }

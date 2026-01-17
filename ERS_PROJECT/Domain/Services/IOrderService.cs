@@ -5,6 +5,6 @@ namespace Domain.Services;
 
 public interface IOrderService
 {
-    public bool CreateOrder(string destinationAddress, PaymentType paymentType, SaleType saleType);
-    public bool AddOrderItem(Guid orderId, Robot robot, int amount);
+    public string GetOrderedRobotModelName(Guid robotId);
+    public bool CreateOrder(string destinationAddress, PaymentType paymentType, SaleType saleType, List<OrderItem> items);
 }

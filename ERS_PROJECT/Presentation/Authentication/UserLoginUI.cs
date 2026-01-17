@@ -26,6 +26,8 @@ public class UserLoginUI
 
             Console.Write("Password: ");
             password = Console.ReadLine()?.Trim() ?? "";
+            Console.WriteLine("----------------------------------------------");
+
 
             (successedLogin, user) = userLoginService.Login(username, password);
         }

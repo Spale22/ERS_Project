@@ -1,4 +1,5 @@
 ﻿using Domain.Database;
+using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
 
@@ -58,6 +59,9 @@ public class ContainerRepository : IContainerRepository
         return false;
     }
 
+    public IEnumerable<Container> GetAllContainers()
+            => db.Tables.Containers;
+
     public bool AddRobotToContainer(Guid containerId, Guid robotId)
     {
         Container container = GetContainerById(containerId);
@@ -80,7 +84,13 @@ public class ContainerRepository : IContainerRepository
         return container.RobotIds.Remove(robotId);
     }
 
-    public IEnumerable<Container> GetAllContainers()
-            => db.Tables.Containers;
+    public IEnumerable<Container> GetContainersByStatus(ContainerStatus status)
+    {
+        return db.Tables.Containers.Where(c => c.ContainerStatus == status);
+    }
 
+    public Container GetContainerFromLogisticCenterByStatus(Guid logisticCenterId, ContainerStatus status)
+    {
+        return db.Tables.Containers.FirstOrDefault(c => c.ContainerStatus == status && c.LogisticCenterId == logisticCenterId) ?? new Container();
+    }
 }

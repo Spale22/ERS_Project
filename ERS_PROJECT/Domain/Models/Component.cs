@@ -26,6 +26,7 @@ public class Component
     {
         Id = Guid.NewGuid();
         Name = name;
+        PrecisionLevel = plevel;
         ManufactureMaterial = mmaterial;
         ManufactureCountry = mcountry;
         CStatus = cstatus;
