@@ -42,7 +42,7 @@ public class AdminUserView
                 i++;
             }
 
-            Console.WriteLine(new string('=',80) + "\n");
+            Console.WriteLine(new string('=', 80) + "\n");
         }
     }
     public void DisplayAdminMenu(ref User currentUser)

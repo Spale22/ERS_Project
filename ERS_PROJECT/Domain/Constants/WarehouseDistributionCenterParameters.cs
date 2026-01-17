@@ -2,7 +2,7 @@
 
 public static class WarehouseDistributionCenterParameters
 {
-    public const int MaxContainersPerShipment = 8;
+    public const int MaxContainersPerShipment = 3;
 
-    public const double PreparationTimePerContainer = 0.2;
+    public const double PreparationTimePerContainer = 2.5;
 }

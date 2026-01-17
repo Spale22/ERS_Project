@@ -61,7 +61,7 @@ public class RoleServiceView
         }
 
         Console.WriteLine("----------------------------------------------");
-        if (AssignRole(loggedUser, users[input-1].Id, newRole))
+        if (AssignRole(loggedUser, users[input - 1].Id, newRole))
             Console.WriteLine("The role was successfully assigned.");
         else
             Console.WriteLine("The user does not exist or you don't have the rights for the action.");

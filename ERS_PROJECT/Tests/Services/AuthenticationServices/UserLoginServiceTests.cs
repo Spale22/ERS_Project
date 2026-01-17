@@ -15,6 +15,13 @@ public class UserLoginServiceTests
     private Mock<ILoggerService> _loggerService;
     private UserLoginService _userLoginService;
 
+    public UserLoginServiceTests()
+    {
+        _userRepository = new Mock<IUserRepository>();
+        _loggerService = new Mock<ILoggerService>();
+        _userLoginService = new UserLoginService(_userRepository.Object, _loggerService.Object);
+    }
+
     [SetUp]
     public void Setup()
     {
@@ -44,7 +51,7 @@ public class UserLoginServiceTests
         Assert.That(user.Id, Is.EqualTo(expectedUser.Id));
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, "User logged in successfully"),
+            x => x.Log(LogType.INFO, "[UserLoginService] User logged in successfully"),
             Times.Once
         );
     }
@@ -68,7 +75,7 @@ public class UserLoginServiceTests
         Assert.That(user.UserName, Is.EqualTo(string.Empty));
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "User login unsuccessful"),
+            x => x.Log(LogType.ERROR, "[UserLoginService] User login unsuccessful"),
             Times.Once
         );
     }
@@ -93,7 +100,7 @@ public class UserLoginServiceTests
         Assert.That(user.UserName, Is.EqualTo(string.Empty));
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "User login unsuccessful"),
+            x => x.Log(LogType.ERROR, "[UserLoginService] User login unsuccessful"),
             Times.Once
         );
     }
@@ -116,7 +123,7 @@ public class UserLoginServiceTests
         Assert.That(user.UserName, Is.EqualTo(string.Empty));
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "User login unsuccessful"),
+            x => x.Log(LogType.ERROR, "[UserLoginService] User login unsuccessful"),
             Times.Once
         );
     }
@@ -135,7 +142,7 @@ public class UserLoginServiceTests
         Assert.That(success, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "User login unsuccessful"),
+            x => x.Log(LogType.ERROR, "[UserLoginService] User login unsuccessful"),
             Times.Once
         );
     }
@@ -161,7 +168,7 @@ public class UserLoginServiceTests
         Assert.That(success, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "User login unsuccessful"),
+            x => x.Log(LogType.ERROR, "[UserLoginService] User login unsuccessful"),
             Times.Once
         );
     }
@@ -188,13 +195,10 @@ public class UserLoginServiceTests
             x => x.GetUserByUserName(username),
             Times.Once
         );
-    }
 
-    [TearDown]
-    public void TearDown()
-    {
-        _userRepository = null;
-        _loggerService = null;
-        _userLoginService = null;
+        _loggerService.Verify(
+            x => x.Log(LogType.ERROR, "[UserLoginService] User login unsuccessful"),
+            Times.Once
+        );
     }
 }

@@ -15,6 +15,13 @@ public class UserRegistrationServiceTests
     private Mock<ILoggerService> _loggerService;
     private UserRegistrationService _userRegistrationService;
 
+    public UserRegistrationServiceTests()
+    {
+        _userRepository = new Mock<IUserRepository>();
+        _loggerService = new Mock<ILoggerService>();
+        _userRegistrationService = new UserRegistrationService(_userRepository.Object, _loggerService.Object);
+    }
+
     [SetUp]
     public void Setup()
     {
@@ -55,7 +62,7 @@ public class UserRegistrationServiceTests
         );
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, "User registered successfully"),
+            x => x.Log(LogType.INFO, "[UserRegistrationService] User registered successfully"),
             Times.Once
         );
     }
@@ -84,7 +91,7 @@ public class UserRegistrationServiceTests
         );
 
         _loggerService.Verify(
-            x => x.Log(LogType.WARNING, "User with selected username already exists"),
+            x => x.Log(LogType.WARNING, "[UserRegistrationService] User with selected username already exists"),
             Times.Once
         );
     }
@@ -114,7 +121,7 @@ public class UserRegistrationServiceTests
         );
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "User registration unsuccessful"),
+            x => x.Log(LogType.ERROR, "[UserRegistrationService] User registration unsuccessful"),
             Times.Once
         );
     }
@@ -138,7 +145,7 @@ public class UserRegistrationServiceTests
         Assert.That(returnedUser.UserName, Is.EqualTo(newUser.UserName));
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, "User registered successfully"),
+            x => x.Log(LogType.INFO, "[UserRegistrationService] User registered successfully"),
             Times.Once
         );
     }
@@ -197,16 +204,8 @@ public class UserRegistrationServiceTests
         Assert.That(returnedUser.UserName, Is.EqualTo("testuser"));
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, "User registered successfully"),
+            x => x.Log(LogType.INFO, "[UserRegistrationService] User registered successfully"),
             Times.Once
         );
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _userRepository = null;
-        _loggerService = null;
-        _userRegistrationService = null;
     }
 }

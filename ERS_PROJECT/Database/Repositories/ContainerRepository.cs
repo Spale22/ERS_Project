@@ -2,7 +2,6 @@
 using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
-using System.Reflection.Metadata.Ecma335;
 
 namespace Database.Repositories;
 
@@ -91,7 +90,7 @@ public class ContainerRepository : IContainerRepository
     }
 
     public Container GetContainerFromLogisticCenterByStatus(Guid logisticCenterId, ContainerStatus status)
-    { 
+    {
         return db.Tables.Containers.FirstOrDefault(c => c.ContainerStatus == status && c.LogisticCenterId == logisticCenterId) ?? new Container();
     }
 }

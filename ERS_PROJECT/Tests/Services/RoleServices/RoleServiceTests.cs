@@ -15,6 +15,13 @@ public class RoleServiceTests
     private Mock<ILoggerService> _loggerService;
     private RoleService _roleService;
 
+    public RoleServiceTests()
+    {
+        _userRepository = new Mock<IUserRepository>();
+        _loggerService = new Mock<ILoggerService>();
+        _roleService = new RoleService(_userRepository.Object, _loggerService.Object);
+    }
+
     [SetUp]
     public void Setup()
     {
@@ -43,7 +50,7 @@ public class RoleServiceTests
         Assert.That(targetUser.Role, Is.EqualTo(newRole));
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, "New role assigned successfully"),
+            x => x.Log(LogType.INFO, "[RoleService] New role assigned successfully"),
             Times.Once
         );
     }
@@ -52,14 +59,15 @@ public class RoleServiceTests
     public void AssignRole_NonAdminUser_ReturnsFalse()
     {
         var nonAdmin = new User("user", "password", "Regular", "User", UsersRole.ChiefEngineer);
-        var targetUser = new User("targetUser", "targetUserPassword", "Target", "Target", UsersRole.Unknown);
-        var result = _roleService.AssignRole(nonAdmin, targetUser.Id, UsersRole.ChiefEngineer);
+        var targetUserId = Guid.NewGuid();
+
+        var result = _roleService.AssignRole(nonAdmin, targetUserId, UsersRole.ChiefEngineer);
 
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "Only administrators can assign roles"),
-        Times.Once
+            x => x.Log(LogType.ERROR, "[RoleService] Only administrators can assign roles"),
+            Times.Once
         );
 
         _userRepository.Verify(
@@ -72,13 +80,14 @@ public class RoleServiceTests
     public void AssignRole_UnknownRole_ReturnsFalse()
     {
         var admin = new User("admin", "password", "Admin", "User", UsersRole.Administrator);
-        var targetUser = new User("targetUser", "targetUserPassword", "Target", "Target", UsersRole.Unknown);
-        var result = _roleService.AssignRole(admin, targetUser.Id, UsersRole.Unknown);
+        var targetUserId = Guid.NewGuid();
+
+        var result = _roleService.AssignRole(admin, targetUserId, UsersRole.Unknown);
 
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.WARNING, "Selected user role not defined"),
+            x => x.Log(LogType.WARNING, "[RoleService] Selected user role not defined"),
             Times.Once
         );
     }
@@ -88,17 +97,18 @@ public class RoleServiceTests
     {
         var admin = new User("admin", "password", "Admin", "User", UsersRole.Administrator);
         var targetUserId = Guid.NewGuid();
+        var emptyUser = new User();
 
         _userRepository
             .Setup(x => x.GetUserById(targetUserId))
-            .Returns((User)null);
+            .Returns(emptyUser);
 
         var result = _roleService.AssignRole(admin, targetUserId, UsersRole.ChiefEngineer);
 
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "User with selected ID doesn't exist"),
+            x => x.Log(LogType.ERROR, "[RoleService] User with selected ID doesn't exist"),
             Times.Once
         );
     }
@@ -119,16 +129,8 @@ public class RoleServiceTests
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "User with selected ID doesn't exist"),
+            x => x.Log(LogType.ERROR, "[RoleService] User with selected ID doesn't exist"),
             Times.Once
         );
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _userRepository = null;
-        _loggerService = null;
-        _roleService = null;
     }
 }

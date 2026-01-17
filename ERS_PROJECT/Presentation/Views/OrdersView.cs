@@ -44,7 +44,7 @@ public class OrdersView
 
                 foreach (OrderItem item in order.OrderItems)
                 {
-                        string robotModel = orderService.GetOrderedRobotModelName(item.RobotId);
+                    string robotModel = orderService.GetOrderedRobotModelName(item.RobotId);
                     Console.WriteLine($"{robotModel,-20} | {item.Amount,-6}");
                 }
 

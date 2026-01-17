@@ -10,7 +10,7 @@ public class OrderMenu
     private readonly IOrderService orderService;
     private readonly ISalesService salesService;
     private readonly Guid salesCatalogId;
-    public OrderMenu(IOrderService _orderService,ISalesService _salesService, Guid _salesCatalogId)
+    public OrderMenu(IOrderService _orderService, ISalesService _salesService, Guid _salesCatalogId)
     {
         orderService = _orderService;
         salesService = _salesService;
@@ -32,7 +32,7 @@ public class OrderMenu
         Console.Write("Choice: ");
         Int32.TryParse(Console.ReadLine(), out input);
         Console.WriteLine("----------------------------------------------");
-        
+
         SaleType saleType = (SaleType)input;
 
         Console.WriteLine("\nChoose a payment type:");
@@ -43,7 +43,7 @@ public class OrderMenu
         Console.Write("Choice: ");
         Int32.TryParse(Console.ReadLine(), out input);
         Console.WriteLine("----------------------------------------------");
-        
+
         PaymentType paymentType = (PaymentType)input;
 
         Console.WriteLine("\nChoose destination address:");
@@ -54,7 +54,7 @@ public class OrderMenu
         Console.Write("Choice: ");
         Int32.TryParse(Console.ReadLine(), out input);
         Console.WriteLine("----------------------------------------------");
-        
+
 
         string destinationAddress;
 
@@ -77,7 +77,7 @@ public class OrderMenu
         SalesCatalogView salesCatalogView = new SalesCatalogView(salesService);
         salesCatalogView.DisplayCatalog(salesCatalogId);
         SalesCatalog catalog = salesService.GetCatalogForPresentation(salesCatalogId);
-        List<Robot> robots = catalog.Robots;  
+        List<Robot> robots = catalog.Robots;
 
         Console.WriteLine("\nPress 'q' to finish adding items to the order.\n");
 
@@ -103,7 +103,7 @@ public class OrderMenu
                 continue;
             }
 
-            items.Add(new OrderItem(robots[robotId-1].Id, input));
+            items.Add(new OrderItem(robots[robotId - 1].Id, input));
             Console.WriteLine("Item added to order.\n");
         }
 

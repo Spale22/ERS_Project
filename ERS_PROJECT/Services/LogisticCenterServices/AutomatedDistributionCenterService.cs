@@ -1,8 +1,8 @@
-﻿using Domain.Enumerations;
+﻿using Domain.Constants;
+using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
-using Domain.Constants;
 
 namespace Services.LogisticCenterServices;
 

@@ -19,7 +19,7 @@ public class UserRegistrationUI
         Console.WriteLine("\n==============================================");
         Console.WriteLine("           NEW USER REGISTRATION              ");
         Console.WriteLine("==============================================");
-        
+
         Console.Write("Username: ");
         string username = Console.ReadLine()?.Trim() ?? "";
 

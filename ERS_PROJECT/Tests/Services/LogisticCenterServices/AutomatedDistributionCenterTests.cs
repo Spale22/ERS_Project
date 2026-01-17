@@ -16,6 +16,14 @@ public class AutomatedDistributionCenterTests
     private Mock<IContainerRepository> _containerRepository;
     private AutomatedDistributionCenterService _automatedDistributionCenter;
 
+    public AutomatedDistributionCenterTests()
+    {
+        _loggerService = new Mock<ILoggerService>();
+        _logisticCenterRepository = new Mock<ILogisticCenterRepository>();
+        _containerRepository = new Mock<IContainerRepository>();
+        _automatedDistributionCenter = new AutomatedDistributionCenterService(_containerRepository.Object, _loggerService.Object);
+    }
+
     [SetUp]
     public void Setup()
     {
@@ -24,19 +32,7 @@ public class AutomatedDistributionCenterTests
         _containerRepository = new Mock<IContainerRepository>();
         _automatedDistributionCenter = new AutomatedDistributionCenterService(_containerRepository.Object, _loggerService.Object);
     }
-    /*
-    [Test]
-    public void MaxContainersPerShipment_ReturnsCorrectValue()
-    {
-        Assert.That(_automatedDistributionCenter.MaxContainersPerShipment, Is.EqualTo(8));
-    }
 
-    [Test]
-    public void PreparationTimePerContainer_ReturnsCorrectValue()
-    {
-        Assert.That(_automatedDistributionCenter.PreparationTimePerContainer, Is.EqualTo(0.2));
-    }
-    */
     [Test]
     [TestCase(1)]
     [TestCase(5)]
@@ -48,14 +44,14 @@ public class AutomatedDistributionCenterTests
 
         for (int i = 0; i < numberOfContainers; i++)
         {
-            var container = new Container($"AutoContainer{i + 1}", "Automated Address", logisticCenter.Id, ContainerStatus.InTransit);
+            var container = new Container($"AutoContainer{i + 1}", "Automated Address", Guid.NewGuid(), ContainerStatus.InTransit);
             containers.Add(container);
             logisticCenter.ContainerIds.Add(container.Id);
         }
 
-        _logisticCenterRepository
-            .Setup(x => x.GetAllLogisticCenters())
-            .Returns(new List<LogisticCenter> { logisticCenter });
+        _containerRepository
+            .Setup(x => x.GetContainersByStatus(ContainerStatus.InTransit))
+            .Returns(containers);
 
         foreach (var container in containers)
         {
@@ -81,7 +77,7 @@ public class AutomatedDistributionCenterTests
             );
 
             _loggerService.Verify(
-                x => x.Log(LogType.INFO, $"Container {container.Id} delivered successfully."),
+                x => x.Log(LogType.INFO, $"[AutomatedDistributionCenterService] Container {container.Id} delivered successfully."),
                 Times.Once
             );
         }
@@ -107,7 +103,7 @@ public class AutomatedDistributionCenterTests
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, "No containers are ready for delivery."),
+            x => x.Log(LogType.INFO, "[AutomatedDistributionCenterService] No containers are ready for delivery."),
             Times.Once
         );
     }
@@ -133,6 +129,10 @@ public class AutomatedDistributionCenterTests
                 .Returns(true);
         }
 
+        _containerRepository
+           .Setup(x => x.GetContainersByStatus(ContainerStatus.InTransit))
+           .Returns(containers);
+
         _logisticCenterRepository
             .Setup(x => x.GetAllLogisticCenters())
             .Returns(new List<LogisticCenter> { logisticCenter });
@@ -142,7 +142,7 @@ public class AutomatedDistributionCenterTests
         Assert.That(result, Is.True);
 
         _loggerService.Verify(
-            x => x.Log(LogType.WARNING, "Requested number of containers exceeds available ready containers."),
+            x => x.Log(LogType.WARNING, "[AutomatedDistributionCenterService] Requested number of containers exceeds available ready containers."),
             Times.Once
         );
 
@@ -172,6 +172,10 @@ public class AutomatedDistributionCenterTests
                 .Returns(true);
         }
 
+        _containerRepository
+           .Setup(x => x.GetContainersByStatus(ContainerStatus.InTransit))
+           .Returns(containers);
+
         _logisticCenterRepository
             .Setup(x => x.GetAllLogisticCenters())
             .Returns(new List<LogisticCenter> { logisticCenter });
@@ -198,8 +202,13 @@ public class AutomatedDistributionCenterTests
             .Returns(new List<LogisticCenter> { logisticCenter });
 
         _containerRepository
+           .Setup(x => x.GetContainersByStatus(ContainerStatus.InTransit))
+           .Returns(new List<Container> { container });
+
+        _containerRepository
             .Setup(x => x.GetContainerById(container.Id))
             .Returns(container);
+
         _containerRepository
             .Setup(x => x.UpdateContainer(container.Id, It.IsAny<Container>()))
             .Returns(false);
@@ -209,7 +218,7 @@ public class AutomatedDistributionCenterTests
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, "Failed to update container status to Delivered."),
+            x => x.Log(LogType.ERROR, "[AutomatedDistributionCenterService] Failed to update container status to Delivered."),
             Times.Once
         );
     }
@@ -234,6 +243,10 @@ public class AutomatedDistributionCenterTests
         _containerRepository.Setup(x => x.GetContainerById(container2.Id)).Returns(container2);
         _containerRepository.Setup(x => x.UpdateContainer(It.IsAny<Guid>(), It.IsAny<Container>())).Returns(true);
 
+        _containerRepository
+           .Setup(x => x.GetContainersByStatus(ContainerStatus.InTransit))
+           .Returns(new List<Container> { container1, container2 });
+
         var result = _automatedDistributionCenter.DeliverContainers(2);
 
         Assert.That(result, Is.True);
@@ -242,14 +255,5 @@ public class AutomatedDistributionCenterTests
             x => x.UpdateContainer(It.IsAny<Guid>(), It.Is<Container>(c => c.ContainerStatus == ContainerStatus.Delivered)),
             Times.Exactly(2)
         );
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _loggerService = null;
-        _logisticCenterRepository = null;
-        _containerRepository = null;
-        _automatedDistributionCenter = null;
     }
 }

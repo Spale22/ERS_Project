@@ -1,6 +1,5 @@
 ﻿using Domain.Enumerations;
 using Domain.Models;
-using Presentation.Authentication;
 using Presentation.Views;
 
 namespace Presentation.Menu;

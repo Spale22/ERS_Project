@@ -1,8 +1,8 @@
-﻿using Domain.Enumerations;
+﻿using Domain.Constants;
+using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
-using Domain.Constants;
 
 namespace Services.LogisticCenterServices;
 
@@ -19,7 +19,7 @@ public class WarehouseLogisticService : ILogisticsService
     public bool DeliverContainers(int numberOfRequestedContainers)
     {
         List<Container> readyContainers = containerRepository.GetContainersByStatus(ContainerStatus.InTransit).ToList();
-        
+
         if (numberOfRequestedContainers > readyContainers.Count)
             logger.Log(LogType.WARNING, "[WarehouseLogisticService] Requested number of containers exceeds available ready containers.");
         for (int i = 0; i < numberOfRequestedContainers; i++)

@@ -7,7 +7,7 @@ using Moq;
 using NUnit.Framework;
 using Services.ProductionServices;
 
-namespace Tests.Services.ProductServices;
+namespace Tests.Services.ProductionServices;
 
 [TestFixture]
 public class ComponentProductionServiceTests
@@ -15,6 +15,13 @@ public class ComponentProductionServiceTests
     private Mock<IComponentRepository> _componentRepository;
     private Mock<ILoggerService> _loggerService;
     private ComponentProductionService _componentProductionService;
+
+    public ComponentProductionServiceTests()
+    {
+        _componentRepository = new Mock<IComponentRepository>();
+        _loggerService = new Mock<ILoggerService>();
+        _componentProductionService = new ComponentProductionService(_componentRepository.Object, _loggerService.Object);
+    }
 
     [SetUp]
     public void Setup()
@@ -56,7 +63,7 @@ public class ComponentProductionServiceTests
         );
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, $"Manufacturing component <{name}> was successful"),
+            x => x.Log(LogType.INFO, $"[ComponentProductionService] Manufacturing component <{name}> was successful"),
             Times.Once
         );
     }
@@ -74,7 +81,7 @@ public class ComponentProductionServiceTests
         Assert.That(result.Id, Is.EqualTo(Guid.Empty));
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, $"Adding component <{componentName}> to repository was unsuccessful"),
+            x => x.Log(LogType.ERROR, $"[ComponentProductionService] Adding component <{componentName}> to repository was unsuccessful"),
             Times.Once
         );
     }
@@ -98,7 +105,7 @@ public class ComponentProductionServiceTests
         Assert.That(component.PrecisionLevel, Is.EqualTo(OptimalComponentTolerance.Tolerance));
 
         _loggerService.Verify(
-        x => x.Log(LogType.INFO, $"Marking 1 components of type <{component.Name}> as tested was successful"),
+            x => x.Log(LogType.INFO, $"[ComponentProductionService] Marking 1 components of type <{component.Name}> as tested was successful"),
             Times.Once
         );
     }
@@ -121,6 +128,11 @@ public class ComponentProductionServiceTests
 
         Assert.That(result, Is.True);
         Assert.That(component.PrecisionLevel, Is.EqualTo(originalPrecision));
+
+        _loggerService.Verify(
+            x => x.Log(LogType.INFO, $"[ComponentProductionService] Marking 1 components of type <{component.Name}> as tested was successful"),
+            Times.Once
+        );
     }
 
     [Test]
@@ -146,7 +158,6 @@ public class ComponentProductionServiceTests
         Assert.That(result, Is.True);
 
         var testedComponents = components.Where(c => c.CStatus == ComponentStatus.Tested).Count();
-
         Assert.That(testedComponents, Is.EqualTo(numberOfComponents));
 
         _componentRepository.Verify(
@@ -155,7 +166,7 @@ public class ComponentProductionServiceTests
         );
 
         _loggerService.Verify(
-            x => x.Log(LogType.INFO, $"Marking {numberOfComponents} components of type <{componentName}> as tested was successful"),
+            x => x.Log(LogType.INFO, $"[ComponentProductionService] Marking {numberOfComponents} components of type <{componentName}> as tested was successful"),
             Times.Once
         );
     }
@@ -181,7 +192,7 @@ public class ComponentProductionServiceTests
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, $"Marking components of type <{componentName}> as tested was unsuccessful"),
+            x => x.Log(LogType.ERROR, $"[ComponentProductionService] Marking components of type <{componentName}> as tested was unsuccessful"),
             Times.Once
         );
     }
@@ -205,16 +216,8 @@ public class ComponentProductionServiceTests
         Assert.That(result, Is.False);
 
         _loggerService.Verify(
-            x => x.Log(LogType.ERROR, $"Marking components of type <{componentName}> as tested was unsuccessful"),
+            x => x.Log(LogType.ERROR, $"[ComponentProductionService] Marking components of type <{componentName}> as tested was unsuccessful"),
             Times.Once
         );
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _componentRepository = null;
-        _loggerService = null;
-        _componentProductionService = null;
     }
 }

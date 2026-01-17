@@ -10,6 +10,12 @@ public class FileLoggerServiceTests
     private string _testFilePath;
     private FileLoggerService _fileLoggerService;
 
+    public FileLoggerServiceTests()
+    {
+        _testFilePath = string.Empty;
+        _fileLoggerService = new FileLoggerService();
+    }
+
     [SetUp]
     public void Setup()
     {
