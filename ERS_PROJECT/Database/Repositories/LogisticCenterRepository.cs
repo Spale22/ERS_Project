@@ -1,6 +1,7 @@
 ﻿using Domain.Database;
 using Domain.Models;
 using Domain.Repositories;
+using System.Dynamic;
 
 namespace Database.Repositories;
 
@@ -83,5 +84,10 @@ public class LogisticCenterRepository : ILogisticCenterRepository
     public IEnumerable<LogisticCenter> GetAllLogisticCenters()
     {
         return db.Tables.LogisticCenters;
+    }
+
+    public LogisticCenter GetLogisticCenterByName(string logisticCenterName)
+    {
+        return db.Tables.LogisticCenters.FirstOrDefault(c => c.Name == logisticCenterName) ?? new LogisticCenter();
     }
 }

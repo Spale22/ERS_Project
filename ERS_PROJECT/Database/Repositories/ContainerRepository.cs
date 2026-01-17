@@ -1,6 +1,8 @@
 ﻿using Domain.Database;
+using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
+using System.Reflection.Metadata.Ecma335;
 
 namespace Database.Repositories;
 
@@ -81,5 +83,15 @@ public class ContainerRepository : IContainerRepository
             return false;
 
         return container.RobotIds.Remove(robotId);
+    }
+
+    public IEnumerable<Container> GetContainersByStatus(ContainerStatus status)
+    {
+        return db.Tables.Containers.Where(c => c.ContainerStatus == status);
+    }
+
+    public Container GetContainerFromLogisticCenterByStatus(Guid logisticCenterId, ContainerStatus status)
+    { 
+        return db.Tables.Containers.FirstOrDefault(c => c.ContainerStatus == status && c.LogisticCenterId == logisticCenterId) ?? new Container();
     }
 }

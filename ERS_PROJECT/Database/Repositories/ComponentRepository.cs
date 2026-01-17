@@ -1,4 +1,5 @@
 ﻿using Domain.Database;
+using Domain.Enumerations;
 using Domain.Models;
 using Domain.Repositories;
 
@@ -63,6 +64,18 @@ public class ComponentRepository : IComponentRepository
             return Enumerable.Empty<Component>();
 
         return db.Tables.Components.Where(c => string.Equals(c.Name, componentName));
+    }
+
+    public Component GetComponentsByNameAndStatus(string componentName, ComponentStatus status)
+    {
+        if (string.IsNullOrWhiteSpace(componentName))
+            return new Component();
+
+        List<Component> components = GetComponentsByName(componentName).ToList();
+
+        Component component = components.FirstOrDefault(c => c.CStatus == status) ?? new Component();
+
+        return component;
     }
 }
 

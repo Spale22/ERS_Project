@@ -20,30 +20,19 @@ public class MainMenu
         this.chiefEngineerView = chiefEngineerView;
     }
 
-    public void Run()
+    public void Run(ref User currentUser)
     {
-        User currentUser = new User();
-
-        while (true)
+        if (currentUser.Role == UsersRole.ChiefEngineer)
+            chiefEngineerView.DisplayMainMenuForChiefEngineer(ref currentUser);
+        else if (currentUser.Role == UsersRole.OperationalTechnician)
+            operationalTechnicianView.DisplayMainMenuForOperationalTechnician(ref currentUser);
+        else if (currentUser.Role == UsersRole.Administrator)
+            adminUserView.DisplayAdminMenu(ref currentUser);
+        else
         {
-            if (currentUser == null || currentUser.Id == Guid.Empty)
-                currentUser = authMenu.DisplayAuthentication();
-
-            Console.WriteLine($"\nLogged in as: {currentUser.UserName} ({currentUser.Role})");
+            Console.WriteLine("Unknown role. Logging out.");
             Console.WriteLine("----------------------------------------------");
-
-            if (currentUser.Role == UsersRole.ChiefEngineer)
-                chiefEngineerView.DisplayMainMenuForChiefEngineer(ref currentUser);
-            else if (currentUser.Role == UsersRole.OperationalTechnician)
-                operationalTechnicianView.DisplayMainMenuForOperationalTechnician(ref currentUser);
-            else if (currentUser.Role == UsersRole.Administrator)
-                adminUserView.DisplayAdminMenu(ref currentUser);
-            else
-            {
-                Console.WriteLine("Unknown role. Logging out.");
-                Console.WriteLine("----------------------------------------------");
-                currentUser = new User();
-            }
+            currentUser = new User();
         }
     }
 }

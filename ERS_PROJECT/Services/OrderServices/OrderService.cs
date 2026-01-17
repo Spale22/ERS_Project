@@ -3,7 +3,7 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
-namespace Services.ApplicationServices;
+namespace Services.OrderServices;
 
 public class OrderService : IOrderService
 {
@@ -12,21 +12,16 @@ public class OrderService : IOrderService
     private readonly IRobotRepository robotRepository;
     private readonly ILoggerService logger;
     private readonly IPackagingService packagingService;
+    private readonly ILogisticsService logisticService;
 
-    public OrderService(IOrderRepository _orderRepository, IRobotRepository _robotRepository, ILogisticCenterRepository _logisticCenterRepository, ILoggerService log, IPackagingService _packagingService)
+    public OrderService(IOrderRepository _orderRepository, IRobotRepository _robotRepository, ILogisticCenterRepository _logisticCenterRepository, ILoggerService log, IPackagingService _packagingService, ILogisticsService _logisticService)
     {
         orderRepository = _orderRepository;
         robotRepository = _robotRepository;
         logisticCenterRepository = _logisticCenterRepository;
         logger = log;
         packagingService = _packagingService;
-    }
-
-    private Guid GetLogisticCenterId(string destinationAddress)
-    {
-        List<LogisticCenter> centers = logisticCenterRepository.GetAllLogisticCenters().ToList();
-        LogisticCenter center = centers.FirstOrDefault(c => c.Name.Equals(destinationAddress)) ?? new LogisticCenter();
-        return center.Id;
+        logisticService = _logisticService;
     }
 
     public bool CreateOrder(string destinationAddress, PaymentType paymentType, SaleType saleType, List<OrderItem> items)
@@ -58,21 +53,30 @@ public class OrderService : IOrderService
             return false;
         }
 
-        logger.Log(LogType.INFO, "Order created successfully");
+        logger.Log(LogType.INFO, "Order created successfully.");
 
-        Guid logisticCenterId = GetLogisticCenterId(destinationAddress);
-        if (logisticCenterId == Guid.Empty)
+        LogisticCenter center = logisticCenterRepository.GetLogisticCenterByName(destinationAddress);
+      
+        if (center.Id == Guid.Empty)
         {
             logger.Log(LogType.ERROR, "No logistic center found for the given destination address.");
             return false;
         }
 
-        if (!packagingService.PackageOrder(order.Id, logisticCenterId))
+        if (!packagingService.PackageOrder(order.Id, center.Id))
         {
             logger.Log(LogType.ERROR, "Failed to package the order.");
             return false;
         }
-        logger.Log(LogType.INFO, "Order packaged and shipped successfully");
+        logger.Log(LogType.INFO, "Order packaged and shipped successfully.");
+
+        if (!logisticService.DeliverContainers(1))
+        {
+            logger.Log(LogType.ERROR, "Failed to deliver container.");
+            return false;
+        }
+
+        logger.Log(LogType.INFO, "Container delivered successfully.");
         return true;
     }
 }

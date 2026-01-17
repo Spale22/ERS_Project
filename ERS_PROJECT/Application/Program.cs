@@ -3,13 +3,19 @@ using Database.Repositories;
 using Domain.Database;
 using Domain.Repositories;
 using Domain.Services;
+using Domain.Models;
+using Domain.Enumerations;
 using Presentation.Authentication;
 using Presentation.Menu;
 using Presentation.Views;
-using Services.ApplicationServices;
 using Services.AuthenticationServices;
 using Services.LoggerServices;
 using Services.PresentationServices;
+using Services.LogisticCenterServices;
+using Services.OrderServices;
+using Services.PackagingServices;
+using Services.ProductServices;
+using Services.RoleServices;
 
 namespace Application;
 
@@ -32,29 +38,46 @@ public class Program
         ILoggerService loggerService = new FileLoggerService();
         IUserLoginService userLoginService = new UserLoginService(userRepository, loggerService);
         IUserRegistrationService userRegistrationService = new UserRegistrationService(userRepository, loggerService);
-        IComponentProductionService componentProductionService = new ComponentProductionService(componentRepository, loggerService);
-        IRobotAssemblyService robotAssemblyService = new RobotAssemblyService(componentRepository, robotRepository, componentProductionService, loggerService);
-        IPackagingService packagingService = new PackagingService(loggerService, robotAssemblyService, containerRepository, orderRepository, logisticCenterRepository, robotRepository);
-        IOrderService orderService = new OrderService(orderRepository, robotRepository, logisticCenterRepository, loggerService, packagingService);
-        IRoleService roleService = new RoleService(userRepository, loggerService);
-        ISalesService salesService = new SalesService(orderRepository, salesCatalogRepository, loggerService);
-        IAdminUserViewService adminUserViewService = new AdminUserViewService(userRepository, loggerService);
 
         UserLoginUI userLoginUI = new UserLoginUI(userLoginService);
         UserRegistrationUI userRegistrationUI = new UserRegistrationUI(userRegistrationService);
         AuthenticationMenu authMenu = new AuthenticationMenu(userLoginUI, userRegistrationUI);
 
-        OrderMenu orderMenu = new OrderMenu(orderService);
-        SalesCatalogView salesCatalogView = new SalesCatalogView(salesService);
-        RoleServiceView roleServiceView = new RoleServiceView(roleService);
-        OrdersView ordersView = new OrdersView(salesService);
-        Guid catalogId = DatabaseSeeder.GetDefaultCatalogId();
+        while (true)
+        {
+            User currentUser = new User();
+            while (currentUser == null || currentUser.Id == Guid.Empty)
 
-        AdminUserView adminUserView = new AdminUserView(adminUserViewService, roleServiceView);
-        OperationalTechnicianView operationalTechnicianView = new OperationalTechnicianView(orderMenu, salesCatalogView, catalogId);
-        ChiefEngineerView chiefEngineerView = new ChiefEngineerView(orderMenu, ordersView, salesCatalogView, catalogId);
-        MainMenu mainMenu = new MainMenu(authMenu, adminUserView, operationalTechnicianView, chiefEngineerView);
+                currentUser = authMenu.DisplayAuthentication();
 
-        mainMenu.Run();
+            Console.WriteLine($"\nLogged in as: {currentUser.UserName} ({currentUser.Role})");
+            Console.WriteLine("----------------------------------------------");
+            ILogisticsService logisticsService;
+            if (currentUser.Role == UsersRole.ChiefEngineer)
+                logisticsService = new AutomatedDistributionCenterService(loggerService, containerRepository);
+            else
+                logisticsService = new WarehouseLogisticService(loggerService, containerRepository);
+
+            IComponentProductionService componentProductionService = new ComponentProductionService(componentRepository, loggerService);
+            IRobotAssemblyService robotAssemblyService = new RobotAssemblyService(componentRepository, robotRepository, componentProductionService, loggerService);
+            IPackagingService packagingService = new PackagingService(loggerService, robotAssemblyService, containerRepository, orderRepository, logisticCenterRepository, robotRepository);
+            IOrderService orderService = new OrderService(orderRepository, robotRepository, logisticCenterRepository, loggerService, packagingService, logisticsService);
+            IRoleService roleService = new RoleService(userRepository, loggerService);
+            ISalesService salesService = new SalesService(orderRepository, salesCatalogRepository, loggerService);
+            IAdminUserViewService adminUserViewService = new AdminUserViewService(userRepository, loggerService);
+
+            OrderMenu orderMenu = new OrderMenu(orderService);
+            SalesCatalogView salesCatalogView = new SalesCatalogView(salesService);
+            RoleServiceView roleServiceView = new RoleServiceView(roleService);
+            OrdersView ordersView = new OrdersView(salesService);
+            Guid catalogId = DatabaseSeeder.GetDefaultCatalogId();
+
+            AdminUserView adminUserView = new AdminUserView(adminUserViewService, roleServiceView);
+            OperationalTechnicianView operationalTechnicianView = new OperationalTechnicianView(orderMenu, salesCatalogView, catalogId);
+            ChiefEngineerView chiefEngineerView = new ChiefEngineerView(orderMenu, ordersView, salesCatalogView, catalogId);
+            MainMenu mainMenu = new MainMenu(authMenu, adminUserView, operationalTechnicianView, chiefEngineerView);
+
+            mainMenu.Run(ref currentUser);
+        }
     }
 }

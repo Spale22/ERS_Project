@@ -4,9 +4,9 @@ using Domain.Repositories;
 using Domain.Services;
 using Moq;
 using NUnit.Framework;
-using Services.ApplicationServices;
+using Services.OrderServices;
 
-namespace Tests.Services.ApplicationServices;
+namespace Tests.Services.OrderServices;
 
 [TestFixture]
 public class OrderServiceTests
@@ -16,6 +16,7 @@ public class OrderServiceTests
     private Mock<IRobotRepository> _robotRepository;
     private Mock<ILoggerService> _loggerService;
     private Mock<IPackagingService> _packagingService;
+    private Mock<ILogisticsService> _logisticsService;
     private OrderService _orderService;
 
     [SetUp]
@@ -26,7 +27,7 @@ public class OrderServiceTests
         _robotRepository = new Mock<IRobotRepository>();
         _logisticCenterRepository = new Mock<ILogisticCenterRepository>();
         _packagingService = new Mock<IPackagingService>();
-        _orderService = new OrderService(_orderRepository.Object, _robotRepository.Object, _logisticCenterRepository.Object, _loggerService.Object, _packagingService.Object);
+        _orderService = new OrderService(_orderRepository.Object, _robotRepository.Object, _logisticCenterRepository.Object, _loggerService.Object, _packagingService.Object, _logisticsService.Object);
     }
 
     [Test]

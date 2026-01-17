@@ -4,9 +4,9 @@ using Domain.Repositories;
 using Domain.Services;
 using Moq;
 using NUnit.Framework;
-using Services.ApplicationServices;
+using Services.RoleServices;
 
-namespace Tests.Services.ApplicationServices;
+namespace Tests.Services.RoleServices;
 
 [TestFixture]
 public class RoleServiceTests

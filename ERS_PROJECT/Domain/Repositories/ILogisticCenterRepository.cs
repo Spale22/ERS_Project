@@ -11,4 +11,5 @@ public interface ILogisticCenterRepository
     public IEnumerable<LogisticCenter> GetAllLogisticCenters();
     public bool AddContainerToLogisticCenter(Guid centerId, Guid containerId);
     public bool RemoveContainerFromLogisticCenter(Guid centerId, Guid containerId);
+    public LogisticCenter GetLogisticCenterByName(string logisticCenterName);
 }

@@ -3,7 +3,7 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
-namespace Services.ApplicationServices;
+namespace Services.PackagingServices;
 
 public class PackagingService : IPackagingService
 {
@@ -24,11 +24,52 @@ public class PackagingService : IPackagingService
         logisticCenterRepository = _logisticCenterRepository;
     }
 
+    public bool PackageOrder(Guid orderId, Guid logisticCenterId)
+    {
+        Order order = orderRepository.GetOrderById(orderId);
+
+        if (order == null || order.Id == Guid.Empty)
+        {
+            logger.Log(LogType.ERROR, $"Order with ID {orderId} not found.");
+            return false;
+        }
+
+        Container container = GetReadyContainer(order, logisticCenterId);
+
+        if (container == null || container.Id == Guid.Empty)
+            return false;
+
+        List<Robot> orderedRobots = GetOrderedRobots(order);
+
+        if (orderedRobots.Count == 0)
+        {
+            logger.Log(LogType.ERROR, $"There are no robots ordered in Order with ID {orderId}.");
+            return false;
+        }
+
+        if (!LoadRobotsInContainers(orderedRobots, container))
+            return false;
+
+        return ShipContainer(container);
+    }
+
+    public bool ShipContainer(Container container)
+    {
+        container.ContainerStatus = ContainerStatus.InTransit;
+        if (!containerRepository.UpdateContainer(container.Id, container))
+        {
+            logger.Log(LogType.ERROR, $"Failed to update Container ID: {container.Id} in repository to InTransit status.");
+            return false;
+        }
+        logger.Log(LogType.INFO, $"Container ID: {container.Id} is now In Transit.");
+        return true;
+    }
+
     private Container GetReadyContainer(Order order, Guid logisticCenterId)
     {
         List<Container> containers = containerRepository.GetAllContainers().ToList();
 
-        Container availableContainer = containers.FirstOrDefault(c => c.ContainerStatus == ContainerStatus.Ready && c.LogisticCenterId == logisticCenterId) ?? new Container();
+        Container availableContainer = containerRepository.GetContainerFromLogisticCenterByStatus(logisticCenterId, ContainerStatus.Ready);
 
         if (availableContainer != null && availableContainer.Id != Guid.Empty)
             return availableContainer;
@@ -78,46 +119,6 @@ public class PackagingService : IPackagingService
             logger.Log(LogType.ERROR, "Failed to update Container in repository after loading robots.");
             return false;
         }
-        return true;
-    }
-    public bool PackageOrder(Guid orderId, Guid logisticCenterId)
-    {
-        Order order = orderRepository.GetOrderById(orderId);
-
-        if (order == null || order.Id == Guid.Empty)
-        {
-            logger.Log(LogType.ERROR, $"Order with ID {orderId} not found.");
-            return false;
-        }
-
-        Container container = GetReadyContainer(order, logisticCenterId);
-
-        if (container == null || container.Id == Guid.Empty)
-            return false;
-
-        List<Robot> orderedRobots = GetOrderedRobots(order);
-
-        if (orderedRobots.Count == 0)
-        {
-            logger.Log(LogType.ERROR, $"There are no robots ordered in Order with ID {orderId}.");
-            return false;
-        }
-
-        if (!LoadRobotsInContainers(orderedRobots, container))
-            return false;
-
-        return ShipContainer(container);
-    }
-
-    public bool ShipContainer(Container container)
-    {
-        container.ContainerStatus = ContainerStatus.InTransit;
-        if (!containerRepository.UpdateContainer(container.Id, container))
-        {
-            logger.Log(LogType.ERROR, $"Failed to update Container ID: {container.Id} in repository to InTransit status.");
-            return false;
-        }
-        logger.Log(LogType.INFO, $"Container ID: {container.Id} is now In Transit.");
         return true;
     }
 }

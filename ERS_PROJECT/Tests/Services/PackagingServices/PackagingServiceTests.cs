@@ -4,9 +4,9 @@ using Domain.Repositories;
 using Domain.Services;
 using Moq;
 using NUnit.Framework;
-using Services.ApplicationServices;
+using Services.PackagingServices;
 
-namespace Tests.Services.ApplicationServices;
+namespace Tests.Services.PackagingServices;
 
 [TestFixture]
 public class PackagingServiceTests

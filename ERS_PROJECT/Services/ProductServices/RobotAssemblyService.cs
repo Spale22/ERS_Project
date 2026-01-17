@@ -3,7 +3,7 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
-namespace Services.ApplicationServices;
+namespace Services.ProductServices;
 
 public class RobotAssemblyService : IRobotAssemblyService
 {
@@ -18,18 +18,6 @@ public class RobotAssemblyService : IRobotAssemblyService
         this.componentRepository = componentRepository;
         this.componentProductionService = componentProductionService;
         this.logger = logger;
-    }
-
-    private Component CheckComponentSupplies(Component component)
-    {
-        IEnumerable<Component> components = componentRepository.GetComponentsByName(component.Name);
-        Component newComponent = components.FirstOrDefault(c => c.CStatus == ComponentStatus.Tested && c.Id != component.Id) ?? new Component();
-        if (newComponent.Id != Guid.Empty)
-        {
-            return newComponent;
-        }
-
-        return new Component();
     }
 
     public Robot StartAssembly(Robot robot)
@@ -48,8 +36,8 @@ public class RobotAssemblyService : IRobotAssemblyService
             return new Robot();
         }
 
-        Component newKeyComponent = CheckComponentSupplies(keyComponent);
-        Component newSecondaryComponent = CheckComponentSupplies(secondaryComponent);
+        Component newKeyComponent = componentRepository.GetComponentsByNameAndStatus(keyComponent.Name, ComponentStatus.Tested);
+        Component newSecondaryComponent = componentRepository.GetComponentsByNameAndStatus(secondaryComponent.Name, ComponentStatus.Tested);
 
         if (newKeyComponent.Id == Guid.Empty)
         {
