@@ -15,7 +15,7 @@ public class SalesCatalogView
     public void DisplayCatalog(ref User currentUser, Guid catalogId)
     {
         SalesCatalog catalog = service.GetCatalogForPresentation(catalogId);
-        Console.WriteLine("\n================ Sales Catalog ================\n");
+        Console.WriteLine("\n================ Sales Catalog ===============\n");
 
         if (catalog == null)
         {
@@ -30,21 +30,32 @@ public class SalesCatalogView
             Console.WriteLine($"Catalog ID: {catalog.CatalogId}");
             Console.WriteLine("Robots in Catalog:");
             Console.WriteLine("----------------------------------------------");
+            Console.WriteLine("================================================================================================");
+            Console.WriteLine(
+                $"{"ID",-6} | {"Model",-20} | {"Price ($)",-12} | {"Purpose",-15} | {"Payload (kg)",-14} | {"Assembly Date",-15}"
+            );
+            Console.WriteLine("------------------------------------------------------------------------------------------------");
+            
+            int i = 0;
             foreach (Robot robot in catalog.Robots)
             {
-                Console.WriteLine($"\n- ID: {robot.Id}");
-                Console.WriteLine($"\n- Model: {robot.Model}");
-                Console.WriteLine($"\n- Price: {robot.Price} $");
-                Console.WriteLine($"\n- Purpose: {robot.Purpose.ToString()}");
-                Console.WriteLine($"\n- Payload Capacity (kg): {robot.Payload}");
-                Console.WriteLine($"\n- Final Assembly Date: {robot.FinalAssemblyDate.ToShortDateString()}");
-                Console.WriteLine("----------------------------------------------");
+                i++;
+                Console.WriteLine(
+                    $"{i,-6} | " +
+                    $"{robot.Model,-20} | " +
+                    $"{robot.Price,-12} | " +
+                    $"{robot.Purpose,-15} | " +
+                    $"{robot.Payload,-14} | " +
+                    $"{robot.FinalAssemblyDate.ToShortDateString(),-15}"
+                );
             }
+
+            Console.WriteLine("================================================================================================\n");
         }
 
         Console.WriteLine("1 - Back to Main Menu");
         Console.WriteLine("2 - Logout");
-        Console.WriteLine("----------------------------------------------");
+        Console.WriteLine("\n----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
         Console.WriteLine("----------------------------------------------");
@@ -62,6 +73,5 @@ public class SalesCatalogView
                 Console.WriteLine("Invalid option.");
                 break;
         }
-        Console.WriteLine("----------------------------------------------");
     }
 }

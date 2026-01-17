@@ -15,7 +15,11 @@ public class UserRegistrationUI
 
     public bool TryRegister()
     {
-        Console.WriteLine("----------- New User Registration -----------");
+
+        Console.WriteLine("\n==============================================");
+        Console.WriteLine("           NEW USER REGISTRATION              ");
+        Console.WriteLine("==============================================");
+        
         Console.Write("Username: ");
         string username = Console.ReadLine()?.Trim() ?? "";
 
@@ -35,13 +39,13 @@ public class UserRegistrationUI
         if (success)
         {
             Console.WriteLine($"User: {registeredUser.UserName} has been successfully registered");
-            Console.WriteLine("----------------------------------------------");
+            Console.WriteLine("==============================================\n");
             return true;
         }
         else
         {
             Console.WriteLine("Error: Registration failed or username already exists.");
-            Console.WriteLine("----------------------------------------------");
+            Console.WriteLine("==============================================\n");
             return false;
         }
     }
