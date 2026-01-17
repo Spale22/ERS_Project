@@ -20,12 +20,12 @@ public class UserLoginService : IUserLoginService
         User foundUser = userRepository.GetUserByUserName(username);
         if (foundUser.UserName != string.Empty && foundUser.Password == password)
         {
-            logger.Log(LogType.INFO, "User logged in successfully");
+            logger.Log(LogType.INFO, "[UserLoginService] User logged in successfully");
             return (true, foundUser);
         }
         else
         {
-            logger.Log(LogType.ERROR, "User login unsuccessful");
+            logger.Log(LogType.ERROR, "[UserLoginService] User login unsuccessful");
             return (false, new User());
         }
     }

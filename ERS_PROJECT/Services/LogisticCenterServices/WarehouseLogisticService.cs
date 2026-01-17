@@ -21,12 +21,12 @@ public class WarehouseLogisticService : ILogisticsService
         List<Container> readyContainers = containerRepository.GetContainersByStatus(ContainerStatus.InTransit).ToList();
         
         if (numberOfRequestedContainers > readyContainers.Count)
-            logger.Log(LogType.WARNING, "Requested number of containers exceeds available ready containers.");
+            logger.Log(LogType.WARNING, "[WarehouseLogisticService] Requested number of containers exceeds available ready containers.");
         for (int i = 0; i < numberOfRequestedContainers; i++)
         {
             if (readyContainers.Count == 0)
             {
-                logger.Log(LogType.INFO, "No containers are ready for delivery.");
+                logger.Log(LogType.INFO, "[WarehouseLogisticService] No containers are ready for delivery.");
                 return false;
             }
             if (i >= readyContainers.Count || i >= WarehouseDistributionCenterParameters.MaxContainersPerShipment)
@@ -39,7 +39,7 @@ public class WarehouseLogisticService : ILogisticsService
                 logger.Log(LogType.ERROR, "Failed to update container status to Delivered.");
                 return false;
             }
-            logger.Log(LogType.INFO, $"Container {containerToDeliver.Id} delivered successfully.");
+            logger.Log(LogType.INFO, $"[WarehouseLogisticService] Container {containerToDeliver.Id} delivered successfully.");
         }
         return true;
     }

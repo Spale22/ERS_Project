@@ -27,12 +27,12 @@ public class RobotAssemblyService : IRobotAssemblyService
 
         if (keyComponent == null || keyComponent.Id == Guid.Empty)
         {
-            logger.Log(LogType.ERROR, "Key component undefined");
+            logger.Log(LogType.ERROR, "[RobotAssemblyService] Key component undefined");
             return new Robot();
         }
         if (secondaryComponent == null || secondaryComponent.Id == Guid.Empty)
         {
-            logger.Log(LogType.ERROR, "Secondary component undefined");
+            logger.Log(LogType.ERROR, "[RobotAssemblyService] Secondary component undefined");
             return new Robot();
         }
 
@@ -44,7 +44,7 @@ public class RobotAssemblyService : IRobotAssemblyService
             newKeyComponent = componentProductionService.ManufactureComponent(keyComponent.Name, keyComponent.ManufactureMaterial, keyComponent.ManufactureCountry);
             if (newKeyComponent == null || newKeyComponent.Id == Guid.Empty)
             {
-                logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");
+                logger.Log(LogType.ERROR, "[RobotAssemblyService] Manufacturing needed components was unsuccessful");
                 return new Robot();
             }
             if (newKeyComponent.CStatus != ComponentStatus.Tested)
@@ -56,7 +56,7 @@ public class RobotAssemblyService : IRobotAssemblyService
             newSecondaryComponent = componentProductionService.ManufactureComponent(secondaryComponent.Name, secondaryComponent.ManufactureMaterial, secondaryComponent.ManufactureCountry);
             if (newSecondaryComponent == null || newSecondaryComponent.Id == Guid.Empty)
             {
-                logger.Log(LogType.ERROR, "Manufacturing needed components was unsuccessful");
+                logger.Log(LogType.ERROR, "[RobotAssemblyService] Manufacturing needed components was unsuccessful");
                 return new Robot();
             }
             if (newSecondaryComponent.CStatus != ComponentStatus.Tested)
@@ -70,22 +70,23 @@ public class RobotAssemblyService : IRobotAssemblyService
 
         if (!componentRepository.UpdateComponent(newKeyComponent.Id, newKeyComponent))
         {
-            logger.Log(LogType.ERROR, "Updating key component in repository was unsuccessful");
+            logger.Log(LogType.ERROR, "[RobotAssemblyService] Updating key component in repository was unsuccessful");
             return new Robot();
         }
 
         if (!componentRepository.UpdateComponent(newSecondaryComponent.Id, newSecondaryComponent))
         {
-            logger.Log(LogType.ERROR, "Updating secondary component in repository was unsuccessful");
+            logger.Log(LogType.ERROR, "[RobotAssemblyService] Updating secondary component in repository was unsuccessful");
             return new Robot();
         }
 
         if (!robotRepository.AddRobot(newRobot))
         {
-            logger.Log(LogType.ERROR, "Adding robot to repository was unsuccessful");
+            logger.Log(LogType.ERROR, "[RobotAssemblyService] Adding robot to repository was unsuccessful");
             return new Robot();
         }
 
+        logger.Log(LogType.INFO, "[RobotAssemblyService] Robot assembly was successful");
         return newRobot;
     }
     public IEnumerable<Robot> GetAssembledRobots(Robot robot, int numberOfUnits)
@@ -96,13 +97,13 @@ public class RobotAssemblyService : IRobotAssemblyService
             Robot newRobot = StartAssembly(robot);
             if (newRobot == null || newRobot.Id == Guid.Empty)
             {
-                logger.Log(LogType.ERROR, "Robot assembly failed.");
+                logger.Log(LogType.ERROR, "[RobotAssemblyService] Robot assembly failed.");
                 return new List<Robot>();
             }
             assembledRobots.Add(newRobot);
         }
 
-        logger.Log(LogType.INFO, "Robot assembly was successful.");
+        logger.Log(LogType.INFO, "[RobotAssemblyService] Robot assembly was successful.");
         return assembledRobots;
     }
 }

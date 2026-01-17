@@ -20,12 +20,12 @@ public class AutomatedDistributionCenterService : ILogisticsService
     {
         List<Container> readyContainers = containerRepository.GetContainersByStatus(ContainerStatus.InTransit).ToList();
         if (numberOfRequestedContainers > readyContainers.Count)
-            logger.Log(LogType.WARNING, "Requested number of containers exceeds available ready containers.");
+            logger.Log(LogType.WARNING, "[AutomatedDistributionCenterService] Requested number of containers exceeds available ready containers.");
         for (int i = 0; i < numberOfRequestedContainers; i++)
         {
             if (readyContainers.Count == 0)
             {
-                logger.Log(LogType.INFO, "No containers are ready for delivery.");
+                logger.Log(LogType.INFO, "[AutomatedDistributionCenterService] No containers are ready for delivery.");
                 return false;
             }
             if (i >= readyContainers.Count || i >= AutomatedDistributionCenterParameters.MaxContainersPerShipment)
@@ -35,10 +35,10 @@ public class AutomatedDistributionCenterService : ILogisticsService
             containerToDeliver.ContainerStatus = ContainerStatus.Delivered;
             if (!containerRepository.UpdateContainer(containerToDeliver.Id, containerToDeliver))
             {
-                logger.Log(LogType.ERROR, "Failed to update container status to Delivered.");
+                logger.Log(LogType.ERROR, "[AutomatedDistributionCenterService] Failed to update container status to Delivered.");
                 return false;
             }
-            logger.Log(LogType.INFO, $"Container {containerToDeliver.Id} delivered successfully.");
+            logger.Log(LogType.INFO, $"[AutomatedDistributionCenterService] Container {containerToDeliver.Id} delivered successfully.");
         }
         return true;
     }

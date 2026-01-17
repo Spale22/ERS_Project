@@ -7,8 +7,8 @@ namespace Services.RoleServices;
 
 public class RoleService : IRoleService
 {
-    IUserRepository repo;
-    ILoggerService logger;
+    private readonly IUserRepository repo;
+    private readonly ILoggerService logger;
 
     public RoleService(IUserRepository repo, ILoggerService log)
     {
@@ -20,24 +20,24 @@ public class RoleService : IRoleService
     {
         if (admin.Role != UsersRole.Administrator)
         {
-            logger.Log(LogType.ERROR, "Only administrators can assign roles");
+            logger.Log(LogType.ERROR, "[RoleService] Only administrators can assign roles");
             return false;
         }
         if (newRole == UsersRole.Unknown)
         {
-            logger.Log(LogType.WARNING, "Selected user role not defined");
+            logger.Log(LogType.WARNING, "[RoleService] Selected user role not defined");
             return false;
         }
 
         User user = repo.GetUserById(userId);
         if (user == null || user.Id == Guid.Empty)
         {
-            logger.Log(LogType.ERROR, "User with selected ID doesn't exist");
+            logger.Log(LogType.ERROR, "[RoleService] User with selected ID doesn't exist");
             return false;
         }
         user.Role = newRole;
 
-        logger.Log(LogType.INFO, "New role assigned successfully");
+        logger.Log(LogType.INFO, "[RoleService] New role assigned successfully");
         return true;
     }
 }

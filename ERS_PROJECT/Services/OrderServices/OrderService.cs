@@ -28,7 +28,7 @@ public class OrderService : IOrderService
     {
         if (!Enum.IsDefined(typeof(PaymentType), paymentType) || !Enum.IsDefined(typeof(SaleType), saleType))
         {
-            logger.Log(LogType.WARNING, "Selected payment or sale type is invalid");
+            logger.Log(LogType.WARNING, "[OrderService] Selected payment or sale type is invalid");
             return false;
         }
 
@@ -40,7 +40,7 @@ public class OrderService : IOrderService
 
             if (robot == null || robot.Id == Guid.Empty)
             {
-                logger.Log(LogType.ERROR, "Ordered robot not found");
+                logger.Log(LogType.ERROR, "[OrderService] Ordered robot not found");
                 return false;
             }
 
@@ -49,34 +49,34 @@ public class OrderService : IOrderService
 
         if (!orderRepository.AddOrder(order))
         {
-            logger.Log(LogType.ERROR, "Failed to add new Order to repository.");
+            logger.Log(LogType.ERROR, "[OrderService] Failed to add new Order to repository.");
             return false;
         }
 
-        logger.Log(LogType.INFO, "Order created successfully.");
+        logger.Log(LogType.INFO, "[OrderService] Order created successfully.");
 
         LogisticCenter center = logisticCenterRepository.GetLogisticCenterByName(destinationAddress);
       
         if (center.Id == Guid.Empty)
         {
-            logger.Log(LogType.ERROR, "No logistic center found for the given destination address.");
+            logger.Log(LogType.ERROR, "[OrderService] No logistic center found for the given destination address.");
             return false;
         }
 
         if (!packagingService.PackageOrder(order.Id, center.Id))
         {
-            logger.Log(LogType.ERROR, "Failed to package the order.");
+            logger.Log(LogType.ERROR, "[OrderService] Failed to package the order.");
             return false;
         }
-        logger.Log(LogType.INFO, "Order packaged and shipped successfully.");
+        logger.Log(LogType.INFO, "[OrderService] Order packaged and shipped successfully.");
 
         if (!logisticService.DeliverContainers(1))
         {
-            logger.Log(LogType.ERROR, "Failed to deliver container.");
+            logger.Log(LogType.ERROR, "[OrderService] Failed to deliver container.");
             return false;
         }
 
-        logger.Log(LogType.INFO, "Container delivered successfully.");
+        logger.Log(LogType.INFO, "[OrderService] Container delivered successfully.");
         return true;
     }
 }

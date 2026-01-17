@@ -20,7 +20,7 @@ public class SalesService : ISalesService
 
     public IEnumerable<Order> GetAllOrders()
     {
-        logger.Log(LogType.INFO, "Orders retrieved successfully");
+        logger.Log(LogType.INFO, "[SalesService] Orders retrieved successfully");
         return orderRepository.GetAllOrders();
     }
 
@@ -30,12 +30,12 @@ public class SalesService : ISalesService
         {
             SalesCatalog catalog = catalogRepository.GetSalesCatalogById(catalogId);
 
-            logger.Log(LogType.INFO, "Sales catalog retrieved successfully");
+            logger.Log(LogType.INFO, "[SalesService] Sales catalog retrieved successfully");
             return catalog;
         }
         catch (Exception)
         {
-            logger.Log(LogType.ERROR, "Sales catalog with selected ID doesn't exist");
+            logger.Log(LogType.ERROR, "[SalesService] Sales catalog with selected ID doesn't exist");
             return new SalesCatalog();
         }
     }

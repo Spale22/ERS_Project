@@ -21,7 +21,7 @@ public class UserRegistrationService : IUserRegistrationService
         User existing = userRepository.GetUserByUserName(newUser.UserName);
         if (existing.UserName != string.Empty)
         {
-            logger.Log(LogType.WARNING, "User with selected username already exists");
+            logger.Log(LogType.WARNING, "[UserRegistrationService] User with selected username already exists");
             return (false, new User());
         }
 
@@ -29,11 +29,11 @@ public class UserRegistrationService : IUserRegistrationService
 
         if (!added)
         {
-            logger.Log(LogType.ERROR, "User registration unsuccessful");
+            logger.Log(LogType.ERROR, "[UserRegistrationService] User registration unsuccessful");
             return (false, new User());
         }
 
-        logger.Log(LogType.INFO, "User registered successfully");
+        logger.Log(LogType.INFO, "[UserRegistrationService] User registered successfully");
         return (true, newUser);
     }
 }

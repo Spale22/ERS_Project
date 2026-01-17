@@ -21,12 +21,12 @@ public class AdminUserViewService : IAdminUserViewService
         {
             IEnumerable<User> users = repo.GetAllUsers();
 
-            logger.Log(LogType.INFO, "Users retrieved successfully");
+            logger.Log(LogType.INFO, "[AdminUserViewService] Users retrieved successfully");
             return users;
         }
         catch
         {
-            logger.Log(LogType.ERROR, "No active users");
+            logger.Log(LogType.ERROR, "[AdminUserViewService] No active users");
             return new List<User>();
         }
     }
