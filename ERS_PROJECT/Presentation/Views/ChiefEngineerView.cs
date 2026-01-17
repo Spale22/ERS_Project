@@ -10,12 +10,12 @@ public class ChiefEngineerView
     private readonly SalesCatalogView catalogMenu;
     private readonly Guid catalogId;
 
-    public ChiefEngineerView(OrderMenu orderMenu, OrdersView ordersView, SalesCatalogView catalogMenu, Guid catalogId)
+    public ChiefEngineerView(OrderMenu _orderMenu, OrdersView _ordersView, SalesCatalogView _catalogMenu, Guid _catalogId)
     {
-        this.orderMenu = orderMenu;
-        this.ordersView = ordersView;
-        this.catalogMenu = catalogMenu;
-        this.catalogId = catalogId;
+        orderMenu = _orderMenu;
+        ordersView = _ordersView;
+        catalogMenu = _catalogMenu;
+        catalogId = _catalogId;
     }
     public void DisplayMainMenuForChiefEngineer(ref User currentUser)
     {
@@ -26,7 +26,7 @@ public class ChiefEngineerView
         Console.WriteLine("2 - View Catalog");
         Console.WriteLine("3 - Order Menu");
         Console.WriteLine("4 - Logout");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
 
         string choice = Console.ReadLine()?.Trim() ?? "";
@@ -38,7 +38,7 @@ public class ChiefEngineerView
                 ordersView.DisplayOrdersOverview(catalogId, ref currentUser);
                 break;
             case "2":
-                catalogMenu.DisplayCatalog(ref currentUser, catalogId);
+                catalogMenu.DisplayCatalogMenu(ref currentUser, catalogId);
                 break;
             case "3":
                 orderMenu.DisplayOrderMenu(ref currentUser);
@@ -50,6 +50,5 @@ public class ChiefEngineerView
                 Console.WriteLine("Invalid option.");
                 break;
         }
-        Console.WriteLine("==============================================\n");
     }
 }

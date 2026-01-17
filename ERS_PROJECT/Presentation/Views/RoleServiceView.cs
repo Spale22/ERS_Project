@@ -8,9 +8,9 @@ public class RoleServiceView
 {
     private readonly IRoleService roleService;
 
-    public RoleServiceView(IRoleService roleService)
+    public RoleServiceView(IRoleService _roleService)
     {
-        this.roleService = roleService;
+        roleService = _roleService;
     }
 
     public bool AssignRole(User loggedUser, Guid userId, UsersRole usersRole)
@@ -42,6 +42,8 @@ public class RoleServiceView
 
         Console.Write("Choice: ");
         string choice = Console.ReadLine()?.Trim() ?? string.Empty;
+        Console.WriteLine("----------------------------------------------");
+
 
         UsersRole newRole;
         switch (choice)
@@ -73,10 +75,11 @@ public class RoleServiceView
         Console.WriteLine("1 - Assign role to user");
         Console.WriteLine("2 - Back to main menu");
         Console.WriteLine("3 - Logout");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? string.Empty;
         Console.WriteLine("----------------------------------------------");
+
 
         switch (choice)
         {

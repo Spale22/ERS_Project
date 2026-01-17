@@ -22,7 +22,7 @@ public class AutomatedDistributionCenterTests
         _loggerService = new Mock<ILoggerService>();
         _logisticCenterRepository = new Mock<ILogisticCenterRepository>();
         _containerRepository = new Mock<IContainerRepository>();
-        _automatedDistributionCenter = new AutomatedDistributionCenterService(_loggerService.Object, _containerRepository.Object);
+        _automatedDistributionCenter = new AutomatedDistributionCenterService(_containerRepository.Object, _loggerService.Object);
     }
     /*
     [Test]

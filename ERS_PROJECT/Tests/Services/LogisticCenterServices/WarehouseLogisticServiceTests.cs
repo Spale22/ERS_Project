@@ -22,7 +22,7 @@ public class WarehouseLogisticServiceTests
         _loggerService = new Mock<ILoggerService>();
         _logisticCenterRepository = new Mock<ILogisticCenterRepository>();
         _containerRepository = new Mock<IContainerRepository>();
-        _warehouseLogisticService = new WarehouseLogisticService(_loggerService.Object, _containerRepository.Object);
+        _warehouseLogisticService = new WarehouseLogisticService(_containerRepository.Object, _loggerService.Object);
     }
     /*
     [Test]

@@ -5,11 +5,12 @@ namespace Presentation.Views;
 
 public class OrdersView
 {
-    ISalesService service;
-
-    public OrdersView(ISalesService salesCatalogViewService)
+    private readonly ISalesService salesService;
+    private readonly IOrderService orderService;
+    public OrdersView(ISalesService _salesService, IOrderService _orederService)
     {
-        service = salesCatalogViewService;
+        salesService = _salesService;
+        orderService = _orederService;
     }
 
     public void DisplayOrdersOverview(Guid catalogId, ref User currentUser)
@@ -18,7 +19,7 @@ public class OrdersView
         Console.WriteLine("              ORDERS OVERVIEW                 ");
         Console.WriteLine("==============================================");
 
-        List<Order> orders = service.GetAllOrders().ToList();
+        List<Order> orders = salesService.GetAllOrders().ToList();
         if (orders == null || orders.Count == 0)
         {
             Console.WriteLine("No orders found.");
@@ -26,9 +27,10 @@ public class OrdersView
         }
         else
         {
+            int i = 1;
             foreach (Order order in orders)
             {
-                Console.WriteLine($"Order ID: {order.Id}");
+                Console.WriteLine($"Order ID: {i++}");
                 Console.WriteLine("----------------------------------------------");
                 Console.WriteLine($"{"Sale Type",-20}: {order.SaleType}");
                 Console.WriteLine($"{"Payment Type",-20}: {order.PaymentType}");
@@ -37,14 +39,13 @@ public class OrdersView
                 Console.WriteLine("----------------------------------------------");
                 Console.WriteLine("Order Items:");
                 Console.WriteLine("----------------------------------------------");
-                Console.WriteLine($"{"Robot ID",-36} | {"Amount",-6}");
+                Console.WriteLine($"{"Robot Model",-20} | {"Amount",-6}");
                 Console.WriteLine("----------------------------------------------");
 
                 foreach (OrderItem item in order.OrderItems)
                 {
-                    Console.WriteLine(
-                        $"{item.RobotId,-36} | {item.Amount,-6}"
-                    );
+                        string robotModel = orderService.GetOrderedRobotModelName(item.RobotId);
+                    Console.WriteLine($"{robotModel,-20} | {item.Amount,-6}");
                 }
 
                 Console.WriteLine("----------------------------------------------");

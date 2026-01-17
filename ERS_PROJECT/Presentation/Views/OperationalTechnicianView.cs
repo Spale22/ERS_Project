@@ -9,11 +9,11 @@ public class OperationalTechnicianView
     private readonly SalesCatalogView catalogMenu;
     private readonly Guid catalogId;
 
-    public OperationalTechnicianView(OrderMenu orderMenu, SalesCatalogView salesCatalogView, Guid catalogId)
+    public OperationalTechnicianView(OrderMenu _orderMenu, SalesCatalogView _salesCatalogView, Guid _catalogId)
     {
-        this.orderMenu = orderMenu;
-        this.catalogMenu = salesCatalogView;
-        this.catalogId = catalogId;
+        orderMenu = _orderMenu;
+        catalogMenu = _salesCatalogView;
+        catalogId = _catalogId;
     }
     public void DisplayMainMenuForOperationalTechnician(ref User currentUser)
     {
@@ -23,7 +23,7 @@ public class OperationalTechnicianView
         Console.WriteLine("1 - View Catalog");
         Console.WriteLine("2 - Order Menu");
         Console.WriteLine("3 - Logout");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine()?.Trim() ?? "";
         Console.WriteLine("----------------------------------------------");
@@ -32,7 +32,7 @@ public class OperationalTechnicianView
         switch (choice)
         {
             case "1":
-                catalogMenu.DisplayCatalog(ref currentUser, catalogId);
+                catalogMenu.DisplayCatalogMenu(ref currentUser, catalogId);
                 break;
             case "2":
                 orderMenu.DisplayOrderMenu(ref currentUser);

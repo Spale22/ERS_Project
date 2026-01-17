@@ -3,19 +3,19 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
-namespace Services.OrderServices;
+namespace Services.SalesServices;
 
 public class SalesService : ISalesService
 {
-    IOrderRepository orderRepository;
-    ISalesCatalogRepository catalogRepository;
-    ILoggerService logger;
+    private readonly IOrderRepository orderRepository;
+    private readonly ISalesCatalogRepository catalogRepository;
+    private readonly ILoggerService logger;
 
-    public SalesService(IOrderRepository _orderRepository, ISalesCatalogRepository _catalogRepository, ILoggerService log)
+    public SalesService(IOrderRepository _orderRepository, ISalesCatalogRepository _catalogRepository, ILoggerService _logger)
     {
         orderRepository = _orderRepository;
         catalogRepository = _catalogRepository;
-        logger = log;
+        logger = _logger;
     }
 
     public IEnumerable<Order> GetAllOrders()

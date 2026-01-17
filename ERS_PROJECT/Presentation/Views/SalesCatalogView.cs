@@ -5,16 +5,16 @@ namespace Presentation.Views;
 
 public class SalesCatalogView
 {
-    ISalesService service;
+    private readonly ISalesService salesService;
 
-    public SalesCatalogView(ISalesService salesService)
+    public SalesCatalogView(ISalesService _salesService)
     {
-        service = salesService;
+        salesService = _salesService;
     }
 
-    public void DisplayCatalog(ref User currentUser, Guid catalogId)
+    public void DisplayCatalog(Guid catalogId)
     {
-        SalesCatalog catalog = service.GetCatalogForPresentation(catalogId);
+        SalesCatalog catalog = salesService.GetCatalogForPresentation(catalogId);
         Console.WriteLine("\n================ Sales Catalog ===============\n");
 
         if (catalog == null)
@@ -27,7 +27,6 @@ public class SalesCatalogView
         }
         else
         {
-            Console.WriteLine($"Catalog ID: {catalog.CatalogId}");
             Console.WriteLine("Robots in Catalog:");
             Console.WriteLine("----------------------------------------------");
             Console.WriteLine("================================================================================================");
@@ -35,7 +34,7 @@ public class SalesCatalogView
                 $"{"ID",-6} | {"Model",-20} | {"Price ($)",-12} | {"Purpose",-15} | {"Payload (kg)",-14} | {"Assembly Date",-15}"
             );
             Console.WriteLine("------------------------------------------------------------------------------------------------");
-            
+
             int i = 0;
             foreach (Robot robot in catalog.Robots)
             {
@@ -52,7 +51,10 @@ public class SalesCatalogView
 
             Console.WriteLine("================================================================================================\n");
         }
-
+    }
+    public void DisplayCatalogMenu(ref User currentUser, Guid catalogId)
+    {
+        DisplayCatalog(catalogId);
         Console.WriteLine("1 - Back to Main Menu");
         Console.WriteLine("2 - Logout");
         Console.WriteLine("\n----------------------------------------------");

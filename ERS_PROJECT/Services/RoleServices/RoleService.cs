@@ -7,13 +7,13 @@ namespace Services.RoleServices;
 
 public class RoleService : IRoleService
 {
-    private readonly IUserRepository repo;
+    private readonly IUserRepository userRepository;
     private readonly ILoggerService logger;
 
-    public RoleService(IUserRepository repo, ILoggerService log)
+    public RoleService(IUserRepository _userRepository, ILoggerService _logger)
     {
-        this.repo = repo;
-        logger = log;
+        userRepository = _userRepository;
+        logger = _logger;
     }
 
     public bool AssignRole(User admin, Guid userId, UsersRole newRole)
@@ -29,7 +29,7 @@ public class RoleService : IRoleService
             return false;
         }
 
-        User user = repo.GetUserById(userId);
+        User user = userRepository.GetUserById(userId);
         if (user == null || user.Id == Guid.Empty)
         {
             logger.Log(LogType.ERROR, "[RoleService] User with selected ID doesn't exist");

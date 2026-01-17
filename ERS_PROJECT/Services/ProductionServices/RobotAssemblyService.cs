@@ -3,7 +3,7 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
-namespace Services.ProductServices;
+namespace Services.ProductionServices;
 
 public class RobotAssemblyService : IRobotAssemblyService
 {
@@ -12,12 +12,12 @@ public class RobotAssemblyService : IRobotAssemblyService
     private readonly IComponentProductionService componentProductionService;
     private readonly ILoggerService logger;
 
-    public RobotAssemblyService(IComponentRepository componentRepository, IRobotRepository robotRepository, IComponentProductionService componentProductionService, ILoggerService logger)
+    public RobotAssemblyService(IComponentRepository _componentRepository, IRobotRepository _robotRepository, IComponentProductionService _componentProductionService, ILoggerService _logger)
     {
-        this.robotRepository = robotRepository;
-        this.componentRepository = componentRepository;
-        this.componentProductionService = componentProductionService;
-        this.logger = logger;
+        robotRepository = _robotRepository;
+        componentRepository = _componentRepository;
+        componentProductionService = _componentProductionService;
+        logger = _logger;
     }
 
     public Robot StartAssembly(Robot robot)

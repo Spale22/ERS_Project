@@ -11,7 +11,7 @@ public class AutomatedDistributionCenterService : ILogisticsService
     private readonly ILoggerService logger;
     private readonly IContainerRepository containerRepository;
 
-    public AutomatedDistributionCenterService(ILoggerService _logger, IContainerRepository _containerRepository)
+    public AutomatedDistributionCenterService(IContainerRepository _containerRepository, ILoggerService _logger)
     {
         logger = _logger;
         containerRepository = _containerRepository;

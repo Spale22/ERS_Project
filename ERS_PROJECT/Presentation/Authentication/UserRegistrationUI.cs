@@ -8,9 +8,9 @@ public class UserRegistrationUI
 {
     private readonly IUserRegistrationService registrationService;
 
-    public UserRegistrationUI(IUserRegistrationService regService)
+    public UserRegistrationUI(IUserRegistrationService _registrationService)
     {
-        registrationService = regService;
+        registrationService = _registrationService;
     }
 
     public bool TryRegister()

@@ -14,8 +14,9 @@ using Services.PresentationServices;
 using Services.LogisticCenterServices;
 using Services.OrderServices;
 using Services.PackagingServices;
-using Services.ProductServices;
+using Services.ProductionServices;
 using Services.RoleServices;
+using Services.SalesServices;
 
 namespace Application;
 
@@ -43,40 +44,46 @@ public class Program
         UserRegistrationUI userRegistrationUI = new UserRegistrationUI(userRegistrationService);
         AuthenticationMenu authMenu = new AuthenticationMenu(userLoginUI, userRegistrationUI);
 
+        IComponentProductionService componentProductionService = new ComponentProductionService(componentRepository, loggerService);
+        IRobotAssemblyService robotAssemblyService = new RobotAssemblyService(componentRepository, robotRepository, componentProductionService, loggerService);
+        IPackagingService packagingService = new PackagingService(loggerService, robotAssemblyService, containerRepository, orderRepository, logisticCenterRepository, robotRepository);
+        IRoleService roleService = new RoleService(userRepository, loggerService);
+        ISalesService salesService = new SalesService(orderRepository, salesCatalogRepository, loggerService);
+        IAdminUserViewService adminUserViewService = new AdminUserViewService(userRepository, loggerService);
+
+        SalesCatalogView salesCatalogView = new SalesCatalogView(salesService);
+        RoleServiceView roleServiceView = new RoleServiceView(roleService);
+        Guid catalogId = DatabaseSeeder.GetDefaultCatalogId();
+
+        AdminUserView adminUserView = new AdminUserView(adminUserViewService, roleServiceView);
+
+        User currentUser = new User();
+
         while (true)
         {
-            User currentUser = new User();
             while (currentUser == null || currentUser.Id == Guid.Empty)
-
                 currentUser = authMenu.DisplayAuthentication();
 
             Console.WriteLine($"\nLogged in as: {currentUser.UserName} ({currentUser.Role})");
             Console.WriteLine("----------------------------------------------");
+
             ILogisticsService logisticsService;
+
             if (currentUser.Role == UsersRole.ChiefEngineer)
-                logisticsService = new AutomatedDistributionCenterService(loggerService, containerRepository);
+                logisticsService = new AutomatedDistributionCenterService(containerRepository, loggerService);
             else
-                logisticsService = new WarehouseLogisticService(loggerService, containerRepository);
+                logisticsService = new WarehouseLogisticService(containerRepository, loggerService);
 
-            IComponentProductionService componentProductionService = new ComponentProductionService(componentRepository, loggerService);
-            IRobotAssemblyService robotAssemblyService = new RobotAssemblyService(componentRepository, robotRepository, componentProductionService, loggerService);
-            IPackagingService packagingService = new PackagingService(loggerService, robotAssemblyService, containerRepository, orderRepository, logisticCenterRepository, robotRepository);
             IOrderService orderService = new OrderService(orderRepository, robotRepository, logisticCenterRepository, loggerService, packagingService, logisticsService);
-            IRoleService roleService = new RoleService(userRepository, loggerService);
-            ISalesService salesService = new SalesService(orderRepository, salesCatalogRepository, loggerService);
-            IAdminUserViewService adminUserViewService = new AdminUserViewService(userRepository, loggerService);
 
-            OrderMenu orderMenu = new OrderMenu(orderService);
-            SalesCatalogView salesCatalogView = new SalesCatalogView(salesService);
-            RoleServiceView roleServiceView = new RoleServiceView(roleService);
-            OrdersView ordersView = new OrdersView(salesService);
-            Guid catalogId = DatabaseSeeder.GetDefaultCatalogId();
+            OrderMenu orderMenu = new OrderMenu(orderService, salesService, catalogId);
+            OrdersView ordersView = new OrdersView(salesService, orderService);
 
-            AdminUserView adminUserView = new AdminUserView(adminUserViewService, roleServiceView);
+
             OperationalTechnicianView operationalTechnicianView = new OperationalTechnicianView(orderMenu, salesCatalogView, catalogId);
             ChiefEngineerView chiefEngineerView = new ChiefEngineerView(orderMenu, ordersView, salesCatalogView, catalogId);
-            MainMenu mainMenu = new MainMenu(authMenu, adminUserView, operationalTechnicianView, chiefEngineerView);
 
+            MainMenu mainMenu = new MainMenu(adminUserView, operationalTechnicianView, chiefEngineerView);
             mainMenu.Run(ref currentUser);
         }
     }

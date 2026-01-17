@@ -14,12 +14,12 @@ public class OrderService : IOrderService
     private readonly IPackagingService packagingService;
     private readonly ILogisticsService logisticService;
 
-    public OrderService(IOrderRepository _orderRepository, IRobotRepository _robotRepository, ILogisticCenterRepository _logisticCenterRepository, ILoggerService log, IPackagingService _packagingService, ILogisticsService _logisticService)
+    public OrderService(IOrderRepository _orderRepository, IRobotRepository _robotRepository, ILogisticCenterRepository _logisticCenterRepository, ILoggerService _logger, IPackagingService _packagingService, ILogisticsService _logisticService)
     {
         orderRepository = _orderRepository;
         robotRepository = _robotRepository;
         logisticCenterRepository = _logisticCenterRepository;
-        logger = log;
+        logger = _logger;
         packagingService = _packagingService;
         logisticService = _logisticService;
     }
@@ -56,7 +56,7 @@ public class OrderService : IOrderService
         logger.Log(LogType.INFO, "[OrderService] Order created successfully.");
 
         LogisticCenter center = logisticCenterRepository.GetLogisticCenterByName(destinationAddress);
-      
+
         if (center.Id == Guid.Empty)
         {
             logger.Log(LogType.ERROR, "[OrderService] No logistic center found for the given destination address.");
@@ -78,5 +78,17 @@ public class OrderService : IOrderService
 
         logger.Log(LogType.INFO, "[OrderService] Container delivered successfully.");
         return true;
+    }
+
+    public string GetOrderedRobotModelName(Guid robotId)
+    {
+        Robot robot = robotRepository.GetRobotById(robotId);
+        if (robot == null || robot.Id == Guid.Empty)
+        {
+            logger.Log(LogType.WARNING, "[OrderService] Robot not found for the given ID.");
+            return string.Empty;
+        }
+
+        return robot.Model;
     }
 }

@@ -7,13 +7,13 @@ namespace Services.AuthenticationServices;
 
 public class UserRegistrationService : IUserRegistrationService
 {
-    IUserRepository userRepository;
-    ILoggerService logger;
+    private readonly IUserRepository userRepository;
+    private readonly ILoggerService logger;
 
-    public UserRegistrationService(IUserRepository repository, ILoggerService log)
+    public UserRegistrationService(IUserRepository _userRepository, ILoggerService _logger)
     {
-        userRepository = repository;
-        logger = log;
+        userRepository = _userRepository;
+        logger = _logger;
     }
 
     public (bool, User) Registration(User newUser)

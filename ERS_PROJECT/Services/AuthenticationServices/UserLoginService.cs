@@ -7,13 +7,13 @@ namespace Services.AuthenticationServices;
 
 public class UserLoginService : IUserLoginService
 {
-    IUserRepository userRepository;
-    ILoggerService logger;
+    private readonly IUserRepository userRepository;
+    private readonly ILoggerService logger;
 
-    public UserLoginService(IUserRepository repository, ILoggerService log)
+    public UserLoginService(IUserRepository _userRepository, ILoggerService _logger)
     {
-        userRepository = repository;
-        logger = log;
+        userRepository = _userRepository;
+        logger = _logger;
     }
     public (bool, User) Login(string username, string password)
     {

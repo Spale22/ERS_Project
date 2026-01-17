@@ -7,19 +7,19 @@ namespace Services.PresentationServices;
 
 public class AdminUserViewService : IAdminUserViewService
 {
-    IUserRepository repo;
-    ILoggerService logger;
+    private readonly IUserRepository userRepository;
+    private readonly ILoggerService logger;
 
-    public AdminUserViewService(IUserRepository userRepository, ILoggerService log)
+    public AdminUserViewService(IUserRepository _userRepository, ILoggerService _logger)
     {
-        repo = userRepository;
-        logger = log;
+        userRepository = _userRepository;
+        logger = _logger;
     }
     public IEnumerable<User> GetAllActiveUsers()
     {
         try
         {
-            IEnumerable<User> users = repo.GetAllUsers();
+            IEnumerable<User> users = userRepository.GetAllUsers();
 
             logger.Log(LogType.INFO, "[AdminUserViewService] Users retrieved successfully");
             return users;

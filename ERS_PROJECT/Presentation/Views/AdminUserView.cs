@@ -8,10 +8,10 @@ public class AdminUserView
     private readonly IAdminUserViewService adminUserViewService;
     private readonly RoleServiceView roleService;
 
-    public AdminUserView(IAdminUserViewService adminUserViewService, RoleServiceView roleService)
+    public AdminUserView(IAdminUserViewService _adminUserViewService, RoleServiceView _roleService)
     {
-        this.adminUserViewService = adminUserViewService;
-        this.roleService = roleService;
+        adminUserViewService = _adminUserViewService;
+        roleService = _roleService;
     }
 
     public void DisplayListOfActiveUsers(List<User> users)
@@ -55,7 +55,7 @@ public class AdminUserView
         Console.WriteLine("1 - List of Active Users");
         Console.WriteLine("2 - Assign Role to User");
         Console.WriteLine("3 - Logout");
-        Console.WriteLine("\n----------------------------------------------");
+        Console.WriteLine("----------------------------------------------");
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
         Console.WriteLine("----------------------------------------------");

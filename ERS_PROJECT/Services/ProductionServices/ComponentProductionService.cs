@@ -4,7 +4,7 @@ using Domain.Models;
 using Domain.Repositories;
 using Domain.Services;
 
-namespace Services.ProductServices;
+namespace Services.ProductionServices;
 
 public class ComponentProductionService : IComponentProductionService
 {

@@ -11,7 +11,7 @@ public class WarehouseLogisticService : ILogisticsService
     private readonly ILoggerService logger;
     private readonly IContainerRepository containerRepository;
 
-    public WarehouseLogisticService(ILoggerService _logger, IContainerRepository _containerRepository)
+    public WarehouseLogisticService(IContainerRepository _containerRepository, ILoggerService _logger)
     {
         logger = _logger;
         containerRepository = _containerRepository;

@@ -7,17 +7,15 @@ namespace Presentation.Menu;
 
 public class MainMenu
 {
-    private readonly AuthenticationMenu authMenu;
     private readonly AdminUserView adminUserView;
     private readonly OperationalTechnicianView operationalTechnicianView;
     private readonly ChiefEngineerView chiefEngineerView;
 
-    public MainMenu(AuthenticationMenu authenticationMenu, AdminUserView adminUserView, OperationalTechnicianView operationalTechnicianView, ChiefEngineerView chiefEngineerView)
+    public MainMenu(AdminUserView _adminUserView, OperationalTechnicianView _operationalTechnicianView, ChiefEngineerView _chiefEngineerView)
     {
-        this.authMenu = authenticationMenu;
-        this.adminUserView = adminUserView;
-        this.operationalTechnicianView = operationalTechnicianView;
-        this.chiefEngineerView = chiefEngineerView;
+        adminUserView = _adminUserView;
+        operationalTechnicianView = _operationalTechnicianView;
+        chiefEngineerView = _chiefEngineerView;
     }
 
     public void Run(ref User currentUser)
