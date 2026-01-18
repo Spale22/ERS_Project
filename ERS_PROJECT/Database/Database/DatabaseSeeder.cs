@@ -145,7 +145,7 @@ public static class DatabaseSeeder
         );
 
         LogisticCenter lc3 = new LogisticCenter(
-            "Berlin Storage",
+            "Berlin Warehouse",
             "Zone C",
             10
         );
