@@ -251,10 +251,6 @@ public class RobotAssemblyServiceTests
         Assert.That(result.Count(), Is.EqualTo(numberOfUnits));
         Assert.That(result.All(r => r.Id != Guid.Empty), Is.True);
 
-        _loggerService.Verify(
-            x => x.Log(LogType.INFO, "[RobotAssemblyService] Robot assembly was successful."),
-            Times.Once
-        );
     }
 
     [Test]

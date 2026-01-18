@@ -23,55 +23,74 @@ public class OrderMenu
         Console.WriteLine("                  CREATE ORDER                ");
         Console.WriteLine("==============================================");
 
-        int input;
+        int input = 0;
 
-        Console.WriteLine("Choose a sale type:");
-        Console.WriteLine("1 - Direct Sale");
-        Console.WriteLine("2 - Distributor Sale");
-        Console.WriteLine("----------------------------------------------");
-        Console.Write("Choice: ");
-        Int32.TryParse(Console.ReadLine(), out input);
-        Console.WriteLine("----------------------------------------------");
+        while (input < 1 || input > 2)
+        {
+            Console.WriteLine("Choose a sale type:");
+            Console.WriteLine("1 - Direct Sale");
+            Console.WriteLine("2 - Distributor Sale");
+            Console.WriteLine("----------------------------------------------");
+            Console.Write("Choice: ");
+            if (!Int32.TryParse(Console.ReadLine(), out input) || input < 1 || input > 2)
+            {
+                Console.WriteLine("----------------------------------------------");
+                Console.WriteLine("Invalid option choice. Try again.");
+            }
+            Console.WriteLine("----------------------------------------------");
+        }
 
         SaleType saleType = (SaleType)input;
 
-        Console.WriteLine("\nChoose a payment type:");
-        Console.WriteLine("1 - Advance");
-        Console.WriteLine("2 - Leasing");
-        Console.WriteLine("3 - Cash");
-        Console.WriteLine("----------------------------------------------");
-        Console.Write("Choice: ");
-        Int32.TryParse(Console.ReadLine(), out input);
-        Console.WriteLine("----------------------------------------------");
+        input = 0;
+
+        while (input < 1 || input > 3)
+        {
+            Console.WriteLine("\nChoose a payment type:");
+            Console.WriteLine("1 - Advance");
+            Console.WriteLine("2 - Leasing");
+            Console.WriteLine("3 - Cash");
+            Console.WriteLine("----------------------------------------------");
+            Console.Write("Choice: ");
+            if (!Int32.TryParse(Console.ReadLine(), out input) || input < 1 || input > 3)
+            {
+                Console.WriteLine("----------------------------------------------");
+                Console.WriteLine("Invalid option choice. Try again.");
+            }
+            Console.WriteLine("----------------------------------------------");
+        }
 
         PaymentType paymentType = (PaymentType)input;
 
-        Console.WriteLine("\nChoose destination address:");
-        Console.WriteLine("1 - Stuttgart Central");
-        Console.WriteLine("2 - Berlin Warehouse");
-        Console.WriteLine("3 - Munich Hub");
-        Console.WriteLine("----------------------------------------------");
-        Console.Write("Choice: ");
-        Int32.TryParse(Console.ReadLine(), out input);
-        Console.WriteLine("----------------------------------------------");
+        string destinationAddress = string.Empty;
 
-
-        string destinationAddress;
-
-        switch (input)
+        while (destinationAddress == string.Empty)
         {
-            case 1:
-                destinationAddress = "Stuttgart Central";
-                break;
-            case 2:
-                destinationAddress = "Berlin Warehouse";
-                break;
-            case 3:
-                destinationAddress = "Munich Hub";
-                break;
-            default:
-                destinationAddress = "Stuttgart Central";
-                break;
+            Console.WriteLine("\nChoose destination address:");
+            Console.WriteLine("1 - Stuttgart Central");
+            Console.WriteLine("2 - Berlin Warehouse");
+            Console.WriteLine("3 - Munich Hub");
+            Console.WriteLine("----------------------------------------------");
+            Console.Write("Choice: ");
+            Int32.TryParse(Console.ReadLine(), out input);
+            Console.WriteLine("----------------------------------------------");
+
+            switch (input)
+            {
+                case 1:
+                    destinationAddress = "Stuttgart Central";
+                    break;
+                case 2:
+                    destinationAddress = "Berlin Warehouse";
+                    break;
+                case 3:
+                    destinationAddress = "Munich Hub";
+                    break;
+                default:
+                    Console.WriteLine("Invalid option choice. Try again.");
+                    destinationAddress = string.Empty;
+                    break;
+            }
         }
 
         SalesCatalogView salesCatalogView = new SalesCatalogView(salesService);
@@ -123,6 +142,7 @@ public class OrderMenu
     }
     public void DisplayOrderMenu(ref User currentUser)
     {
+
         Console.WriteLine("\n==============================================");
         Console.WriteLine("                 ORDER MENU                   ");
         Console.WriteLine("==============================================");
@@ -133,7 +153,6 @@ public class OrderMenu
         Console.Write("Choice: ");
         string choice = Console.ReadLine() ?? "";
         Console.WriteLine("----------------------------------------------");
-
 
         switch (choice)
         {

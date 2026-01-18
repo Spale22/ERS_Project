@@ -103,7 +103,6 @@ public class RobotAssemblyService : IRobotAssemblyService
             assembledRobots.Add(newRobot);
         }
 
-        logger.Log(LogType.INFO, "[RobotAssemblyService] Robot assembly was successful.");
         return assembledRobots;
     }
 }
